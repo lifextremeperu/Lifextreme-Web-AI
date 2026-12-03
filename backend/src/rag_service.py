@@ -107,10 +107,42 @@ def search_web_catalog(query: str) -> str:
         if p_lines:
             sections.append("PARQUES DE AVENTURA VERIFICADOS EN PERÚ (DIRECTORIO LIFEXTREME):\n" + "\n".join(p_lines))
 
-    # 3. Tours Oficiales del Catalogo Web (filtrados por region o palabras clave, o resumen general)
+    # 3. ¿Pregunta por Equipos de Montaña (Venta o Alquiler)?
+    is_equip_query = any(w in q for w in [
+        "equipo", "equipos", "alquiler", "alquilar", "renta", "rentar", "carpa", "tienda",
+        "sleeping", "bolsa de dormir", "saco de dormir", "matra", "casaca", "parka", "pantalon",
+        "piolet", "crampon", "casco", "arnes", "mochila", "baston", "bastones", "gps", "garmin"
+    ])
+    equips = WEB_CATALOG.get("equips", [])
+    if is_equip_query and equips:
+        matched_eq = []
+        for eq in equips:
+            eq_text = _norm(f"{eq.get('name','')} {eq.get('cat','')} {eq.get('destinos','')} {eq.get('desc','')}")
+            if any(w in eq_text for w in q.split() if len(w) >= 4):
+                matched_eq.append(eq)
+        if not matched_eq:
+            matched_eq = equips
+        eq_lines = [
+            f"  • {eq.get('name')} ({eq.get('cat')}) — Venta: S/ {eq.get('price')} | Alquiler: S/ {eq.get('rentPrice')}/día | Destinos: {eq.get('destinos')} | {eq.get('desc', '')[:120]}"
+            for eq in matched_eq[:10]
+        ]
+        if eq_lines:
+            sections.append("EQUIPAMIENTO TÉCNICO OFICIAL (VENTA Y ALQUILER EN WWW.LIFEXTREME.COM.PE):\n" + "\n".join(eq_lines))
+
+    # 4. ¿Pregunta por Guías Oficiales?
+    is_guide_query = any(w in q for w in ["guia", "guias", "instructor", "uiagm", "agmp", "idioma", "idiomas", "quien guia"])
+    guides = WEB_CATALOG.get("guides", [])
+    if is_guide_query and guides:
+        g_lines = [
+            f"  • {g.get('name')} ({g.get('region')}) — {g.get('specialty')} | Exp: {g.get('exp')} | Cert: {g.get('cert')} | Idiomas: {', '.join(g.get('languages', []))}"
+            for g in guides
+        ]
+        sections.append("GUÍAS CERTIFICADOS OFICIALES LIFEXTREME:\n" + "\n".join(g_lines))
+
+    # 5. Tours Oficiales del Catalogo Web (filtrados por region/palabras clave, o catalogo completo compacto)
     tours = WEB_CATALOG.get("tours", [])
     matched_tours = []
-    q_words = [w for w in q.split() if len(w) >= 4 and w not in {"para", "como", "cual", "quiero", "busco", "tour", "tours", "peru", "reservar", "precio", "cuanto"}]
+    q_words = [w for w in q.split() if len(w) >= 4 and w not in {"para", "como", "cual", "quiero", "busco", "tour", "tours", "peru", "reservar", "precio", "precios", "cuanto", "todos", "catalogo"}]
 
     for t in tours:
         t_norm = _norm(f"{t.get('title','')} {t.get('dept','')} {t.get('detail','')}")
@@ -120,16 +152,19 @@ def search_web_catalog(query: str) -> str:
         elif any(w in t_norm for w in q_words):
             matched_tours.append(t)
 
-    if not matched_tours:
-        # Si no filtro region especifica, mostrar los principales de cada region
-        matched_tours = tours[:10]
-
-    t_lines = [
-        f"  • [ID {t['id']}] {t['title']} ({t['dept']}) — Precio: S/ {t['price']} por persona | Duración: {t.get('duration')} | Dificultad: {t.get('difficulty')} | {t.get('detail')}"
-        for t in matched_tours[:8]
-    ]
-    if t_lines:
-        sections.append("CATÁLOGO OFICIAL DE TOURS EN WWW.LIFEXTREME.STORE:\n" + "\n".join(t_lines))
+    is_catalog_overview = any(w in q for w in ["todos", "catalogo", "lista", "que tours", "cuales son", "rutas", "precios"])
+    if matched_tours:
+        t_lines = [
+            f"  • [ID {t['id']}] {t['title']} ({t['dept']}) — Precio: S/ {t['price']} por persona | Duración: {t.get('duration')} | Dificultad: {t.get('difficulty')} | {t.get('detail')}"
+            for t in matched_tours[:12]
+        ]
+        sections.append("CATÁLOGO OFICIAL DE TOURS EN WWW.LIFEXTREME.COM.PE:\n" + "\n".join(t_lines))
+    elif is_catalog_overview or not sections:
+        t_lines = [
+            f"  • [ID {t['id']}] {t['title']} ({t['dept']}) — S/ {t['price']} | {t.get('duration')} | {t.get('difficulty')}"
+            for t in tours
+        ]
+        sections.append("CATÁLOGO COMPLETO OFICIAL (40 TOURS EN WWW.LIFEXTREME.COM.PE):\n" + "\n".join(t_lines))
 
     return "\n\n".join(sections)
 
@@ -201,13 +236,39 @@ async def _query_single_collection(
                 "region": payload.get("region", ""),
                 "area": payload.get("area", "general"),
                 "tier": tier,
+                "domain": payload.get("domain", ""),
+                "audience_scope": payload.get("audience_scope", ""),
+                "verification_status": payload.get("verification_status", ""),
+                "source_doc": payload.get("source_doc") or payload.get("source_file") or "",
                 "modulo_nombre": payload.get("modulo_nombre") or payload.get("categoria") or payload.get("pillar") or collection,
-                "text_content": raw_text[:850] + ("..." if len(raw_text) > 850 else ""),
+                "text_content": raw_text[:1050] + ("..." if len(raw_text) > 1050 else ""),
                 "similarity": round(boosted_score, 4),
             })
         return items
     except Exception:
         return []
+
+
+_BRASIL_COLLECTION = "lifextreme_market_brasil_2027"
+_BRASIL_MODES = {"brasil_2027", "brasil", "mercado_brasil", "brasil_strategy"}
+_BRASIL_KEYWORDS = (
+    "brasil", "brazil", "pt-br", "pix", "parcelado", "brl", "reais", "reales",
+    "sao paulo", "gru", "reclame aqui", "pisa trekking", "desviantes", "dlocal",
+    "rebill", "cadastur", "abav", "wtm", "festuris", "peru week", "indomit",
+    "paraty", "selic", "iof", "cdc", "brasileiro", "brasileno", "ebanx", "pagbrasil",
+    "lgpd", "anpd", "viacep", "cin", "bem-estar", "bienestar", "wellness", "retiro",
+    "q'ero", "qero", "sound healing", "temazcal", "bookyogaretreats",
+    "melhores destinos", "latam pass", "mochileiros", "inpi", "esim",
+    "ayahuasca", "wachuma", "reveillon",
+    "contingencia", "super nino", "el nino", "huayco", "paro", "bloqueo",
+    "sutran", "senamhi", "ingemmet", "kill-switch", "spo2", "lake louise", "garmin",
+)
+
+
+def _is_brasil_query(query: str) -> bool:
+    """Detecta si una consulta B2B o B2C involucra el mercado Brasil 2027."""
+    q_norm = _norm(query)
+    return any(kw in q_norm for kw in _BRASIL_KEYWORDS)
 
 
 async def search_knowledge(
@@ -216,26 +277,26 @@ async def search_knowledge(
     region: Optional[str] = None,
     min_similarity: float = 0.28,
     collection: str = "Lifextreme_Knowledge",
-    mode: str = "b2c"
+    mode: str = "b2c",
+    domain: Optional[str] = None,
+    audience_scope: Optional[str] = None,
 ) -> list[dict]:
     """
-    Ruteador Tri-Modal sobre el mismo Cerebro Qdrant (337,012+ vectores):
+    Ruteador Tetra-Modal sobre el Cerebro Qdrant:
       - mode="b2c" (MAX Operador Turístico): Filtra áreas ['ventas', 'operaciones', 'general'] + Perplexity_Knowledge.
-        Excluye Lifextreme_FQSA_Knowledge, documentos confidenciales B2B y la colección educativa/gobernanza.
-      - mode="b2b" (LIFEXTREME-CORE Partners & Proyectos Turísticos): Consulta en paralelo:
-        1) Lifextreme_Knowledge en áreas ['finanzas', 'ceo', 'alianzas', 'marketing', 'tecnologia', 'operaciones']
-        2) Marketing_PHD_Knowledge, Lifextreme_Partners_Vault, Perplexity_Knowledge
-        3) peru_ai_governance (apoyo normativo transversal en Protección de Datos D.S. 016-2024-JUS / Ley 31814)
-      - mode="govtech_edu" (DIRECTIVA DIR-AG-QDRANT-2026-001 — Educación & Gobernanza IA Perú):
-        1) Consulta prioritaria a `peru_ai_governance` (Top 8: Ley 31814, D.S. 115-2025-PCM, D.S. 016-2024-JUS,
-           Directiva OIA N° 002-2026-PCM, ISO/IEC 42001, ISO 42005, OWASP Agentic Top 10 y notas de NotebookLM).
-        2) Sinergia transversal con `Lifextreme_Knowledge` filtrando únicamente áreas ['finanzas', 'tecnologia']
-           (INDECOPI, Protección al Consumidor, SUNAFIL, Código Civil y Arquitectura IA) sin contaminar con turismo.
+        Excluye Lifextreme_FQSA_Knowledge, documentos confidenciales B2B, `peru_ai_governance` e `internal_strategy` de Brasil.
+        Si la consulta trata de Brasil, solo consulta `lifextreme_market_brasil_2027` con `audience_scope="client_facing_pt_br"`.
+      - mode="b2b" (LIFEXTREME-CORE Partners & Proyectos Turísticos): Consulta en paralelo bóvedas B2B +
+        `lifextreme_market_brasil_2027` cuando la consulta involucra el mercado Brasil 2027.
+      - mode="brasil_2027" (Estrategia Mercado Brasil 2026-2029): Consulta aislada y prioritaria a
+        `lifextreme_market_brasil_2027` con filtros opcionales de `domain` y `audience_scope`.
+      - mode="govtech_edu" (DIRECTIVA DIR-AG-QDRANT-2026-001 — Educación & Gobernanza IA Perú).
     """
     try:
         query_vector = await get_embedding(query)
         mode_clean = mode.lower().strip()
         is_govtech = (mode_clean in {"govtech_edu", "govtech", "edu", "governance"}) or (collection == "peru_ai_governance")
+        is_brasil = (mode_clean in _BRASIL_MODES) or (collection == _BRASIL_COLLECTION)
         is_b2b = (mode_clean == "b2b") or (collection == "Lifextreme_Partners_Vault")
 
         must_conditions = []
@@ -257,6 +318,29 @@ async def search_knowledge(
             combined.sort(key=lambda x: x["similarity"], reverse=True)
             return combined[:10]
 
+        elif is_brasil:
+            br_conditions = []
+            if domain:
+                br_conditions.append(FieldCondition(key="domain", match=MatchValue(value=domain.lower().strip())))
+            if audience_scope:
+                br_conditions.append(FieldCondition(key="audience_scope", match=MatchValue(value=audience_scope.lower().strip())))
+            br_filter = Filter(must=br_conditions) if br_conditions else None
+
+            eff_limit = max(limit, 12)
+            tasks = [
+                _query_single_collection(_BRASIL_COLLECTION, query_vector, br_filter, limit=eff_limit, min_similarity=min(min_similarity, 0.25)),
+            ]
+            if audience_scope != "client_facing_pt_br":
+                tasks.append(
+                    _query_single_collection("lifextreme_peru_strategy", query_vector, None, limit=2, min_similarity=0.50)
+                )
+            results = await asyncio.gather(*tasks)
+            combined = []
+            for r in results:
+                combined.extend(r)
+            combined.sort(key=lambda x: x["similarity"], reverse=True)
+            return combined[:eff_limit]
+
         elif is_b2b:
             b2b_areas = ["finanzas", "ceo", "alianzas", "marketing", "tecnologia", "operaciones"]
             b2b_filter = Filter(must=must_conditions + [FieldCondition(key="area", match=MatchAny(any=b2b_areas))])
@@ -270,12 +354,16 @@ async def search_knowledge(
                 _query_single_collection("Perplexity_Knowledge", query_vector, None, limit=2, min_similarity=0.24),
                 _query_single_collection("peru_ai_governance", query_vector, None, limit=2, min_similarity=0.36),
             ]
+            if _is_brasil_query(query):
+                tasks.append(
+                    _query_single_collection(_BRASIL_COLLECTION, query_vector, None, limit=4, min_similarity=0.28)
+                )
             results = await asyncio.gather(*tasks)
             combined = []
             for r in results:
                 combined.extend(r)
             combined.sort(key=lambda x: x["similarity"], reverse=True)
-            return combined[:8]
+            return combined[:10 if _is_brasil_query(query) else 8]
         else:
             b2c_areas = ["ventas", "operaciones", "general"]
             b2c_filter = Filter(must=must_conditions + [FieldCondition(key="area", match=MatchAny(any=b2c_areas))])
@@ -289,29 +377,70 @@ async def search_knowledge(
                 _query_single_collection("lifextreme_peru_routes", query_vector, None, limit=2, min_similarity=0.38),
                 _query_single_collection("Perplexity_Knowledge", query_vector, None, limit=1, min_similarity=0.32),
             ]
+            if _is_brasil_query(query):
+                client_br_filter = Filter(
+                    must=[FieldCondition(key="audience_scope", match=MatchValue(value="client_facing_pt_br"))]
+                )
+                tasks.append(
+                    _query_single_collection(_BRASIL_COLLECTION, query_vector, client_br_filter, limit=3, min_similarity=0.32)
+                )
             results = await asyncio.gather(*tasks)
             combined = []
             for r in results:
                 combined.extend(r)
             combined.sort(key=lambda x: x["similarity"], reverse=True)
-            return combined[:3]
+            return combined[:6 if _is_brasil_query(query) else 5]
     except Exception as e:
         print(f"[-] Error en Qdrant RAG ({mode}): {e}")
         return []
+
+
+async def get_qdrant_health() -> dict:
+    """Consulta en vivo el estado y cantidad de vectores reales en Qdrant."""
+    try:
+        cols_resp = await qdrant_client.get_collections()
+        collections_info = {}
+        total_vectors = 0
+        for col in cols_resp.collections:
+            try:
+                info = await qdrant_client.get_collection(col.name)
+                pts = int(getattr(info, "points_count", 0) or 0)
+                collections_info[col.name] = pts
+                total_vectors += pts
+            except Exception:
+                collections_info[col.name] = 0
+        return {
+            "online": True,
+            "qdrant_url": QDRANT_URL,
+            "total_vectors": total_vectors,
+            "collections": collections_info,
+        }
+    except Exception as e:
+        return {
+            "online": False,
+            "qdrant_url": QDRANT_URL,
+            "total_vectors": 0,
+            "collections": {},
+            "error": str(e)[:150],
+        }
 
 
 async def get_rag_context(
     query: str,
     region: Optional[str] = None,
     collection: str = "Lifextreme_Knowledge",
-    mode: str = "b2c"
+    mode: str = "b2c",
+    domain: Optional[str] = None,
+    audience_scope: Optional[str] = None,
 ) -> str:
     """
     Combina el Catalogo Oficial de www.lifextreme.com.pe (0ms, solo en B2C/B2B) + Busqueda Vectorial en Qdrant (~80ms).
     En mode="govtech_edu", omite el catálogo turístico y entrega contexto normativo puro (peru_ai_governance + legal).
+    En mode="brasil_2027", entrega conocimiento aislado del mercado Brasil 2027 con guardrail anti-alucinación.
     """
     mode_clean = mode.lower().strip()
     is_govtech = (mode_clean in {"govtech_edu", "govtech", "edu", "governance"}) or (collection == "peru_ai_governance")
+    is_brasil = (mode_clean in _BRASIL_MODES) or (collection == _BRASIL_COLLECTION)
     is_b2b = (mode_clean == "b2b") or (collection == "Lifextreme_Partners_Vault")
 
     if is_govtech:
@@ -328,6 +457,41 @@ async def get_rag_context(
         qdrant_str = "\n\n".join(qdrant_parts) if qdrant_parts else "Sin fragmentos vectoriales recuperados; aplicar marco base Ley 31814, D.S. 115-2025-PCM y D.S. 016-2024-JUS."
         header_label = "=== BÓVEDA NORMATIVA PERU_AI_GOVERNANCE + SINERGIA LEGAL LIFEXTREME (QDRANT) ==="
         return f"{header_label}\n{qdrant_str}"
+
+    if is_brasil:
+        chunks = await search_knowledge(
+            query,
+            limit=8,
+            region=region,
+            collection=_BRASIL_COLLECTION,
+            mode="brasil_2027",
+            domain=domain,
+            audience_scope=audience_scope,
+        )
+        qdrant_parts = []
+        for i, chunk in enumerate(chunks, 1):
+            sim = chunk.get("similarity", 0)
+            col = chunk.get("collection", _BRASIL_COLLECTION)
+            dom = chunk.get("domain") or "general"
+            scope = chunk.get("audience_scope") or "internal_strategy"
+            src = chunk.get("source_doc") or "Estrategia_Expansion_Brasil_2026_2029.pdf"
+            txt = chunk.get("text_content", "").strip()
+            qdrant_parts.append(
+                f"[Vector {i} | Colección: {col} | Dominio: {dom} | Scope: {scope} | Fuente: {src} | Similitud: {sim:.0%}]\n{txt}"
+            )
+
+        guardrail = (
+            "REGLA ESTRICTA ANTI-ALUCINACIÓN (MERCADO BRASIL 2027): Responde EXCLUSIVAMENTE con cifras, "
+            "fechas, leyes, precios y métricas respaldadas en los fragmentos verificados de abajo. "
+            "Si un dato no aparece en el contexto recuperado, indícalo explícitamente y NO inventes ni extrapoles números."
+        )
+        header_label = "=== BÓVEDA MERCADO BRASIL 2027 (LIFEXTREME_MARKET_BRASIL_2027 - QDRANT) ==="
+        qdrant_str = "\n\n".join(qdrant_parts) if qdrant_parts else "Sin fragmentos vectoriales recuperados en lifextreme_market_brasil_2027."
+
+        if audience_scope == "client_facing_pt_br":
+            catalog_context = search_web_catalog(query)
+            return f"{catalog_context}\n\n{header_label}\n{guardrail}\n\n{qdrant_str}"
+        return f"{header_label}\n{guardrail}\n\n{qdrant_str}"
 
     catalog_context = search_web_catalog(query)
     chunks = await search_knowledge(query, limit=6 if is_b2b else 3, region=region, collection=collection, mode="b2b" if is_b2b else "b2c")

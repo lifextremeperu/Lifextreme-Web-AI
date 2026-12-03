@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lifextreme Flyer Studio AI • Generador Local (Ollama + Catálogo Web)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,800&family=Outfit:wght@500;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="js/data.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#f97316', secondary: '#ea580c', dark: '#090d16' },
+                    fontFamily: { sans: ['Montserrat', 'sans-serif'], logo: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        @page { size: A4 portrait; margin: 6mm; }
+        @media print {
+            body { background: #fff !important; padding: 0 !important; }
+            .no-print { display: none !important; }
+            .preview-shell { padding: 0 !important; justify-content: center !important; }
+            #flyer-canvas { box-shadow: none !important; margin: 0 auto !important; }
+        }
+        .ratio-4x5 { width: 540px; min-height: 675px; }
+        .ratio-9x16 { width: 450px; min-height: 800px; }
+        .ratio-a4 { width: 640px; min-height: 905px; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col lg:flex-row">
+
+    <!-- PANEL DE CONTROL IZQUIERDO (NO IMPRIMIBLE) -->
+    <aside class="no-print w-full lg:w-[400px] bg-slate-900 border-r border-slate-800 p-6 flex flex-col gap-5 overflow-y-auto shrink-0">
+        <div class="flex items-center justify-between">
+            <div>
+                <div class="font-logo text-xl tracking-tight">
+                    <span class="text-white">LIFE</span><span class="text-orange-500 font-black italic">XTREME</span>
+                    <span class="ml-1 text-[10px] bg-orange-500/20 text-orange-400 px-2 py-0.5 rounded-full font-bold">FLYER STUDIO</span>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-1">Motor local con Ollama + Catálogo Oficial</p>
+            </div>
+            <a href="index.html" class="text-xs text-slate-400 hover:text-white"><i class="ri-home-line"></i> Web</a>
+        </div>
+
+        <!-- 1. CAMPAÑA Y OLLAMA LOCAL -->
+        <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4 space-y-3">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-amber-400">1. Idea de Campaña (Ollama Local)</label>
+            <textarea id="ai-prompt" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-orange-500">Campaña de Año Nuevo 2027 en los Andes de Cusco (Camino Inca, Ausangate y 7 Colores), reserva con el 30%</textarea>
+            <div class="flex gap-2">
+                <select id="ollama-model" class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-slate-200">
+                    <option value="qwen2.5:7b">qwen2.5:7b</option>
+                    <option value="llama3:8b">llama3:8b</option>
+                    <option value="mistral:latest">mistral</option>
+                </select>
+                <button id="btn-ollama" onclick="generateCopyWithOllama()" class="flex-1 bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 font-black text-xs py-2 px-3 rounded-xl hover:brightness-110 transition flex items-center justify-center gap-1.5 cursor-pointer">
+                    <i class="ri-sparkling-2-fill"></i> Redactar con Ollama
+                </button>
+            </div>
+            <p id="ollama-status" class="text-[11px] text-slate-400">Listo. Usa tu modelo local en <code>localhost:11434</code>.</p>
+        </div>
+
+        <!-- 2. TOUR DEL CATÁLOGO OFICIAL -->
+        <div class="space-y-3">
+            <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">2. Tour del Catálogo Oficial</label>
+                <select id="tour-select" onchange="applySelectedTour()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"></select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+                <div>
+                    <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Formato</label>
+                    <select id="format-select" onchange="changeFormat()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                        <option value="ratio-4x5">Post IG/FB (4:5)</option>
+                        <option value="ratio-9x16">Story / Reel (9:16)</option>
+                        <option value="ratio-a4">Cartel A4</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Foto Real de Fondo</label>
+                    <select id="bg-select" onchange="customUploadedBg=null; updateFlyer()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                        <option value="assets/images/destinos/cusco/trekking.jpg">Cusco — Trekking Real</option>
+                        <option value="assets/images/destinos/cusco/montana.jpg">Cusco — Montaña Real</option>
+                        <option value="assets/images/destinos/cusco/tour_1.jpg">Cusco — Camino Inca (Tour 1)</option>
+                        <option value="assets/images/destinos/cusco/tour_3.jpg">Cusco — 7 Colores (Tour 3)</option>
+                        <option value="assets/images/destinos/cusco/tour_5.jpg">Cusco — Ausangate (Tour 5)</option>
+                        <option value="assets/images/destinos/cusco/choquequirao.jpg">Cusco — Choquequirao</option>
+                        <option value="assets/images/destinos/ancash.jpg">Áncash / Cordillera Blanca</option>
+                        <option value="assets/images/destinos/arequipa.jpg">Arequipa / Volcanes</option>
+                        <option value="assets/images/destinos/amazonas.jpg">Amazonas / Gocta</option>
+                        <option value="assets/images/destinos/ica.jpg">Ica / Dunas</option>
+                        <option value="assets/images/destinos/piura.jpg">Piura / Costa</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <label class="block text-[10px] font-bold uppercase text-amber-400 mb-1">O sube tu foto real del Salkantay desde tu PC</label>
+                <input id="bg-upload" type="file" accept="image/*" onchange="uploadRealPhoto(event)" class="w-full text-[11px] text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-orange-600 file:text-white hover:file:bg-orange-500 cursor-pointer bg-slate-950 border border-slate-700 rounded-xl p-1">
+            </div>
+        </div>
+
+        <!-- 3. TEXTOS EDITABLES -->
+        <div class="space-y-2.5">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">3. Textos del Flyer</label>
+            <input id="f-badge" type="text" oninput="updateFlyer()" value="EDICIÓN ESPECIAL • AÑO NUEVO 2027" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" placeholder="Etiqueta superior">
+            <input id="f-title" type="text" oninput="updateFlyer()" value="RECIBE EL 2027 EN LA CIMA DE LOS ANDES" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-bold" placeholder="Título principal">
+            <textarea id="f-sub" rows="2" oninput="updateFlyer()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">Expediciones exclusivas en Cusco con Domos Glamping, guías UIAGM y cero multitudes.</textarea>
+            <div class="grid grid-cols-2 gap-2">
+                <input id="f-price" type="text" oninput="updateFlyer()" value="Desde S/ 450" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" placeholder="Precio">
+                <input id="f-cta" type="text" oninput="updateFlyer()" value="Separa con el 30% hoy" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" placeholder="Llamado a la acción">
+            </div>
+            <input id="f-b1" type="text" oninput="updateFlyer()" value="Montaña de los 7 Colores Express — S/ 450" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white">
+            <input id="f-b2" type="text" oninput="updateFlyer()" value="Circuito Ausangate 6D Glamping — S/ 2,100" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white">
+            <input id="f-b3" type="text" oninput="updateFlyer()" value="Camino Inca a Machu Picchu 4D — S/ 2,450" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white">
+        </div>
+
+        <!-- 4. EXPORTAR -->
+        <div class="pt-2 flex flex-col gap-2">
+            <button onclick="downloadPng()" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs uppercase tracking-wider py-3 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer">
+                <i class="ri-download-2-fill text-base"></i> Descargar Flyer en PNG (Local)
+            </button>
+            <button onclick="window.print()" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs uppercase tracking-wider py-2.5 rounded-xl border border-slate-700 transition flex items-center justify-center gap-2 cursor-pointer">
+                <i class="ri-printer-fill text-base"></i> Guardar PDF / Imprimir
+            </button>
+        </div>
+    </aside>
+
+    <!-- ÁREA DE PREVISUALIZACIÓN DEL FLYER -->
+    <main class="preview-shell flex-1 p-6 lg:p-10 flex items-center justify-center overflow-auto bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px]">
+        <div id="flyer-canvas" class="ratio-4x5 relative rounded-[28px] overflow-hidden shadow-2xl border border-amber-500/30 bg-slate-950 flex flex-col justify-between">
+            <!-- FONDO FOTOGRÁFICO + GRADIENTE EDITORIAL -->
+            <img id="v-bg" src="assets/images/destinos/cusco/trekking.jpg" alt="Salkantay Andes Cusco" class="absolute inset-0 w-full h-full object-cover object-center opacity-85">
+            <div class="absolute inset-0 bg-gradient-to-b from-slate-950/85 via-slate-950/45 to-slate-950/95"></div>
+
+            <!-- DESTELLOS FESTIVOS SUTILES DE AÑO NUEVO -->
+            <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-amber-500/20 blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-16 -left-16 w-64 h-64 rounded-full bg-orange-600/20 blur-3xl pointer-events-none"></div>
+
+            <!-- HEADER -->
+            <header class="relative z-10 p-7 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <img src="assets/images/lifextreme_logo_icon.png" alt="Lifextreme" class="w-11 h-11 rounded-2xl object-cover border border-amber-400/50 shadow-lg bg-slate-900">
+                    <div>
+                        <div class="font-logo text-2xl leading-none tracking-tight">
+                            <span class="text-white">LIFE</span><span class="text-orange-500 font-black italic">XTREME</span>
+                        </div>
+                        <p class="text-[9px] font-extrabold uppercase tracking-[0.22em] text-amber-300 mt-0.5">PERÚ • UIAGM EXPEDITIONS</p>
+                    </div>
+                </div>
+                <span id="v-badge" class="bg-amber-500 text-slate-950 font-black text-[10px] uppercase tracking-wider px-3 py-1.5 rounded-full shadow-lg">
+                    EDICIÓN ESPECIAL • AÑO NUEVO 2027
+                </span>
+            </header>
+
+            <!-- CUERPO PRINCIPAL -->
+            <section class="relative z-10 px-7 my-auto space-y-4">
+                <h1 id="v-title" class="text-3xl sm:text-4xl font-black uppercase leading-[1.03] tracking-tight text-white drop-shadow-lg">
+                    RECIBE EL 2027 EN LA CIMA DE LOS ANDES
+                </h1>
+                <p id="v-sub" class="text-sm text-slate-200 font-medium leading-relaxed max-w-md">
+                    Expediciones exclusivas en Cusco con Domos Glamping, guías UIAGM y cero multitudes.
+                </p>
+
+                <!-- BENEFICIOS / RUTAS -->
+                <div class="bg-slate-950/75 backdrop-blur-md border border-white/15 rounded-2xl p-4 space-y-2">
+                    <div class="flex items-center gap-2 text-xs font-bold text-amber-300">
+                        <i class="ri-checkbox-circle-fill text-orange-500 text-sm"></i>
+                        <span id="v-b1">Montaña de los 7 Colores Express — S/ 450</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs font-bold text-slate-100">
+                        <i class="ri-checkbox-circle-fill text-orange-500 text-sm"></i>
+                        <span id="v-b2">Circuito Ausangate 6D Glamping — S/ 2,100</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs font-bold text-slate-100">
+                        <i class="ri-checkbox-circle-fill text-orange-500 text-sm"></i>
+                        <span id="v-b3">Camino Inca a Machu Picchu 4D — S/ 2,450</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FOOTER CTA -->
+            <footer class="relative z-10 p-7 pt-4">
+                <div class="bg-gradient-to-r from-amber-500 to-orange-600 rounded-2xl p-4 flex items-center justify-between shadow-xl">
+                    <div>
+                        <div id="v-price" class="text-slate-950 font-black text-2xl leading-none">Desde S/ 450</div>
+                        <div id="v-cta" class="text-slate-900 font-extrabold text-[11px] uppercase tracking-wider mt-1">Separa con el 30% hoy</div>
+                    </div>
+                    <div class="text-right">
+                        <div class="bg-slate-950 text-white text-xs font-black px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+                            <i class="ri-whatsapp-fill text-emerald-400 text-base"></i> +51 958 050 928
+                        </div>
+                        <div class="text-[9px] font-bold text-slate-950 mt-1">www.lifextreme.com.pe</div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </main>
+
+    <script>
+        function initCatalog() {
+            const sel = document.getElementById('tour-select');
+            const list = Array.isArray(window.tours) ? window.tours : [];
+            sel.innerHTML = '<option value="">-- Personalizado (Año Nuevo 2027) --</option>' +
+                list.map(t => `<option value="${t.id}">${t.title} (${t.dept}) — S/ ${t.price}</option>`).join('');
+        }
+
+        function applySelectedTour() {
+            const id = Number(document.getElementById('tour-select').value);
+            if (!id || !Array.isArray(window.tours)) return;
+            const tour = window.tours.find(t => t.id === id);
+            if (!tour) return;
+            document.getElementById('f-title').value = tour.title.toUpperCase();
+            document.getElementById('f-sub').value = tour.detail || `${tour.duration} • Nivel ${tour.difficulty} en ${tour.dept}`;
+            document.getElementById('f-price').value = `S/ ${tour.price} x pax`;
+            document.getElementById('f-b1').value = `${tour.title} — ${tour.duration}`;
+            document.getElementById('f-b2').value = `Dificultad: ${tour.difficulty} • Salidas en ${tour.dept}`;
+            document.getElementById('f-b3').value = `Reserva flexible con 30% (S/ ${Math.round(tour.price * 0.3)})`;
+            if (tour.img) {
+                customUploadedBg = null;
+                document.getElementById('v-bg').src = tour.img;
+            }
+            updateFlyer();
+        }
+
+        let customUploadedBg = null;
+        function uploadRealPhoto(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                customUploadedBg = e.target.result;
+                document.getElementById('v-bg').src = customUploadedBg;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function changeFormat() {
+            const canvas = document.getElementById('flyer-canvas');
+            canvas.classList.remove('ratio-4x5', 'ratio-9x16', 'ratio-a4');
+            canvas.classList.add(document.getElementById('format-select').value);
+        }
+
+        function updateFlyer() {
+            document.getElementById('v-badge').textContent = document.getElementById('f-badge').value;
+            document.getElementById('v-title').textContent = document.getElementById('f-title').value;
+            document.getElementById('v-sub').textContent = document.getElementById('f-sub').value;
+            document.getElementById('v-price').textContent = document.getElementById('f-price').value;
+            document.getElementById('v-cta').textContent = document.getElementById('f-cta').value;
+            document.getElementById('v-b1').textContent = document.getElementById('f-b1').value;
+            document.getElementById('v-b2').textContent = document.getElementById('f-b2').value;
+            document.getElementById('v-b3').textContent = document.getElementById('f-b3').value;
+            if (!customUploadedBg) {
+                document.getElementById('v-bg').src = document.getElementById('bg-select').value;
+            }
+        }
+
+        async function generateCopyWithOllama() {
+            const btn = document.getElementById('btn-ollama');
+            const status = document.getElementById('ollama-status');
+            const model = document.getElementById('ollama-model').value;
+            const idea = document.getElementById('ai-prompt').value.trim();
+            btn.disabled = true;
+            status.textContent = `Generando copy publicitario con IA...`;
+            try {
+                const res = await fetch('/api/flyer-copy', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ model, idea })
+                });
+                const data = await res.json();
+                if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+                const parsed = data.copy || {};
+                if (parsed.badge) document.getElementById('f-badge').value = parsed.badge;
+                if (parsed.title) document.getElementById('f-title').value = parsed.title;
+                if (parsed.sub) document.getElementById('f-sub').value = parsed.sub;
+                if (parsed.b1) document.getElementById('f-b1').value = parsed.b1;
+                if (parsed.b2) document.getElementById('f-b2').value = parsed.b2;
+                if (parsed.b3) document.getElementById('f-b3').value = parsed.b3;
+                if (parsed.price) document.getElementById('f-price').value = parsed.price;
+                if (parsed.cta) document.getElementById('f-cta').value = parsed.cta;
+                updateFlyer();
+                status.textContent = `Copy actualizado con éxito (${data.source}).`;
+            } catch (err) {
+                status.textContent = `Error generando copy: ${err.message}`;
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        async function downloadPng() {
+            const node = document.getElementById('flyer-canvas');
+            const canvas = await html2canvas(node, { scale: 2, useCORS: true, backgroundColor: '#090d16' });
+            const link = document.createElement('a');
+            link.download = `flyer-lifextreme-${Date.now()}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => { initCatalog(); updateFlyer(); });
+    </script>
+</body>
+</html>

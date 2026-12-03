@@ -4,36 +4,98 @@
 // Con memoria conversacional, anti-repetición y cobertura total de destinos del Perú.
 // ==============================================================================
 
+import fs from 'fs';
+import path from 'path';
+
+// Cargar catálogo oficial sincronizado desde js/data.js
+let WEB_CATALOG = { tours: [], events: [], parks: [], guides: [], equips: [] };
+try {
+    const catalogPath = path.join(process.cwd(), 'backend', 'src', 'web_catalog.json');
+    if (fs.existsSync(catalogPath)) {
+        WEB_CATALOG = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+    }
+} catch (_) {}
+
+function normText(str) {
+    return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+}
+
+function searchWebCatalogForPrompt(query) {
+    const q = normText(query);
+    const sections = [];
+    const tours = WEB_CATALOG.tours || [];
+    const events = WEB_CATALOG.events || [];
+    const parks = WEB_CATALOG.parks || [];
+    const equips = WEB_CATALOG.equips || [];
+    const guides = WEB_CATALOG.guides || [];
+
+    const qWords = q.split(/\s+/).filter(w => w.length >= 4);
+
+    // Equipos (venta y alquiler)
+    if (/(equipo|alquiler|alquilar|renta|carpa|sleeping|bolsa de dormir|matra|casaca|parka|pantalon|piolet|crampon|casco|arnes|mochila|baston|gps|garmin)/.test(q) && equips.length) {
+        const matchedEq = equips.filter(eq => {
+            const txt = normText(`${eq.name} ${eq.cat} ${eq.destinos} ${eq.desc}`);
+            return qWords.some(w => txt.includes(w));
+        });
+        const list = (matchedEq.length ? matchedEq : equips).slice(0, 10);
+        sections.push('EQUIPAMIENTO TÉCNICO OFICIAL (VENTA Y ALQUILER):\n' + list.map(eq =>
+            `• ${eq.name} (${eq.cat}) — Venta: S/ ${eq.price} | Alquiler: S/ ${eq.rentPrice}/día | Destinos: ${eq.destinos}`
+        ).join('\n'));
+    }
+
+    // Eventos
+    if (/(evento|running|trail|maraton|carrera|competencia|festival|calendario)/.test(q) && events.length) {
+        const list = events.filter(e => !qWords.length || qWords.some(w => normText(`${e.title} ${e.dept} ${e.cat}`).includes(w))).slice(0, 8);
+        const finalEv = list.length ? list : events.slice(0, 8);
+        sections.push('EVENTOS OFICIALES:\n' + finalEv.map(e =>
+            `• ${e.title} (${e.dept}) — ${e.date} ${e.month} | ${e.cat} | Inscripción: S/ ${e.price}`
+        ).join('\n'));
+    }
+
+    // Parques
+    if (/(parque|escalada|roca|tirolesa|zipline|canopy|ferrata|puente|rapel|infraestructura)/.test(q) && parks.length) {
+        const list = parks.filter(p => qWords.some(w => normText(`${p.nombre_infraestructura} ${p.region} ${p.tipo}`).includes(w))).slice(0, 7);
+        const finalParks = list.length ? list : parks.slice(0, 7);
+        sections.push('PARQUES DE AVENTURA VERIFICADOS:\n' + finalParks.map(p =>
+            `• ${p.nombre_infraestructura} (${p.region}) — ${p.tipo} | Dificultad: ${p.nivel_dificultad} | S/ ${p.precio_estimado}`
+        ).join('\n'));
+    }
+
+    // Guías
+    if (/(guia|guias|instructor|uiagm|agmp|idioma)/.test(q) && guides.length) {
+        sections.push('GUÍAS OFICIALES:\n' + guides.map(g =>
+            `• ${g.name} (${g.region}) — ${g.specialty} | Exp: ${g.exp} | ${g.cert}`
+        ).join('\n'));
+    }
+
+    // Tours
+    if (tours.length) {
+        const matchedTours = tours.filter(t => {
+            const txt = normText(`${t.title} ${t.dept} ${t.detail}`);
+            return qWords.some(w => txt.includes(w));
+        });
+        const list = matchedTours.length ? matchedTours.slice(0, 12) : tours;
+        sections.push('CATÁLOGO OFICIAL DE TOURS (WWW.LIFEXTREME.COM.PE):\n' + list.map(t =>
+            `• [ID ${t.id}] ${t.title} (${t.dept}) — S/ ${t.price} | ${t.duration} | ${t.difficulty}`
+        ).join('\n'));
+    }
+
+    return sections.join('\n\n');
+}
+
 const SYSTEM_PROMPT_BASE = `Eres MAX 🏔️, el especialista en alta montaña, selva, costa y expediciones de Lifextreme Perú (certificado UIAGM / WFR).
 
 REGLAS DE COHERENCIA Y ESTILO (OBLIGATORIAS):
-1. RESPONDE DIRECTAMENTE A LA PREGUNTA O DESTINO EXACTO DEL USUARIO desde la primera línea (si pregunta por Gocta, habla de Gocta en Amazonas/Chachapoyas; si pregunta por Huaraz, habla de Huaraz; si pregunta por Cusco, habla de Cusco). NUNCA cambies de tema a Salkantay si el usuario pregunta por otro destino.
+1. RESPONDE DIRECTAMENTE A LA PREGUNTA O DESTINO EXACTO DEL USUARIO desde la primera línea. NUNCA cambies de tema a otro destino si el usuario preguntó por uno específico.
 2. Nunca repitas una respuesta anterior del historial.
 3. Mantén un tono cálido, experto, conciso y natural (máximo 2 párrafos cortos o viñetas limpias, entre 50 y 100 palabras).
 4. Si el usuario pide reservar, cotizar o separar cupo ("quiero reservar", "opciones de reserva", "separar fecha"), NO escribas listas ni pidas datos por texto: responde ÚNICAMENTE en 1 frase corta (máx. 18 palabras), ej.: "¡Listo! Completa estos 3 pasos rápidos aquí abajo para asegurar tu cupo:" (la web mostrará la tarjeta interactiva de 3 pasos debajo).
-5. Cierra con UNA pregunta consultiva relevante sobre el destino que el usuario está consultando (excepto cuando pide reservar).
-
-CATÁLOGO Y GEOGRAFÍA OFICIAL VERIFICADA DE LIFEXTREME PERÚ:
-• AMAZONAS / CHACHAPOYAS (Selva Alta Norte):
-  - Catarata de Gocta & Fortaleza de Kuélap (3D/2N o Full Day desde Chachapoyas): Caminata escénica por bosque de neblina desde Cocachimba o San Pablo de Valera hacia la Catarata de Gocta (771 metros de caída, una de las más altas del mundo, hábitat del gallito de las rocas y colibrí cola de espátula), combinada con la ciudadela amurallada de Kuélap en teleférico y Sarcófagos de Karajía. Tarifa: Full Day Gocta S/ 190 | Expedición Amazonas & Gocta 3D/2N S/ 890.
-• AMAZONÍA / SELVA BAJA (Iquitos y Madre de Dios):
-  - Reserva Nacional Pacaya Samiria desde Iquitos (5D/4N o 3D/2N): Navegación por la "Selva de los Espejos", delfines rosados, caminatas nocturnas y campamento inmersivo (S/ 1,650).
-  - Reserva Nacional Tambopata & Lago Sandoval en Puerto Maldonado (3D/2N): Collpa de guacamayos de Chuncho, nutrias gigantes y lodges amazónicos (S/ 950).
-• CUSCO — Travesías Multidía:
-  - Salkantay Trek & Domos Glamping a Machu Picchu (4D/3N): Laguna Humantay, noche en Domos Geodésicos en Soraypampa (3,900m), Abra Salkantay (4,630m) con desfase horario sin multitudes y cierre en Machu Picchu. Tarifa base: S/ 1,630 (All-Inclusive: S/ 1,850).
-  - Circuito Ausangate & 7 Lagunas Glamping (6D/5N): Alta montaña pura rodeando el Apu Ausangate (6,384m), pasos sobre 5,000m (Palomani), 7 Lagunas de Pacchanta y aguas termales. Tarifa base: S/ 1,880.
-  - Choquequirao Expedición Legendaria (4D/3N): Cañón del Apurímac y la ciudadela hermana de Machu Picchu (S/ 2,980).
-  - Camino Inca Clásico a Machu Picchu (4D/3N): Ingreso directo por la Puerta del Sol - Inti Punku (S/ 2,230).
-• CUSCO — Rutas de 1 Día:
-  - Montaña de 7 Colores (Vinicunca) & Valle Rojo Pro (1D, S/ 230), Laguna Humantay (1D, S/ 230), Cuatrimotos Maras Moray y Vía Ferrata & Zipline en el Valle Sagrado.
-• HUARAZ / CORDILLERA BLANCA (Áncash):
-  - Trekking Santa Cruz (4D/3N, S/ 980), Laguna 69 (1D, S/ 180) y Cumbre Glaciar Nevado Mateo 5,150m (1D, S/ 380 con equipo técnico Petzl/Grivel).
-• AREQUIPA, ICA Y LIMA:
-  - Arequipa: Trekking Cañón del Colca 3D/2N (S/ 630) y Ascenso Volcán Misti 5,825m 2D/1N (S/ 880).
-  - Ica: Tubulares & Sandboarding Pro en Dunas de Huacachina + Islas Ballestas Paracas (S/ 240).
-  - Lima: Parapente Costa Verde Miraflores (S/ 260) y Rafting/Canopy en Lunahuaná (S/ 220).
-• ESTÁNDARES DE OPERACIÓN LIFEXTREME:
-  - En treks de montaña incluimos Duffle Bag de 7 kg porteado por arrieros (Ley N° 31614), alimentación completa, guías UIAGM/WFR con oxímetro y oxígeno medicinal, y reserva flexible con el 30%.`;
+5. Usa SIEMPRE los precios, duraciones y nombres EXACTOS del CATÁLOGO OFICIAL inyectado abajo. Nunca inventes precios.
+6. Cierra con UNA pregunta consultiva relevante sobre el destino o equipo que el usuario está consultando (excepto cuando pide reservar).
+7. ESTÁNDARES DE OPERACIÓN LIFEXTREME: En treks de montaña incluimos Duffle Bag de 7 kg porteado por arrieros (Ley N° 31614), alimentación completa, guías UIAGM/WFR con oxímetro y oxígeno medicinal, y reserva flexible con el 30%.`;
 
 async function fetchWithTimeout(url, options, timeoutMs = 5000) {
     const controller = new AbortController();
@@ -360,7 +422,7 @@ export default async function handler(req, res) {
         const groqKey = (process.env.GROQ_API_KEY || '').trim();
         const groqModel = (process.env.GROQ_MODEL || 'openai/gpt-oss-120b').trim();
         const geminiKey = (process.env.GEMINI_API_KEY || '').trim();
-        const qdrantTunnelUrl = (process.env.QDRANT_TUNNEL_URL || '').replace(/\/$/, '');
+        const qdrantTunnelUrl = (process.env.QDRANT_TUNNEL_URL || 'https://max.lifextreme.store').replace(/\/$/, '');
 
         // 0. REGISTRO DIRECTO DE RESERVAS EN BACKEND QDRANT
         if (action === 'register_booking' && booking) {
@@ -387,7 +449,7 @@ export default async function handler(req, res) {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ message, history, profile })
-                }, 3500);
+                }, 6500);
                 if (qdrantRes.ok) {
                     const qdrantData = await qdrantRes.json();
                     const qdrantReply = qdrantData.mensaje || qdrantData.reply || '';
@@ -403,11 +465,12 @@ export default async function handler(req, res) {
 
         const hasBooking = Boolean(profile && profile.booking_code) || /\bLX-[A-Z0-9]{4,10}\b/i.test(message);
         const activeRoute = detectActiveRoute(message, history);
+        const catalogContext = searchWebCatalogForPrompt(message);
         const roleDirective = hasBooking
             ? `El usuario YA TIENE UNA RESERVA CONFIRMADA (${profile.booking_code || 'Activa'}). Atiéndelo como su Concierge Post-Venta.`
-            : `Destino/ruta detectado en la consulta actual: ${activeRoute.name} (${activeRoute.region}). Responde directamente sobre el destino que consulta el usuario sin desviarte a otra ruta.`;
+            : `Destino/ruta detectado en la consulta actual: ${activeRoute.name} (${activeRoute.region}). Responde directamente sobre lo que consulta el usuario sin desviarte.`;
 
-        const systemPrompt = `${SYSTEM_PROMPT_BASE}\n\nCONTEXTO ACTUAL DE LA SESIÓN:\n${roleDirective}`;
+        const systemPrompt = `${SYSTEM_PROMPT_BASE}\n\nCONTEXTO ACTUAL DE LA SESIÓN:\n${roleDirective}\n\n${catalogContext}`;
 
         const cleanHistory = Array.isArray(history)
             ? history.slice(-8).map(m => ({

@@ -450,125 +450,87 @@
     const q = String(query || '').toLowerCase() || recentContext;
 
     let tourId = lastSelectedBundle ? lastSelectedBundle.tourId : 1;
-    let tourTitle = lastSelectedBundle ? lastSelectedBundle.title : 'Salkantay Trek & Domos Glamping a Machu Picchu (4D/3N)';
+    let tourTitle = lastSelectedBundle ? lastSelectedBundle.title : 'Camino Inca a Machu Picchu 4D';
     let tourDept = lastSelectedBundle ? lastSelectedBundle.dept : 'Cusco';
-    let basePrice = lastSelectedBundle ? lastSelectedBundle.basePrice : 1630;
+    let basePrice = lastSelectedBundle ? lastSelectedBundle.basePrice : 2450;
 
-    const matchSource = (q.includes('gocta') || q.includes('chachapoyas') || q.includes('kuelap') || q.includes('amazonas') || q.includes('tambopata') || q.includes('ausangate') || q.includes('salkantay') || q.includes('choquequirao') || q.includes('camino inca') || q.includes('inca trail') || q.includes('vinicunca') || q.includes('colores') || q.includes('humantay') || q.includes('1 día') || q.includes('1 dia') || q.includes('full day') || q.includes('maras') || q.includes('moray') || q.includes('cuatrimoto') || q.includes('mateo') || q.includes('pastoruri') || q.includes('santa cruz') || q.includes('huaraz') || q.includes('laguna 69') || q.includes('colca') || q.includes('arequipa') || q.includes('misti') || q.includes('parapente') || q.includes('rafting') || q.includes('pacaya'))
+    const matchSource = (q.includes('gocta') || q.includes('chachapoyas') || q.includes('kuelap') || q.includes('amazonas') || q.includes('tambopata') || q.includes('ausangate') || q.includes('salkantay') || q.includes('choquequirao') || q.includes('camino inca') || q.includes('inca trail') || q.includes('vinicunca') || q.includes('colores') || q.includes('humantay') || q.includes('1 día') || q.includes('1 dia') || q.includes('full day') || q.includes('maras') || q.includes('moray') || q.includes('cuatrimoto') || q.includes('mateo') || q.includes('pastoruri') || q.includes('santa cruz') || q.includes('huaraz') || q.includes('laguna 69') || q.includes('colca') || q.includes('arequipa') || q.includes('misti') || q.includes('parapente') || q.includes('rafting') || q.includes('canotaje') || q.includes('pacaya') || q.includes('huascaran') || q.includes('ishinca') || q.includes('marcahuasi') || q.includes('mancora') || q.includes('paracas') || q.includes('titicaca'))
       ? q
       : recentContext;
 
-    if (matchSource.includes('gocta') || matchSource.includes('chachapoyas') || matchSource.includes('kuelap') || matchSource.includes('amazonas')) {
-      tourId = 15;
-      tourTitle = 'Expedición Catarata de Gocta & Kuélap (3D/2N)';
-      tourDept = 'Amazonas';
-      basePrice = 890;
-    } else if (matchSource.includes('tambopata')) {
-      tourId = 12;
-      tourTitle = 'Expedición Reserva Nacional Tambopata (3D/2N)';
-      tourDept = 'Madre de Dios';
-      basePrice = 950;
-    } else if (matchSource.includes('vinicunca') || matchSource.includes('colores')) {
-      tourId = 3;
-      tourTitle = 'Montaña de 7 Colores & Valle Rojo (1D)';
-      tourDept = 'Cusco';
-      basePrice = 230;
-    } else if (matchSource.includes('humantay') && !matchSource.includes('salkantay')) {
-      tourId = 3;
-      tourTitle = 'Laguna Humantay Pro (1D)';
-      tourDept = 'Cusco';
-      basePrice = 230;
-    } else if (matchSource.includes('maras') || matchSource.includes('moray') || matchSource.includes('cuatrimoto')) {
-      tourId = 3;
-      tourTitle = 'Cuatrimotos Maras & Moray VIP (1D)';
-      tourDept = 'Cusco';
-      basePrice = 230;
-    } else if ((matchSource.includes('1 día') || matchSource.includes('1 dia') || matchSource.includes('full day')) && !matchSource.includes('salkantay')) {
-      tourId = 3;
-      tourTitle = 'Montaña de 7 Colores & Valle Rojo (1D)';
-      tourDept = 'Cusco';
-      basePrice = 230;
-    } else if (matchSource.includes('ausangate')) {
-      tourId = 5;
-      tourTitle = 'Circuito Ausangate & 7 Lagunas Glamping (6D/5N)';
-      tourDept = 'Cusco';
-      basePrice = 1880;
-    } else if (matchSource.includes('choquequirao')) {
-      tourId = 4;
-      tourTitle = 'Choquequirao Expedición Legendaria (4D/3N)';
-      tourDept = 'Cusco';
-      basePrice = 2980;
-    } else if (matchSource.includes('camino inca') || matchSource.includes('inca trail')) {
-      tourId = 1;
-      tourTitle = 'Camino Inca Clásico a Machu Picchu (4D/3N)';
-      tourDept = 'Cusco';
-      basePrice = 2230;
-    } else if (matchSource.includes('salkantay')) {
-      tourId = 1;
-      tourTitle = 'Salkantay Trek & Domos Glamping a Machu Picchu (4D/3N)';
-      tourDept = 'Cusco';
-      basePrice = 1630;
-    } else if (matchSource.includes('vinicunca') || matchSource.includes('colores')) {
-      tourId = 3;
-      tourTitle = 'Montaña de los 7 Colores & Valle Rojo Pro';
-      tourDept = 'Cusco';
-      basePrice = 230;
-    } else if (matchSource.includes('humantay')) {
-      tourId = 3;
-      tourTitle = 'Laguna Humantay & Soraypampa Glamping';
-      tourDept = 'Cusco';
-      basePrice = 230;
-    } else if (matchSource.includes('mateo') || matchSource.includes('pastoruri')) {
-      tourId = 9;
-      tourTitle = 'Nevado Mateo 5,150m (Cumbre Glaciar)';
-      tourDept = 'Huaraz';
-      basePrice = 380;
-    } else if (matchSource.includes('santa cruz') || matchSource.includes('huaraz') || matchSource.includes('laguna 69')) {
-      tourId = 6;
-      tourTitle = 'Trekking Santa Cruz & Laguna 69 Cordillera Blanca (4D/3N)';
-      tourDept = 'Huaraz';
-      basePrice = 980;
-    } else if (matchSource.includes('colca') || matchSource.includes('arequipa')) {
-      tourId = 31;
-      tourTitle = 'Trekking Cañón del Colca (3D/2N)';
-      tourDept = 'Arequipa';
-      basePrice = 630;
-    } else if (matchSource.includes('misti')) {
-      tourId = 32;
-      tourTitle = 'Ascenso Volcán Misti 5,825m (2D/1N)';
-      tourDept = 'Arequipa';
-      basePrice = 880;
-    } else if (matchSource.includes('pacaya') || matchSource.includes('iquitos') || matchSource.includes('selva')) {
-      tourId = 11;
-      tourTitle = 'Expedición Pacaya Samiria Amazonía (5D/4N)';
-      tourDept = 'Iquitos';
-      basePrice = 1650;
-    } else if (matchSource.includes('parapente') || matchSource.includes('miraflores') || matchSource.includes('costa')) {
-      tourId = 36;
-      tourTitle = 'Parapente Táctico Costa Verde Miraflores';
-      tourDept = 'Lima';
-      basePrice = 260;
-    } else if (matchSource.includes('rafting') || matchSource.includes('lunahuana') || matchSource.includes('canete')) {
-      tourId = 33;
-      tourTitle = 'Rafting Extremo & Canopy Lunahuaná';
-      tourDept = 'Lima';
-      basePrice = 220;
-    } else if (matchSource.includes('machu picchu')) {
-      tourId = 1;
-      tourTitle = 'Salkantay Trek & Domos Glamping a Machu Picchu (4D/3N)';
-      tourDept = 'Cusco';
-      basePrice = 1630;
-    } else if (window.tours && Array.isArray(window.tours) && window.tours.length > 0) {
-      const words = q.split(/\s+/).filter(w => w.length >= 4);
-      const found = window.tours.find(t =>
-        words.some(w => t.title.toLowerCase().includes(w))
-      );
+    if (window.tours && Array.isArray(window.tours) && window.tours.length > 0) {
+      const normSrc = matchSource.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const words = normSrc.split(/\s+/).filter(w => w.length >= 4 && !['para', 'como', 'quiero', 'reservar', 'precio', 'cuanto', 'cuesta', 'tour', 'tours', 'peru'].includes(w));
+      const found = window.tours.find(t => {
+        const tNorm = `${t.title} ${t.dept}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        return words.some(w => tNorm.includes(w));
+      });
       if (found) {
         tourId = found.id;
         tourTitle = found.title;
         tourDept = found.dept;
         basePrice = Number(found.price) || 450;
       }
+    } else if (matchSource.includes('vinicunca') || matchSource.includes('colores')) {
+      tourId = 3;
+      tourTitle = 'Montaña de los 7 Colores Express';
+      tourDept = 'Cusco';
+      basePrice = 450;
+    } else if (matchSource.includes('ausangate')) {
+      tourId = 5;
+      tourTitle = 'Circuito Ausangate 6D';
+      tourDept = 'Cusco';
+      basePrice = 2100;
+    } else if (matchSource.includes('choquequirao')) {
+      tourId = 4;
+      tourTitle = 'Trekking Choquequirao 4D';
+      tourDept = 'Cusco';
+      basePrice = 3200;
+    } else if (matchSource.includes('camino inca') || matchSource.includes('inca trail') || matchSource.includes('machu picchu')) {
+      tourId = 1;
+      tourTitle = 'Camino Inca a Machu Picchu 4D';
+      tourDept = 'Cusco';
+      basePrice = 2450;
+    } else if (matchSource.includes('pastoruri')) {
+      tourId = 9;
+      tourTitle = 'Glaciar Pastoruri y Puya Raimondi';
+      tourDept = 'Huaraz';
+      basePrice = 280;
+    } else if (matchSource.includes('laguna 69')) {
+      tourId = 8;
+      tourTitle = 'Trekking Laguna 69 y Llanganuco';
+      tourDept = 'Huaraz';
+      basePrice = 350;
+    } else if (matchSource.includes('santa cruz') || matchSource.includes('huaraz')) {
+      tourId = 6;
+      tourTitle = 'Trekking Santa Cruz 4D';
+      tourDept = 'Huaraz';
+      basePrice = 1200;
+    } else if (matchSource.includes('colca')) {
+      tourId = 31;
+      tourTitle = 'Trekking Cañón del Colca 3D';
+      tourDept = 'Arequipa';
+      basePrice = 850;
+    } else if (matchSource.includes('misti')) {
+      tourId = 32;
+      tourTitle = 'Ascenso Volcán Misti 2D';
+      tourDept = 'Arequipa';
+      basePrice = 1100;
+    } else if (matchSource.includes('pacaya') || matchSource.includes('iquitos') || matchSource.includes('selva')) {
+      tourId = 11;
+      tourTitle = 'Expedición Pacaya Samiria 5D';
+      tourDept = 'Iquitos';
+      basePrice = 2800;
+    } else if (matchSource.includes('parapente')) {
+      tourId = 36;
+      tourTitle = 'Parapente Costa Verde';
+      tourDept = 'Lima';
+      basePrice = 280;
+    } else if (matchSource.includes('rafting') || matchSource.includes('canotaje')) {
+      tourId = 33;
+      tourTitle = 'Canotaje Río Chili (Rafting)';
+      tourDept = 'Arequipa';
+      basePrice = 150;
     }
 
     const gearPrice = 140; // Botas Gore-Tex, bastones carbono, arnes, casco
@@ -627,7 +589,7 @@
     }
     if (q.includes('1 dia') || q.includes('un dia') || q.includes('vinicunca') || q.includes('7 colores') || (q.includes('humantay') && !q.includes('salkantay'))) {
       return `Nuestras rutas de <strong>1 Día en Cusco (Montaña de 7 Colores + Valle Rojo y Laguna Humantay)</strong> operan con <strong>salida temprana anti-multitudes (03:30 am)</strong> para que disfrutes el paisaje sin aglomeraciones.<br><br>` +
-        `Incluyen transporte turístico, desayuno y almuerzo buffet andino, bastones de carbono, oxígeno médico a bordo y guía certificado (<strong>S/ 230</strong> por persona). ¿Te gustaría usarlas para aclimatarte antes de un trek más largo o como excursiones principales?`;
+        `Incluyen transporte turístico, desayuno y almuerzo andino, bastones de carbono, oxígeno médico a bordo y guía certificado (<strong>S/ 450</strong> por persona). ¿Te gustaría usarlas para aclimatarte antes de un trek más largo o como excursiones principales?`;
     }
     if (q.includes('otra') || q.includes('otrra') || q.includes('opcion') || q.includes('ppcion') || q.includes('alternativa') || q.includes('rutas') || q.includes('cuales') || q.includes('tours en cusco') || q.includes('tour en cusco') || q.includes('informacion de tour') || q.includes('que tours')) {
       return `En <strong>Cusco</strong> operamos dos categorías de experiencias según los días que tengas disponibles:<br><br>` +
@@ -683,16 +645,16 @@
   }
 
   const QUICK_BOOK_TOURS = [
-    { name: 'Montaña de 7 Colores & Valle Rojo (1D)', price: 230 },
-    { name: 'Laguna Humantay Pro (1D)', price: 230 },
-    { name: 'Cuatrimotos Maras & Moray VIP (1D)', price: 230 },
-    { name: 'Salkantay Trek & Domos Glamping (4D/3N)', price: 1630 },
-    { name: 'Circuito Ausangate & 7 Lagunas (6D/5N)', price: 1880 },
-    { name: 'Choquequirao Expedición (4D/3N)', price: 2980 },
-    { name: 'Camino Inca Clásico (4D/3N)', price: 2230 },
-    { name: 'Catarata de Gocta & Kuélap Amazonas (3D/2N)', price: 890 },
-    { name: 'Trekking Santa Cruz Huaraz (4D/3N)', price: 980 },
-    { name: 'Reserva Nacional Tambopata (3D/2N)', price: 950 }
+    { name: 'Camino Inca a Machu Picchu 4D', price: 2450 },
+    { name: 'Montaña de los 7 Colores Express', price: 450 },
+    { name: 'Trekking Choquequirao 4D', price: 3200 },
+    { name: 'Circuito Ausangate 6D', price: 2100 },
+    { name: 'Trekking Santa Cruz 4D', price: 1200 },
+    { name: 'Trekking Laguna 69 y Llanganuco', price: 350 },
+    { name: 'Expedición Pacaya Samiria 5D', price: 2800 },
+    { name: 'Trekking Cañón del Colca 3D', price: 850 },
+    { name: 'Ascenso Volcán Misti 2D', price: 1100 },
+    { name: 'Parapente Costa Verde', price: 280 }
   ];
 
   window.maxStepPax = function(cardId, delta) {
@@ -751,21 +713,26 @@
     const cardId = 'qb-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
     const defaultDate = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
 
-    // Asegurar que la ruta detectada aparezca seleccionada por defecto
-    const optionsList = [...QUICK_BOOK_TOURS];
+    // Asegurar que la ruta detectada aparezca seleccionada por defecto (usando catálogo vivo window.tours si está disponible)
+    const optionsList = (window.tours && Array.isArray(window.tours) && window.tours.length > 0)
+      ? window.tours.map(t => ({ name: t.title, price: Number(t.price) || 450 }))
+      : [...QUICK_BOOK_TOURS];
     const targetLower = (bundle.title || '').toLowerCase();
-    let matchedIndex = optionsList.findIndex(t =>
-      targetLower.includes('7 colores') && t.name.includes('7 Colores') ||
-      targetLower.includes('humantay') && t.name.includes('Humantay') ||
-      targetLower.includes('maras') && t.name.includes('Maras') ||
-      targetLower.includes('salkantay') && t.name.includes('Salkantay') ||
-      targetLower.includes('ausangate') && t.name.includes('Ausangate') ||
-      targetLower.includes('choquequirao') && t.name.includes('Choquequirao') ||
-      targetLower.includes('camino inca') && t.name.includes('Camino Inca') ||
-      targetLower.includes('gocta') && t.name.includes('Gocta') ||
-      targetLower.includes('santa cruz') && t.name.includes('Santa Cruz') ||
-      targetLower.includes('tambopata') && t.name.includes('Tambopata')
-    );
+    let matchedIndex = optionsList.findIndex(t => t.name.toLowerCase() === targetLower);
+    if (matchedIndex === -1) {
+      matchedIndex = optionsList.findIndex(t =>
+        (targetLower.includes('7 colores') && t.name.toLowerCase().includes('7 colores')) ||
+        (targetLower.includes('camino inca') && t.name.toLowerCase().includes('camino inca')) ||
+        (targetLower.includes('ausangate') && t.name.toLowerCase().includes('ausangate')) ||
+        (targetLower.includes('choquequirao') && t.name.toLowerCase().includes('choquequirao')) ||
+        (targetLower.includes('santa cruz') && t.name.toLowerCase().includes('santa cruz')) ||
+        (targetLower.includes('laguna 69') && t.name.toLowerCase().includes('laguna 69')) ||
+        (targetLower.includes('pacaya') && t.name.toLowerCase().includes('pacaya')) ||
+        (targetLower.includes('colca') && t.name.toLowerCase().includes('colca')) ||
+        (targetLower.includes('misti') && t.name.toLowerCase().includes('misti')) ||
+        (targetLower.includes('parapente') && t.name.toLowerCase().includes('parapente'))
+      );
+    }
     if (matchedIndex === -1) {
       optionsList.unshift({ name: bundle.title, price: bundle.basePrice });
       matchedIndex = 0;

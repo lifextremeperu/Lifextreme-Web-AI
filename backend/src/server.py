@@ -4,8 +4,11 @@ os.environ['OPENAI_BASE_URL'] = 'http://localhost:11434/v1'
 
 import re
 import json
+import time
 import asyncio
 import traceback
+from collections import defaultdict, deque
+from urllib.parse import quote
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
@@ -17,12 +20,12 @@ if str(_ROOT_DIR) not in sys.path:
 
 try:
     from .max_agent import process_message, process_message_stream
-    from .rag_service import find_matching_catalog_item
+    from .rag_service import find_matching_catalog_item, get_qdrant_health, WEB_CATALOG
     from .partner_agent import process_b2b_stream
     from .agents.router import router as multiagent_router
 except ImportError:
     from max_agent import process_message, process_message_stream
-    from rag_service import find_matching_catalog_item
+    from rag_service import find_matching_catalog_item, get_qdrant_health, WEB_CATALOG
     from partner_agent import process_b2b_stream
     from agents.router import router as multiagent_router
 
@@ -56,8 +59,26 @@ def _extract_pax(text: str, history: list) -> int:
     return 1
 
 
+# Rate limiting por IP (Vector #9: ventana deslizante de 60s)
+_RATE_BUCKETS: dict[str, deque] = defaultdict(deque)
+_RATE_LIMIT_MAX = int(os.getenv("MAX_RATE_LIMIT_PER_MIN", "30"))
+_RATE_LIMIT_WINDOW = 60.0
+
+
+def _enforce_rate_limit(request: Request) -> None:
+    ip = (request.headers.get("x-forwarded-for") or "").split(",")[0].strip() or (request.client.host if request.client else "unknown")
+    now = time.monotonic()
+    bucket = _RATE_BUCKETS[ip]
+    while bucket and (now - bucket[0]) > _RATE_LIMIT_WINDOW:
+        bucket.popleft()
+    if len(bucket) >= _RATE_LIMIT_MAX:
+        raise HTTPException(status_code=429, detail="Too many requests. Please wait a minute.")
+    bucket.append(now)
+
+
 @app.post("/webhook/lifextreme")
 async def chat_webhook(request: Request):
+    _enforce_rate_limit(request)
     try:
         data = await request.json()
         message = data.get("message", "").strip()
@@ -91,6 +112,7 @@ async def chat_webhook(request: Request):
 
 @app.post("/webhook/lifextreme/stream")
 async def chat_webhook_stream(request: Request):
+    _enforce_rate_limit(request)
     try:
         data = await request.json()
         message = data.get("message", "").strip()
@@ -109,22 +131,24 @@ async def chat_webhook_stream(request: Request):
                 raw_text = "".join(full_chunks).strip()
 
                 # 1. Extraer etiqueta [CARRITO: Tour | PrecioTotal | Pax] si el modelo la genero
+                #    SEGURIDAD (Vector #10): NUNCA confiar en el precio emitido por el LLM.
+                #    Resolver siempre el precio oficial desde web_catalog.json y validar pax (1..30).
                 cotizacion = None
                 cart_match = re.search(r"\[CARRITO:\s*([^|\]]+)\|\s*(\d+(?:\.\d+)?)\s*\|\s*(\d+)\s*\]", raw_text, re.IGNORECASE)
                 if cart_match:
                     tour_name = cart_match.group(1).strip()
-                    precio_total = int(float(cart_match.group(2)))
-                    pax = int(cart_match.group(3)) or 1
-                    if precio_total <= 0:
-                        item = find_matching_catalog_item(tour_name) or find_matching_catalog_item(raw_text)
-                        precio_total = (item["price_per_pax"] if item else 450) * pax
-                    cotizacion = {
-                        "tour": tour_name,
-                        "precio_total": precio_total,
-                        "pax": pax,
-                        "monto_reserva_hoy": round(precio_total * 0.30),
-                        "link_pago_niubiz": f"https://wa.me/51958050928?text=Hola%20Lifextreme,%20quiero%20reservar%20{tour_name}%20({pax}%20Pax)%20con%20el%2030%25%20(S/%20{round(precio_total*0.30)})"
-                    }
+                    pax = max(1, min(30, int(cart_match.group(3) or 1)))
+                    item = find_matching_catalog_item(tour_name) or find_matching_catalog_item(message)
+                    if item and item.get("price_per_pax", 0) > 0:
+                        official_tour = item["tour"]
+                        precio_total = int(item["price_per_pax"]) * pax
+                        cotizacion = {
+                            "tour": official_tour,
+                            "precio_total": precio_total,
+                            "pax": pax,
+                            "monto_reserva_hoy": round(precio_total * 0.30),
+                            "link_pago_niubiz": f"https://wa.me/51958050928?text=Hola%20Lifextreme,%20quiero%20reservar%20{quote(official_tour)}%20({pax}%20Pax)%20con%20el%2030%25%20(S/%20{round(precio_total*0.30)})"
+                        }
 
                 # Limpiar cualquier etiqueta [CARRITO...] completa o incompleta del texto visible
                 clean_text = re.sub(r"\[CARR[^\]]*\]?", "", raw_text, flags=re.IGNORECASE).strip()
@@ -195,24 +219,25 @@ async def chat_webhook_b2b_stream(request: Request):
 
 
 @app.get("/health")
-def health():
+async def health():
+    qdrant_status = await get_qdrant_health()
+    catalog_counts = {
+        "tours": len(WEB_CATALOG.get("tours", [])),
+        "events": len(WEB_CATALOG.get("events", [])),
+        "parks": len(WEB_CATALOG.get("parks", [])),
+        "guides": len(WEB_CATALOG.get("guides", [])),
+        "equips": len(WEB_CATALOG.get("equips", [])),
+    }
+    catalog_counts["total"] = sum(catalog_counts.values())
     return {
         "status": "LIFEXTREME MAX OS online",
-        "qdrant_vectors": 336869,
-        "collections": {
-            "Lifextreme_FQSA_Knowledge": 176216,
-            "Lifextreme_Knowledge": 160653
-        },
-        "catalog_items": {
-            "tours": 40,
-            "events": 28,
-            "parks": 164,
-            "guides": 4,
-            "equips": 15,
-            "total": 251
-        },
-        "rag": "Catalogo Oficial Web (40 Tours, 28 Eventos, 164 Parques) + Qdrant (336,869 vectores)",
+        "qdrant_online": qdrant_status.get("online", False),
+        "qdrant_vectors": qdrant_status.get("total_vectors", 0),
+        "collections": qdrant_status.get("collections", {}),
+        "qdrant_error": qdrant_status.get("error"),
+        "catalog_items": catalog_counts,
+        "rag": f"Catalogo Oficial Web ({catalog_counts['tours']} Tours, {catalog_counts['events']} Eventos, {catalog_counts['parks']} Parques, {catalog_counts['equips']} Equipos, {catalog_counts['guides']} Guias) + Qdrant ({qdrant_status.get('total_vectors', 0)} vectores)",
         "llm": "Groq LPU (openai/gpt-oss-120b) + Ollama Fallback",
-        "embedding": "FastEmbed Multilingual MiniLM-L12-v2 (384-dim)"
+        "embedding": "Ollama nomic-embed-text"
     }
 

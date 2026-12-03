@@ -366,1513 +366,281 @@
       "id": 201,
       "title": "Mi Primer Trail",
       "dept": "Lima",
-      "cat": "Trail Running",
       "date": "13",
       "month": "JUN",
-      "img": "https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=2070",
+      "cat": "Trail Running",
       "price": 80,
-      "detail": "Parque Ecológico de La Molina. Ideal para iniciantes.",
-      "whatYouDo": [
-        "Senderos cortos",
-        "Acompañamiento",
-        "Naturaleza"
-      ],
-      "fullItinerary": [
-        {
-          "day": "08:00",
-          "desc": "Recojo en el punto de encuentro."
-        },
-        {
-          "day": "10:00",
-          "desc": "Inicio de la actividad: Mi Primer Trail."
-        },
-        {
-          "day": "14:00",
-          "desc": "Retorno y fin del servicio."
-        }
-      ],
-      "notInc": [
-        "Vuelos",
-        "Gastos personales",
-        "Propinas"
-      ],
-      "recommendations": "Llevar bloqueador solar, agua y ropa cómoda para actividades al aire libre.",
-      "ageRating": "Adultos y menores +12 años acompañados.",
-      "steps": [
-        {
-          "n": "ri-flag-2-line",
-          "t": "Inicio",
-          "d": "La Molina"
-        },
-        {
-          "n": "ri-medal-line",
-          "t": "Meta",
-          "d": "Parque"
-        }
-      ],
-      "inc": [
-        "Dorsal",
-        "Hidratación",
-        "Medalla"
-      ]
+      "detail": "Parque Ecológico de La Molina. Ideal para iniciantes."
     },
     {
       "id": 202,
       "title": "Ruta de la Chirimoya",
       "dept": "Lima",
-      "cat": "Trail Running",
       "date": "14",
       "month": "JUN",
-      "img": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=2070",
+      "cat": "Trail Running",
       "price": 90,
-      "detail": "Carrera en Callahuanca, Huarochirí. Disfruta de paisajes y fruta fresca.",
-      "whatYouDo": [
-        "Ascensos",
-        "Senderos rurales",
-        "Degustación"
-      ],
-      "fullItinerary": [
-        {
-          "day": "08:00",
-          "desc": "Recojo en el punto de encuentro."
-        },
-        {
-          "day": "10:00",
-          "desc": "Inicio de la actividad: Ruta de la Chirimoya."
-        },
-        {
-          "day": "14:00",
-          "desc": "Retorno y fin del servicio."
-        }
-      ],
-      "notInc": [
-        "Vuelos",
-        "Gastos personales",
-        "Propinas"
-      ],
-      "recommendations": "Llevar bloqueador solar, agua y ropa cómoda para actividades al aire libre.",
-      "ageRating": "Adultos y menores +12 años acompañados.",
-      "steps": [
-        {
-          "n": "ri-flag-2-line",
-          "t": "Inicio",
-          "d": "Callahuanca"
-        },
-        {
-          "n": "ri-medal-line",
-          "t": "Meta",
-          "d": "Plaza"
-        }
-      ],
-      "inc": [
-        "Dorsal",
-        "Hidratación",
-        "Chirimoyas"
-      ]
+      "detail": "Carrera en Callahuanca, Huarochirí. Disfruta de paisajes y fruta fresca."
     },
     {
       "id": 203,
       "title": "Cajatambo Raid",
       "dept": "Lima",
-      "cat": "Expedición",
       "date": "14",
       "month": "JUN",
-      "img": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=2070",
+      "cat": "Expedición",
       "price": 150,
-      "detail": "Raid de aventura en la sierra de Lima.",
-      "whatYouDo": [
-        "Trek",
-        "Orientación",
-        "Clima andino"
-      ],
-      "fullItinerary": [
-        {
-          "day": "08:00",
-          "desc": "Recojo en el punto de encuentro."
-        },
-        {
-          "day": "10:00",
-          "desc": "Inicio de la actividad: Cajatambo Raid."
-        },
-        {
-          "day": "14:00",
-          "desc": "Retorno y fin del servicio."
-        }
-      ],
-      "notInc": [
-        "Vuelos",
-        "Gastos personales",
-        "Propinas"
-      ],
-      "recommendations": "Llevar bloqueador solar, agua y ropa cómoda para actividades al aire libre.",
-      "ageRating": "Adultos y menores +12 años acompañados.",
-      "steps": [
-        {
-          "n": "ri-compass-line",
-          "t": "Ruta",
-          "d": "Navegación"
-        },
-        {
-          "n": "ri-medal-line",
-          "t": "Cierre",
-          "d": "Cajatambo"
-        }
-      ],
-      "inc": [
-        "Mapa",
-        "Asistencia",
-        "Medalla"
-      ]
+      "detail": "Raid de aventura en la sierra de Lima."
     },
     {
       "id": 204,
       "title": "Geoconsciencia Quelccaya",
       "dept": "Cusco",
-      "cat": "Expedición",
       "date": "14",
       "month": "JUN",
-      "img": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=2070",
+      "cat": "Expedición",
       "price": 120,
-      "detail": "Salida al Sistema Glaciar Quelccaya y Suyuparina.",
-      "whatYouDo": [
-        "Trek Glaciar",
-        "Observación",
-        "Consciencia"
-      ],
-      "fullItinerary": [
-        {
-          "day": "08:00",
-          "desc": "Recojo en el punto de encuentro."
-        },
-        {
-          "day": "10:00",
-          "desc": "Inicio de la actividad: Geoconsciencia Quelccaya."
-        },
-        {
-          "day": "14:00",
-          "desc": "Retorno y fin del servicio."
-        }
-      ],
-      "notInc": [
-        "Vuelos",
-        "Gastos personales",
-        "Propinas"
-      ],
-      "recommendations": "Llevar bloqueador solar, agua y ropa cómoda para actividades al aire libre.",
-      "ageRating": "Adultos y menores +12 años acompañados.",
-      "steps": [
-        {
-          "n": "ri-snowflake-line",
-          "t": "Glaciar",
-          "d": "Ascenso"
-        },
-        {
-          "n": "ri-eye-line",
-          "t": "Observación",
-          "d": "Estudio"
-        }
-      ],
-      "inc": [
-        "Guía",
-        "Transporte",
-        "Snack"
-      ]
+      "detail": "Salida al Sistema Glaciar Quelccaya y Suyuparina."
     },
     {
       "id": 205,
       "title": "Tatoo Terra Challenge",
       "dept": "Lima",
-      "cat": "Trail & Enduro",
       "date": "20",
       "month": "JUN",
-      "img": "https://images.unsplash.com/photo-1544198365-f5d60b6d8190?q=80&w=2070",
+      "cat": "Trail & Enduro",
       "price": 180,
-      "detail": "Morro Edition en Chorrillos. Incluye Trail Running y MTB Enduro.",
-      "whatYouDo": [
-        "Rutas técnicas",
-        "Descensos Enduro",
-        "Medalla Finisher"
-      ],
-      "fullItinerary": [
-        {
-          "day": "08:00",
-          "desc": "Recojo en el punto de encuentro."
-        },
-        {
-          "day": "10:00",
-          "desc": "Inicio de la actividad: Tatoo Terra Challenge."
-        },
-        {
-          "day": "14:00",
-          "desc": "Retorno y fin del servicio."
-        }
-      ],
-      "notInc": [
-        "Vuelos",
-        "Gastos personales",
-        "Propinas"
-      ],
-      "recommendations": "Llevar bloqueador solar, agua y ropa cómoda para actividades al aire libre.",
-      "ageRating": "Adultos y menores +12 años acompañados.",
-      "steps": [
-        {
-          "n": "ri-riding-line",
-          "t": "Morro",
-          "d": "Desafío"
-        },
-        {
-          "n": "ri-medal-line",
-          "t": "Meta",
-          "d": "Playa"
-        }
-      ],
-      "inc": [
-        "Dorsal",
-        "Hidratación",
-        "Seguro"
-      ]
+      "detail": "Morro Edition en Chorrillos. Incluye Trail Running y MTB Enduro."
     },
     {
       "id": 206,
       "title": "Carrera Sauce",
       "dept": "San Martín",
-      "cat": "Trail Running",
       "date": "20",
       "month": "JUN",
-      "img": "https://images.unsplash.com/photo-1522163182402-834f60b58e26?q=80&w=2070",
+      "cat": "Trail Running",
       "price": 100,
-      "detail": "Corre bordeando la famosa Laguna Azul en Tarapoto.",
-      "whatYouDo": [
-        "Selva",
-        "Humedad",
-        "Barro"
-      ],
-      "fullItinerary": [
-        {
-          "day": "08:00",
-          "desc": "Recojo en el punto de encuentro."
-        },
-        {
-          "day": "10:00",
-          "desc": "Inicio de la actividad: Carrera Sauce."
-        },
-        {
-          "day": "14:00",
-          "desc": "Retorno y fin del servicio."
-        }
-      ],
-      "notInc": [
-        "Vuelos",
-        "Gastos personales",
-        "Propinas"
-      ],
-      "recommendations": "Llevar bloqueador solar, agua y ropa cómoda para actividades al aire libre.",
-      "ageRating": "Adultos y menores +12 años acompañados.",
-      "steps": [
-        {
-          "n": "ri-drop-line",
-          "t": "Laguna",
-          "d": "Ruta"
-        },
-        {
-          "n": "ri-medal-line",
-          "t": "Meta",
-          "d": "Pueblo"
-        }
-      ],
-      "inc": [
-        "Dorsal",
-        "Hidratación",
-        "Medalla"
-      ]
+      "detail": "Corre bordeando la famosa Laguna Azul en Tarapoto."
     },
     {
       "id": 207,
       "title": "Marcahuasi Ultra SkyRunning",
       "dept": "Lima",
-      "cat": "Ultra Trail",
       "date": "26",
       "month": "JUN",
-      "img": "https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=2070",
+      "cat": "Ultra Trail",
       "price": 250,
-      "detail": "El MUT. Ascenso brutal hasta el bosque de piedras de Marcahuasi.",
-      "whatYouDo": [
-        "SkyRunning",
-        "Altura extrema",
-        "Desnivel"
-      ],
-      "fullItinerary": [
-        {
-          "day": "08:00",
-          "desc": "Recojo en el punto de encuentro."
-        },
-        {
-          "day": "10:00",
-          "desc": "Inicio de la actividad: Marcahuasi Ultra SkyRunning."
-        },
-        {
-          "day": "14:00",
-          "desc": "Retorno y fin del servicio."
-        }
-      ],
-      "notInc": [
-        "Vuelos",
-        "Gastos personales",
-        "Propinas"
-      ],
-      "recommendations": "Llevar bloqueador solar, agua y ropa cómoda para actividades al aire libre.",
-      "ageRating": "Adultos y menores +12 años acompañados.",
-      "steps": [
-        {
-          "n": "ri-arrow-up-line",
-          "t": "Ascenso",
-          "d": "San Pedro"
-        },
-        {
-          "n": "ri-landscape-line",
-          "t": "Meseta",
-          "d": "Marcahuasi"
-        }
-      ],
-      "inc": [
-        "Dorsal tracker",
-        "Puntos abasto",
-        "Polo Finisher"
-      ]
+      "detail": "El MUT. Ascenso brutal hasta el bosque de piedras de Marcahuasi."
     },
     {
       "id": 208,
       "title": "Picha Trail Fest",
       "dept": "Junín",
-      "cat": "Trail Running",
       "date": "28",
       "month": "JUN",
-      "img": "https://images.unsplash.com/photo-1545205597-3d9d02c29597?q=80&w=2070",
+      "cat": "Trail Running",
       "price": 120,
-      "detail": "Festival de Trail en la sierra central del Perú.",
-      "whatYouDo": [
-        "Valles",
-        "Río",
-        "Naturaleza"
-      ],
-      "fullItinerary": [
-        {
-          "day": "08:00",
-          "desc": "Recojo en el punto de encuentro."
-        },
-        {
-          "day": "10:00",
-          "desc": "Inicio de la actividad: Picha Trail Fest."
-        },
-        {
-          "day": "14:00",
-          "desc": "Retorno y fin del servicio."
-        }
-      ],
-      "notInc": [
-        "Vuelos",
-        "Gastos personales",
-        "Propinas"
-      ],
-      "recommendations": "Llevar bloqueador solar, agua y ropa cómoda para actividades al aire libre.",
-      "ageRating": "Adultos y menores +12 años acompañados.",
-      "steps": [
-        {
-          "n": "ri-flag-2-line",
-          "t": "Inicio",
-          "d": "Valle"
-        },
-        {
-          "n": "ri-medal-line",
-          "t": "Meta",
-          "d": "Centro"
-        }
-      ],
-      "inc": [
-        "Dorsal",
-        "Hidratación",
-        "Fiesta"
-      ]
+      "detail": "Festival de Trail en la sierra central del Perú."
     },
     {
       "id": 209,
       "title": "Ranking Nac. DH 2da Válida",
       "dept": "Apurímac",
-      "cat": "MTB DH",
       "date": "13",
       "month": "JUN",
-      "img": "https://images.unsplash.com/photo-1544198365-f5d60b6d8190?q=80&w=2070",
+      "cat": "MTB DH",
       "price": 150,
-      "detail": "Campeonato Nacional de Downhill en Andahuaylas.",
-      "whatYouDo": [
-        "Descenso extremo",
-        "Saltos",
-        "Velocidad"
-      ],
-      "fullItinerary": [
-        {
-          "day": "08:00",
-          "desc": "Recojo en el punto de encuentro."
-        },
-        {
-          "day": "10:00",
-          "desc": "Inicio de la actividad: Ranking Nac. DH 2da Válida."
-        },
-        {
-          "day": "14:00",
-          "desc": "Retorno y fin del servicio."
-        }
-      ],
-      "notInc": [
-        "Vuelos",
-        "Gastos personales",
-        "Propinas"
-      ],
-      "recommendations": "Llevar bloqueador solar, agua y ropa cómoda para actividades al aire libre.",
-      "ageRating": "Adultos y menores +12 años acompañados.",
-      "steps": [
-        {
-          "n": "ri-arrow-down-line",
-          "t": "Partida",
-          "d": "Cima"
-        },
-        {
-          "n": "ri-flag-checkered-line",
-          "t": "Llegada",
-          "d": "Valle"
-        }
-      ],
-      "inc": [
-        "Remonte",
-        "Cronometraje",
-        "Seguro"
-      ]
+      "detail": "Campeonato Nacional de Downhill en Andahuaylas."
     },
     {
       "id": 210,
       "title": "Andes Pacific MTB Cup",
       "dept": "Lima",
-      "cat": "MTB Enduro",
       "date": "20",
       "month": "JUN",
-      "img": "https://images.unsplash.com/photo-1534067783941-51c9c23ecefd?q=80&w=2070",
+      "cat": "MTB Enduro",
       "price": 160,
-      "detail": "Copa Internacional de Enduro en Huachupampa.",
-      "whatYouDo": [
-        "Enduro",
-        "Zonas técnicas",
-        "Roca"
-      ],
-      "fullItinerary": [
-        {
-          "day": "08:00",
-          "desc": "Recojo en el punto de encuentro."
-        },
-        {
-          "day": "10:00",
-          "desc": "Inicio de la actividad: Andes Pacific MTB Cup."
-        },
-        {
-          "day": "14:00",
-          "desc": "Retorno y fin del servicio."
-        }
-      ],
-      "notInc": [
-        "Vuelos",
-        "Gastos personales",
-        "Propinas"
-      ],
-      "recommendations": "Llevar bloqueador solar, agua y ropa cómoda para actividades al aire libre.",
-      "ageRating": "Adultos y menores +12 años acompañados.",
-      "steps": [
-        {
-          "n": "ri-riding-line",
-          "t": "Especial 1",
-          "d": "Sierra"
-        },
-        {
-          "n": "ri-flag-checkered-line",
-          "t": "Liaison",
-          "d": "Plaza"
-        }
-      ],
-      "inc": [
-        "Chip",
-        "Abastecimiento",
-        "Medalla"
-      ]
+      "detail": "Copa Internacional de Enduro en Huachupampa."
     },
     {
       "id": 211,
       "title": "Ranking Nac. XCO 4ta Válida",
       "dept": "Arequipa",
-      "cat": "MTB XCO",
       "date": "21",
       "month": "JUN",
-      "img": "https://images.unsplash.com/photo-1517604931442-7105376f7c04?q=80&w=2070",
+      "cat": "MTB XCO",
       "price": 140,
-      "detail": "Cross Country Olímpico en Arequipa.",
-      "whatYouDo": [
-        "Circuitos técnicos",
-        "Explosividad",
-        "Altitud"
-      ],
-      "fullItinerary": [
-        {
-          "day": "08:00",
-          "desc": "Recojo en el punto de encuentro."
-        },
-        {
-          "day": "10:00",
-          "desc": "Inicio de la actividad: Ranking Nac. XCO 4ta Válida."
-        },
-        {
-          "day": "14:00",
-          "desc": "Retorno y fin del servicio."
-        }
-      ],
-      "notInc": [
-        "Vuelos",
-        "Gastos personales",
-        "Propinas"
-      ],
-      "recommendations": "Llevar bloqueador solar, agua y ropa cómoda para actividades al aire libre.",
-      "ageRating": "Adultos y menores +12 años acompañados.",
-      "steps": [
-        {
-          "n": "ri-riding-line",
-          "t": "Circuito",
-          "d": "Vueltas"
-        },
-        {
-          "n": "ri-trophy-line",
-          "t": "Podio",
-          "d": "Premiación"
-        }
-      ],
-      "inc": [
-        "Dorsal",
-        "Cronometraje",
-        "Jueces UCI"
-      ]
+      "detail": "Cross Country Olímpico en Arequipa."
     },
     {
       "id": 212,
       "title": "Ultra Trail Cordillera Blanca",
       "dept": "Huaraz",
-      "cat": "Ultra Trail",
       "date": "02",
       "month": "JUL",
-      "img": "https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=2070",
+      "cat": "Ultra Trail",
       "price": 350,
-      "detail": "UTCB. Corre bajo los glaciares tropicales más altos del mundo.",
-      "whatYouDo": [
-        "Rutas 12K a 50K",
-        "Vistas Glaciares",
-        "Altitud extrema"
-      ],
-      "fullItinerary": [
-        {
-          "day": "08:00",
-          "desc": "Recojo en el punto de encuentro."
-        },
-        {
-          "day": "10:00",
-          "desc": "Inicio de la actividad: Ultra Trail Cordillera Blanca."
-        },
-        {
-          "day": "14:00",
-          "desc": "Retorno y fin del servicio."
-        }
-      ],
-      "notInc": [
-        "Vuelos",
-        "Gastos personales",
-        "Propinas"
-      ],
-      "recommendations": "Llevar bloqueador solar, agua y ropa cómoda para actividades al aire libre.",
-      "ageRating": "Adultos y menores +12 años acompañados.",
-      "steps": [
-        {
-          "n": "ri-flag-2-line",
-          "t": "Huaraz",
-          "d": "Partida"
-        },
-        {
-          "n": "ri-trophy-line",
-          "t": "Meta",
-          "d": "Llegada"
-        }
-      ],
-      "inc": [
-        "Kit UTCB",
-        "Puntos de Abasto",
-        "Medalla"
-      ]
+      "detail": "UTCB. Corre bajo los glaciares tropicales más altos del mundo."
     },
     {
       "id": 213,
       "title": "Ai Apaec Trail",
       "dept": "La Libertad",
-      "cat": "Trail Running",
       "date": "12",
       "month": "JUL",
-      "img": "https://images.unsplash.com/photo-1440342359743-84fcb8c21f21?q=80&w=2070",
+      "cat": "Trail Running",
       "price": 90,
-      "detail": "Ruta moche en Trujillo. Corriendo entre dunas y ruinas.",
-      "whatYouDo": [
-        "Arena",
-        "Calor",
-        "Ruinas"
-      ],
-      "fullItinerary": [
-        {
-          "day": "08:00",
-          "desc": "Recojo en el punto de encuentro."
-        },
-        {
-          "day": "10:00",
-          "desc": "Inicio de la actividad: Ai Apaec Trail."
-        },
-        {
-          "day": "14:00",
-          "desc": "Retorno y fin del servicio."
-        }
-      ],
-      "notInc": [
-        "Vuelos",
-        "Gastos personales",
-        "Propinas"
-      ],
-      "recommendations": "Llevar bloqueador solar, agua y ropa cómoda para actividades al aire libre.",
-      "ageRating": "Adultos y menores +12 años acompañados.",
-      "steps": [
-        {
-          "n": "ri-sun-line",
-          "t": "Desierto",
-          "d": "Ruta"
-        },
-        {
-          "n": "ri-medal-line",
-          "t": "Moche",
-          "d": "Meta"
-        }
-      ],
-      "inc": [
-        "Dorsal",
-        "Hidratación",
-        "Medalla"
-      ]
+      "detail": "Ruta moche en Trujillo. Corriendo entre dunas y ruinas."
     },
     {
       "id": 214,
       "title": "Sierra Andina Mountain Trail",
       "dept": "Huaraz",
-      "cat": "Trail Running",
       "date": "19",
       "month": "JUL",
-      "img": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=2070",
+      "cat": "Trail Running",
       "price": 200,
-      "detail": "Carrera extrema en Matara, Áncash.",
-      "whatYouDo": [
-        "Desnivel",
-        "Alta montaña",
-        "Frío"
-      ],
-      "fullItinerary": [
-        {
-          "day": "08:00",
-          "desc": "Recojo en el punto de encuentro."
-        },
-        {
-          "day": "10:00",
-          "desc": "Inicio de la actividad: Sierra Andina Mountain Trail."
-        },
-        {
-          "day": "14:00",
-          "desc": "Retorno y fin del servicio."
-        }
-      ],
-      "notInc": [
-        "Vuelos",
-        "Gastos personales",
-        "Propinas"
-      ],
-      "recommendations": "Llevar bloqueador solar, agua y ropa cómoda para actividades al aire libre.",
-      "ageRating": "Adultos y menores +12 años acompañados.",
-      "steps": [
-        {
-          "n": "ri-arrow-up-line",
-          "t": "Ascenso",
-          "d": "Paso"
-        },
-        {
-          "n": "ri-flag-checkered-line",
-          "t": "Meta",
-          "d": "Pueblo"
-        }
-      ],
-      "inc": [
-        "Dorsal",
-        "Cerveza SAMT",
-        "Medalla"
-      ]
+      "detail": "Carrera extrema en Matara, Áncash."
     },
     {
       "id": 215,
       "title": "Desafío Manchay",
       "dept": "Lima",
-      "cat": "Trail Running",
       "date": "19",
       "month": "JUL",
-      "img": "https://images.unsplash.com/photo-1545205597-3d9d02c29597?q=80&w=2070",
+      "cat": "Trail Running",
       "price": 80,
-      "detail": "Carrera local de cerros y arenales en Lima.",
-      "whatYouDo": [
-        "Lomas",
-        "Arena",
-        "Ascensos cortos"
-      ],
-      "fullItinerary": [
-        {
-          "day": "08:00",
-          "desc": "Recojo en el punto de encuentro."
-        },
-        {
-          "day": "10:00",
-          "desc": "Inicio de la actividad: Desafío Manchay."
-        },
-        {
-          "day": "14:00",
-          "desc": "Retorno y fin del servicio."
-        }
-      ],
-      "notInc": [
-        "Vuelos",
-        "Gastos personales",
-        "Propinas"
-      ],
-      "recommendations": "Llevar bloqueador solar, agua y ropa cómoda para actividades al aire libre.",
-      "ageRating": "Adultos y menores +12 años acompañados.",
-      "steps": [
-        {
-          "n": "ri-flag-2-line",
-          "t": "Inicio",
-          "d": "Manchay"
-        },
-        {
-          "n": "ri-medal-line",
-          "t": "Meta",
-          "d": "Plaza"
-        }
-      ],
-      "inc": [
-        "Dorsal",
-        "Agua",
-        "Medalla"
-      ]
+      "detail": "Carrera local de cerros y arenales en Lima."
     },
     {
       "id": 216,
       "title": "Tingo María Trail",
       "dept": "Huánuco",
-      "cat": "Trail Running",
       "date": "25",
       "month": "JUL",
-      "img": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=2070",
+      "cat": "Trail Running",
       "price": 150,
-      "detail": "Corre en la selva alta, cerca de la Bella Durmiente.",
-      "whatYouDo": [
-        "Humedad",
-        "Barro",
-        "Vegetación"
-      ],
-      "fullItinerary": [
-        {
-          "day": "08:00",
-          "desc": "Recojo en el punto de encuentro."
-        },
-        {
-          "day": "10:00",
-          "desc": "Inicio de la actividad: Tingo María Trail."
-        },
-        {
-          "day": "14:00",
-          "desc": "Retorno y fin del servicio."
-        }
-      ],
-      "notInc": [
-        "Vuelos",
-        "Gastos personales",
-        "Propinas"
-      ],
-      "recommendations": "Llevar bloqueador solar, agua y ropa cómoda para actividades al aire libre.",
-      "ageRating": "Adultos y menores +12 años acompañados.",
-      "steps": [
-        {
-          "n": "ri-leaf-line",
-          "t": "Selva",
-          "d": "Ruta"
-        },
-        {
-          "n": "ri-medal-line",
-          "t": "Meta",
-          "d": "Cueva"
-        }
-      ],
-      "inc": [
-        "Dorsal",
-        "Kit supervivencia",
-        "Fiesta Finisher"
-      ]
+      "detail": "Corre en la selva alta, cerca de la Bella Durmiente."
     },
     {
       "id": 217,
       "title": "Valley Camp",
       "dept": "Cusco",
-      "cat": "Expedición",
       "date": "27",
       "month": "JUL",
-      "img": "https://images.unsplash.com/photo-1522163182402-834f60b58e26?q=80&w=2070",
+      "cat": "Expedición",
       "price": 850,
-      "detail": "Campamento de Exploradores en Urubamba.",
-      "whatYouDo": [
-        "Supervivencia",
-        "Trek",
-        "Cultura"
-      ],
-      "fullItinerary": [
-        {
-          "day": "08:00",
-          "desc": "Recojo en el punto de encuentro."
-        },
-        {
-          "day": "10:00",
-          "desc": "Inicio de la actividad: Valley Camp."
-        },
-        {
-          "day": "14:00",
-          "desc": "Retorno y fin del servicio."
-        }
-      ],
-      "notInc": [
-        "Vuelos",
-        "Gastos personales",
-        "Propinas"
-      ],
-      "recommendations": "Llevar bloqueador solar, agua y ropa cómoda para actividades al aire libre.",
-      "ageRating": "Adultos y menores +12 años acompañados.",
-      "steps": [
-        {
-          "n": "ri-tent-line",
-          "t": "Base",
-          "d": "Valle"
-        },
-        {
-          "n": "ri-compass-line",
-          "t": "Explorar",
-          "d": "Montañas"
-        }
-      ],
-      "inc": [
-        "Carpas",
-        "Alimentación",
-        "Guías"
-      ]
+      "detail": "Campamento de Exploradores en Urubamba."
     },
     {
       "id": 218,
       "title": "Ranking Nac. DH 3ra Válida",
       "dept": "Cusco",
-      "cat": "MTB DH",
       "date": "11",
       "month": "JUL",
-      "img": "https://images.unsplash.com/photo-1544198365-f5d60b6d8190?q=80&w=2070",
+      "cat": "MTB DH",
       "price": 150,
-      "detail": "Downhill Nacional en los senderos sagrados del Cusco.",
-      "whatYouDo": [
-        "Descenso extremo",
-        "Piedra inca",
-        "Drops"
-      ],
-      "fullItinerary": [
-        {
-          "day": "08:00",
-          "desc": "Recojo en el punto de encuentro."
-        },
-        {
-          "day": "10:00",
-          "desc": "Inicio de la actividad: Ranking Nac. DH 3ra Válida."
-        },
-        {
-          "day": "14:00",
-          "desc": "Retorno y fin del servicio."
-        }
-      ],
-      "notInc": [
-        "Vuelos",
-        "Gastos personales",
-        "Propinas"
-      ],
-      "recommendations": "Llevar bloqueador solar, agua y ropa cómoda para actividades al aire libre.",
-      "ageRating": "Adultos y menores +12 años acompañados.",
-      "steps": [
-        {
-          "n": "ri-arrow-down-line",
-          "t": "Partida",
-          "d": "Cima"
-        },
-        {
-          "n": "ri-flag-checkered-line",
-          "t": "Llegada",
-          "d": "Valle"
-        }
-      ],
-      "inc": [
-        "Remonte",
-        "Cronometraje",
-        "Seguro"
-      ]
+      "detail": "Downhill Nacional en los senderos sagrados del Cusco."
     },
     {
       "id": 219,
       "title": "adidas Andes Race",
       "dept": "Cusco",
-      "cat": "Ultra Maratón",
       "date": "14",
       "month": "AGO",
-      "img": "https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=2070",
+      "cat": "Ultra Maratón",
       "price": 480,
-      "detail": "Una de las ultra maratones más exigentes del calendario andino.",
-      "whatYouDo": [
-        "Running 100k",
-        "Pasos a 4500m",
-        "Vistas del Valle"
-      ],
-      "fullItinerary": [
-        {
-          "day": "08:00",
-          "desc": "Recojo en el punto de encuentro."
-        },
-        {
-          "day": "10:00",
-          "desc": "Inicio de la actividad: adidas Andes Race."
-        },
-        {
-          "day": "14:00",
-          "desc": "Retorno y fin del servicio."
-        }
-      ],
-      "notInc": [
-        "Vuelos",
-        "Gastos personales",
-        "Propinas"
-      ],
-      "recommendations": "Llevar bloqueador solar, agua y ropa cómoda para actividades al aire libre.",
-      "ageRating": "Adultos y menores +12 años acompañados.",
-      "steps": [
-        {
-          "n": "ri-flag-2-line",
-          "t": "Partida",
-          "d": "Valle"
-        },
-        {
-          "n": "ri-trophy-line",
-          "t": "Meta",
-          "d": "Ollantaytambo"
-        }
-      ],
-      "inc": [
-        "Kit Corredor",
-        "Medalla Inka",
-        "Seguro"
-      ]
+      "detail": "Una de las ultra maratones más exigentes del calendario andino."
     },
     {
       "id": 220,
       "title": "Ranking Nac. DH 4ta Válida",
       "dept": "Cajamarca",
-      "cat": "MTB DH",
       "date": "14",
       "month": "AGO",
-      "img": "https://images.unsplash.com/photo-1534067783941-51c9c23ecefd?q=80&w=2070",
+      "cat": "MTB DH",
       "price": 150,
-      "detail": "Downhill Nacional en Cajamarca.",
-      "whatYouDo": [
-        "Descenso extremo",
-        "Tierra suelta",
-        "Curvas"
-      ],
-      "fullItinerary": [
-        {
-          "day": "08:00",
-          "desc": "Recojo en el punto de encuentro."
-        },
-        {
-          "day": "10:00",
-          "desc": "Inicio de la actividad: Ranking Nac. DH 4ta Válida."
-        },
-        {
-          "day": "14:00",
-          "desc": "Retorno y fin del servicio."
-        }
-      ],
-      "notInc": [
-        "Vuelos",
-        "Gastos personales",
-        "Propinas"
-      ],
-      "recommendations": "Llevar bloqueador solar, agua y ropa cómoda para actividades al aire libre.",
-      "ageRating": "Adultos y menores +12 años acompañados.",
-      "steps": [
-        {
-          "n": "ri-arrow-down-line",
-          "t": "Partida",
-          "d": "Cima"
-        },
-        {
-          "n": "ri-flag-checkered-line",
-          "t": "Llegada",
-          "d": "Base"
-        }
-      ],
-      "inc": [
-        "Remonte",
-        "Cronometraje",
-        "Seguro"
-      ]
+      "detail": "Downhill Nacional en Cajamarca."
     },
     {
       "id": 221,
       "title": "Ranking Nac. XCO 5ta Válida",
       "dept": "Cusco",
-      "cat": "MTB XCO",
       "date": "23",
       "month": "AGO",
-      "img": "https://images.unsplash.com/photo-1517604931442-7105376f7c04?q=80&w=2070",
+      "cat": "MTB XCO",
       "price": 140,
-      "detail": "Penúltima fecha del circuito XCO.",
-      "whatYouDo": [
-        "Circuito",
-        "Rock gardens",
-        "Altitud"
-      ],
-      "fullItinerary": [
-        {
-          "day": "08:00",
-          "desc": "Recojo en el punto de encuentro."
-        },
-        {
-          "day": "10:00",
-          "desc": "Inicio de la actividad: Ranking Nac. XCO 5ta Válida."
-        },
-        {
-          "day": "14:00",
-          "desc": "Retorno y fin del servicio."
-        }
-      ],
-      "notInc": [
-        "Vuelos",
-        "Gastos personales",
-        "Propinas"
-      ],
-      "recommendations": "Llevar bloqueador solar, agua y ropa cómoda para actividades al aire libre.",
-      "ageRating": "Adultos y menores +12 años acompañados.",
-      "steps": [
-        {
-          "n": "ri-riding-line",
-          "t": "Circuito",
-          "d": "Vueltas"
-        },
-        {
-          "n": "ri-trophy-line",
-          "t": "Podio",
-          "d": "Premiación"
-        }
-      ],
-      "inc": [
-        "Dorsal",
-        "Cronometraje",
-        "Jueces UCI"
-      ]
+      "detail": "Penúltima fecha del circuito XCO."
     },
     {
       "id": 222,
       "title": "Sudamericano BMX Racing",
       "dept": "Lima",
-      "cat": "BMX",
       "date": "19",
       "month": "SEP",
-      "img": "https://images.unsplash.com/photo-1544198365-f5d60b6d8190?q=80&w=2070",
+      "cat": "BMX",
       "price": 200,
-      "detail": "Campeonato Sudamericano y Latinoamericano BMX en la Costa Verde.",
-      "whatYouDo": [
-        "BMX Racing",
-        "Saltos triples",
-        "Competición intl"
-      ],
-      "fullItinerary": [
-        {
-          "day": "08:00",
-          "desc": "Recojo en el punto de encuentro."
-        },
-        {
-          "day": "10:00",
-          "desc": "Inicio de la actividad: Sudamericano BMX Racing."
-        },
-        {
-          "day": "14:00",
-          "desc": "Retorno y fin del servicio."
-        }
-      ],
-      "notInc": [
-        "Vuelos",
-        "Gastos personales",
-        "Propinas"
-      ],
-      "recommendations": "Llevar bloqueador solar, agua y ropa cómoda para actividades al aire libre.",
-      "ageRating": "Adultos y menores +12 años acompañados.",
-      "steps": [
-        {
-          "n": "ri-riding-line",
-          "t": "Pista",
-          "d": "Clasificación"
-        },
-        {
-          "n": "ri-trophy-line",
-          "t": "Finales",
-          "d": "Podio"
-        }
-      ],
-      "inc": [
-        "Acceso a pista",
-        "Seguro",
-        "Placa UCI"
-      ]
+      "detail": "Campeonato Sudamericano y Latinoamericano BMX en la Costa Verde."
     },
     {
       "id": 223,
       "title": "Ranking Nac. DH 5ta Válida",
       "dept": "Lima",
-      "cat": "MTB DH",
       "date": "26",
       "month": "SEP",
-      "img": "https://images.unsplash.com/photo-1534067783941-51c9c23ecefd?q=80&w=2070",
+      "cat": "MTB DH",
       "price": 150,
-      "detail": "Circuito DH en Amancay.",
-      "whatYouDo": [
-        "Roca",
-        "Polvo",
-        "Inclinación"
-      ],
-      "fullItinerary": [
-        {
-          "day": "08:00",
-          "desc": "Recojo en el punto de encuentro."
-        },
-        {
-          "day": "10:00",
-          "desc": "Inicio de la actividad: Ranking Nac. DH 5ta Válida."
-        },
-        {
-          "day": "14:00",
-          "desc": "Retorno y fin del servicio."
-        }
-      ],
-      "notInc": [
-        "Vuelos",
-        "Gastos personales",
-        "Propinas"
-      ],
-      "recommendations": "Llevar bloqueador solar, agua y ropa cómoda para actividades al aire libre.",
-      "ageRating": "Adultos y menores +12 años acompañados.",
-      "steps": [
-        {
-          "n": "ri-arrow-down-line",
-          "t": "Partida",
-          "d": "Cima"
-        },
-        {
-          "n": "ri-flag-checkered-line",
-          "t": "Meta",
-          "d": "Pachacamac"
-        }
-      ],
-      "inc": [
-        "Remonte",
-        "Cronometraje",
-        "Seguro"
-      ]
+      "detail": "Circuito DH en Amancay."
     },
     {
       "id": 224,
       "title": "Peru Outdoor Expo",
       "dept": "Amazonas",
-      "cat": "Feria B2B",
       "date": "30",
       "month": "SEP",
-      "img": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=2070",
+      "cat": "Feria B2B",
       "price": 0,
-      "detail": "Evento top y rueda de negocios para operadores de aventura.",
-      "whatYouDo": [
-        "Networking",
-        "Equipos",
-        "Innovación"
-      ],
-      "fullItinerary": [
-        {
-          "day": "08:00",
-          "desc": "Recojo en el punto de encuentro."
-        },
-        {
-          "day": "10:00",
-          "desc": "Inicio de la actividad: Peru Outdoor Expo."
-        },
-        {
-          "day": "14:00",
-          "desc": "Retorno y fin del servicio."
-        }
-      ],
-      "notInc": [
-        "Vuelos",
-        "Gastos personales",
-        "Propinas"
-      ],
-      "recommendations": "Llevar bloqueador solar, agua y ropa cómoda para actividades al aire libre.",
-      "ageRating": "Adultos y menores +12 años acompañados.",
-      "steps": [
-        {
-          "n": "ri-store-line",
-          "t": "Feria",
-          "d": "Expo"
-        },
-        {
-          "n": "ri-hand-coin-line",
-          "t": "Negocios",
-          "d": "B2B"
-        }
-      ],
-      "inc": [
-        "Credencial",
-        "Charlas",
-        "Catálogos"
-      ]
+      "detail": "Evento top y rueda de negocios para operadores de aventura."
     },
     {
       "id": 225,
       "title": "MTB Pongo de Maenique",
       "dept": "Cusco",
-      "cat": "MTB Extremo",
       "date": "07",
       "month": "OCT",
-      "img": "https://images.unsplash.com/photo-1544198365-f5d60b6d8190?q=80&w=2070",
+      "cat": "MTB Extremo",
       "price": 1200,
-      "detail": "La Película. Expedición MTB de resistencia en la selva de Cusco.",
-      "whatYouDo": [
-        "MTB Selva",
-        "Supervivencia",
-        "Grabación"
-      ],
-      "fullItinerary": [
-        {
-          "day": "08:00",
-          "desc": "Recojo en el punto de encuentro."
-        },
-        {
-          "day": "10:00",
-          "desc": "Inicio de la actividad: MTB Pongo de Maenique."
-        },
-        {
-          "day": "14:00",
-          "desc": "Retorno y fin del servicio."
-        }
-      ],
-      "notInc": [
-        "Vuelos",
-        "Gastos personales",
-        "Propinas"
-      ],
-      "recommendations": "Llevar bloqueador solar, agua y ropa cómoda para actividades al aire libre.",
-      "ageRating": "Adultos y menores +12 años acompañados.",
-      "steps": [
-        {
-          "n": "ri-film-line",
-          "t": "Shooting",
-          "d": "Selva"
-        },
-        {
-          "n": "ri-riding-line",
-          "t": "Travesía",
-          "d": "Pongo"
-        }
-      ],
-      "inc": [
-        "Logística completa",
-        "Aparición en film",
-        "Campamentos"
-      ]
+      "detail": "La Película. Expedición MTB de resistencia en la selva de Cusco."
     },
     {
       "id": 226,
       "title": "Triatlón Paracas",
       "dept": "Ica",
-      "cat": "Triatlón",
       "date": "21",
       "month": "NOV",
-      "img": "https://images.unsplash.com/photo-1522163182402-834f60b58e26?q=80&w=2070",
+      "cat": "Triatlón",
       "price": 650,
-      "detail": "Distancia Medio Ironman en la Reserva de Paracas.",
-      "whatYouDo": [
-        "Nado 1.9k",
-        "Bici 90k",
-        "Trote 21k"
-      ],
-      "fullItinerary": [
-        {
-          "day": "08:00",
-          "desc": "Recojo en el punto de encuentro."
-        },
-        {
-          "day": "10:00",
-          "desc": "Inicio de la actividad: Triatlón Paracas."
-        },
-        {
-          "day": "14:00",
-          "desc": "Retorno y fin del servicio."
-        }
-      ],
-      "notInc": [
-        "Vuelos",
-        "Gastos personales",
-        "Propinas"
-      ],
-      "recommendations": "Llevar bloqueador solar, agua y ropa cómoda para actividades al aire libre.",
-      "ageRating": "Adultos y menores +12 años acompañados.",
-      "steps": [
-        {
-          "n": "ri-water-flash-line",
-          "t": "Océano",
-          "d": "Nado"
-        },
-        {
-          "n": "ri-medal-line",
-          "t": "Meta",
-          "d": "Finish"
-        }
-      ],
-      "inc": [
-        "Gorro natación",
-        "Dorsal",
-        "Cena carbohidratos"
-      ]
+      "detail": "Distancia Medio Ironman en la Reserva de Paracas."
     },
     {
       "id": 227,
       "title": "Huacho Half Marathon",
       "dept": "Lima",
-      "cat": "Running",
       "date": "22",
       "month": "NOV",
-      "img": "https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=2070",
+      "cat": "Running",
       "price": 90,
-      "detail": "Media maratón de asfalto en el norte chico.",
-      "whatYouDo": [
-        "Asfalto",
-        "Velocidad",
-        "Brisas"
-      ],
-      "fullItinerary": [
-        {
-          "day": "08:00",
-          "desc": "Recojo en el punto de encuentro."
-        },
-        {
-          "day": "10:00",
-          "desc": "Inicio de la actividad: Huacho Half Marathon."
-        },
-        {
-          "day": "14:00",
-          "desc": "Retorno y fin del servicio."
-        }
-      ],
-      "notInc": [
-        "Vuelos",
-        "Gastos personales",
-        "Propinas"
-      ],
-      "recommendations": "Llevar bloqueador solar, agua y ropa cómoda para actividades al aire libre.",
-      "ageRating": "Adultos y menores +12 años acompañados.",
-      "steps": [
-        {
-          "n": "ri-flag-2-line",
-          "t": "Inicio",
-          "d": "Plaza"
-        },
-        {
-          "n": "ri-medal-line",
-          "t": "Meta",
-          "d": "Malecón"
-        }
-      ],
-      "inc": [
-        "Polo oficial",
-        "Medalla",
-        "Hidratación"
-      ]
+      "detail": "Media maratón de asfalto en el norte chico."
     },
     {
       "id": 228,
       "title": "Clausura Trail Cierre Temporada",
       "dept": "Arequipa",
-      "cat": "Trail Running",
       "date": "05",
       "month": "DIC",
-      "img": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=2070",
+      "cat": "Trail Running",
       "price": 120,
-      "detail": "Expedición final sin carácter competitivo. Aclimatación y confraternidad.",
-      "whatYouDo": [
-        "Trek relajado",
-        "Confraternidad",
-        "Fogata"
-      ],
-      "fullItinerary": [
-        {
-          "day": "08:00",
-          "desc": "Recojo en el punto de encuentro."
-        },
-        {
-          "day": "10:00",
-          "desc": "Inicio de la actividad: Clausura Trail Cierre Temporada."
-        },
-        {
-          "day": "14:00",
-          "desc": "Retorno y fin del servicio."
-        }
-      ],
-      "notInc": [
-        "Vuelos",
-        "Gastos personales",
-        "Propinas"
-      ],
-      "recommendations": "Llevar bloqueador solar, agua y ropa cómoda para actividades al aire libre.",
-      "ageRating": "Adultos y menores +12 años acompañados.",
-      "steps": [
-        {
-          "n": "ri-group-line",
-          "t": "Comunidad",
-          "d": "Ruta"
-        },
-        {
-          "n": "ri-fire-line",
-          "t": "Fogata",
-          "d": "Cierre"
-        }
-      ],
-      "inc": [
-        "Comida",
-        "Sorteos",
-        "Polo recuerdo"
-      ]
+      "detail": "Expedición final sin carácter competitivo. Aclimatación y confraternidad."
     }
   ],
   "parks": [
@@ -1881,9 +649,7 @@
       "nombre_infraestructura": "Playa Yacila (Paita)",
       "region": "Piura",
       "tipo": "Roca",
-      "url_foto": "https://images.unsplash.com/photo-1563299796-17596c35a7ac?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Cuenta con rutas de escalada en roca equipadas frente al mar, promovidas por agencias locales (ej. Piura Outdoors)."
     },
@@ -1892,108 +658,88 @@
       "nombre_infraestructura": "Canchaque (Villa Palambla)",
       "region": "Piura",
       "tipo": "Zipline",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Excelente circuito de canopy/zipline operado en el Aventura Park Canchaque."
     },
     {
       "id": "INF-PIU-003",
-      "nombre_infraestructura": "MÃ¡ncora",
+      "nombre_infraestructura": "Máncora",
       "region": "Piura",
       "tipo": "Zipline",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Existen servicios que ofrecen recorridos de canopy aprovechando las elevaciones cercanas a las playas."
     },
     {
       "id": "INF-PIU-004",
-      "nombre_infraestructura": "Algunas agencias de montaÃ±a ofrecen descensos guiados en zonas rocosas de forma esporÃ¡dica.",
+      "nombre_infraestructura": "Circuito Rapel Quebrada Seca (Máncora)",
       "region": "Piura",
       "tipo": "Rapel",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Algunas agencias de montaÃ±a ofrecen descensos guiados en zonas rocosas de forma esporÃ¡dica."
+      "descripcion": "Algunas agencias de montaña ofrecen descensos guiados en zonas rocosas de forma esporádica."
     },
     {
       "id": "INF-PIU-005",
       "nombre_infraestructura": "Aventura Park Canchaque",
       "region": "Piura",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Complejo de aventura que incluye un puente tibetano y Sky Bike (bicicleta aÃ©rea)."
+      "descripcion": "Complejo de aventura que incluye un puente tibetano y Sky Bike (bicicleta aérea)."
     },
     {
       "id": "INF-LAM-006",
       "nombre_infraestructura": "Point Aventura (Chiclayo)",
       "region": "Lambayeque",
       "tipo": "Palestra",
-      "url_foto": "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Ubicado dentro del Mall Aventura Chiclayo, cuenta con un muro de escalada (palestra) recreativo."
     },
     {
       "id": "INF-LAM-007",
-      "nombre_infraestructura": "Rapel recreativo guiado en la catarata de Casupe (Chongoyape) y en la catarata Velo de Novia en OyotÃºn.",
+      "nombre_infraestructura": "Rapel recreativo guiado en la catarata de Casupe (Chongoyape) y en la catarata Velo de Novia en Oyotún.",
       "region": "Lambayeque",
       "tipo": "Rapel",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Rapel recreativo guiado en la catarata de Casupe (Chongoyape) y en la catarata Velo de Novia en OyotÃºn."
+      "descripcion": "Rapel recreativo guiado en la catarata de Casupe (Chongoyape) y en la catarata Velo de Novia en Oyotún."
     },
     {
       "id": "INF-LA -008",
       "nombre_infraestructura": "Gecko Trepa (Trujillo)",
       "region": "La Libertad",
       "tipo": "Palestra",
-      "url_foto": "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Centro indoor especializado en escalada, ideal para entrenamiento tÃ©cnico (Natasha Alta)."
+      "descripcion": "Centro indoor especializado en escalada, ideal para entrenamiento técnico (Natasha Alta)."
     },
     {
       "id": "INF-LA -009",
-      "nombre_infraestructura": "Zonas de roca en la sierra liberteÃ±a (como Cascas) aptas para exploraciÃ³n de escaladores, pero sin vÃ­as deportivas formalizadas a gran escala.",
+      "nombre_infraestructura": "Zonas de roca en la sierra liberteña (como Cascas) aptas para exploración de escaladores, pero sin vías deportivas formalizadas a gran escala.",
       "region": "La Libertad",
       "tipo": "Roca",
-      "url_foto": "https://images.unsplash.com/photo-1563299796-17596c35a7ac?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Zonas de roca en la sierra liberteÃ±a (como Cascas) aptas para exploraciÃ³n de escaladores, pero sin vÃ­as deportivas formalizadas a gran escala."
+      "descripcion": "Zonas de roca en la sierra liberteña (como Cascas) aptas para exploración de escaladores, pero sin vías deportivas formalizadas a gran escala."
     },
     {
       "id": "INF-LA -010",
-      "nombre_infraestructura": "MachÃ©",
+      "nombre_infraestructura": "Maché",
       "region": "La Libertad",
       "tipo": "Zipline",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Tirolinas y canopy en entornos de montaÃ±as y bosque."
+      "descripcion": "Tirolinas y canopy en entornos de montañas y bosque."
     },
     {
       "id": "INF-LA -011",
       "nombre_infraestructura": "Loros Extremo (Otuzco)",
       "region": "La Libertad",
       "tipo": "Zipline",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Tirolina ubicada en el km 40 de la carretera a Otuzco."
     },
@@ -2002,42 +748,34 @@
       "nombre_infraestructura": "Cascas",
       "region": "La Libertad",
       "tipo": "Zipline",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Circuitos de tirolina de hasta 250 metros de largo integrados en paquetes \"Full Day\"."
     },
     {
       "id": "INF-LA -013",
-      "nombre_infraestructura": "MachÃ©",
+      "nombre_infraestructura": "Maché",
       "region": "La Libertad",
       "tipo": "Salto Extremo",
-      "url_foto": "https://images.unsplash.com/photo-1533575936798-25110d9ab188?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Cuenta con columpios extremos de altura, impulsados como uno de sus atractivos."
     },
     {
       "id": "INF-LA -014",
-      "nombre_infraestructura": "Rutas de rapel en cascadas organizadas por clubes de trekking y aventura en la sierra liberteÃ±a.",
+      "nombre_infraestructura": "Rutas de rapel en cascadas organizadas por clubes de trekking y aventura en la sierra liberteña.",
       "region": "La Libertad",
       "tipo": "Rapel",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Rutas de rapel en cascadas organizadas por clubes de trekking y aventura en la sierra liberteÃ±a."
+      "descripcion": "Rutas de rapel en cascadas organizadas por clubes de trekking y aventura en la sierra liberteña."
     },
     {
       "id": "INF-LA -015",
-      "nombre_infraestructura": "Parques de Aventuras en MachÃ©",
+      "nombre_infraestructura": "Parques de Aventuras en Maché",
       "region": "La Libertad",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "y **Loros Extremo** Destacan por ofrecer variedad de juegos de cuerdas, puentes tibetanos y retos extremos al aire libre."
     },
@@ -2046,9 +784,7 @@
       "nombre_infraestructura": "Sulluscocha Lodge (Cajamarca)",
       "region": "Cajamarca",
       "tipo": "Palestra",
-      "url_foto": "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Cuenta con palestras de escalada en sus instalaciones."
     },
@@ -2057,9 +793,7 @@
       "nombre_infraestructura": "A. Venturas (La Shicuana)",
       "region": "Cajamarca",
       "tipo": "Palestra",
-      "url_foto": "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Muro de escalada / palestra en su complejo."
     },
@@ -2068,42 +802,34 @@
       "nombre_infraestructura": "Cumbemayo",
       "region": "Cajamarca",
       "tipo": "Roca",
-      "url_foto": "https://images.unsplash.com/photo-1563299796-17596c35a7ac?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "El spot por excelencia para escalada en roca natural debido a sus formaciones lÃ­ticas y farallones."
+      "descripcion": "El spot por excelencia para escalada en roca natural debido a sus formaciones líticas y farallones."
     },
     {
       "id": "INF-CAJ-019",
       "nombre_infraestructura": "Sulluscocha Lodge",
       "region": "Cajamarca",
       "tipo": "Zipline",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Ofrece un popular circuito de zipline conocido como el \"Vuelo del CÃ³ndor\"."
+      "descripcion": "Ofrece un popular circuito de zipline conocido como el \"Vuelo del Cóndor\"."
     },
     {
       "id": "INF-CAJ-020",
       "nombre_infraestructura": "San Ignacio",
       "region": "Cajamarca",
       "tipo": "Zipline",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Zipline en las inmediaciones de los cerros aledaÃ±os."
+      "descripcion": "Zipline en las inmediaciones de los cerros aledaños."
     },
     {
       "id": "INF-CAJ-021",
       "nombre_infraestructura": "San Pablo",
       "region": "Cajamarca",
       "tipo": "Zipline",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Eco Park \"El Molino\" ofrece vuelos en tirolesa."
     },
@@ -2112,31 +838,25 @@
       "nombre_infraestructura": "Columpio Extremo de San Ignacio",
       "region": "Cajamarca",
       "tipo": "Salto Extremo",
-      "url_foto": "https://images.unsplash.com/photo-1533575936798-25110d9ab188?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Ubicado en el Mirador del Cerro Campana a unos 15 metros de altura con una impresionante vista de 360 grados al valle del rÃ­o Chinchipe."
+      "descripcion": "Ubicado en el Mirador del Cerro Campana a unos 15 metros de altura con una impresionante vista de 360 grados al valle del río Chinchipe."
     },
     {
       "id": "INF-CAJ-023",
       "nombre_infraestructura": "Sulluscocha Lodge",
       "region": "Cajamarca",
       "tipo": "Salto Extremo",
-      "url_foto": "https://images.unsplash.com/photo-1533575936798-25110d9ab188?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "TambiÃ©n tiene su propio columpio extremo de altura."
+      "descripcion": "También tiene su propio columpio extremo de altura."
     },
     {
       "id": "INF-CAJ-024",
       "nombre_infraestructura": "Llacanora",
       "region": "Cajamarca",
       "tipo": "Rapel",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Zona con cascadas naturales donde se practica frecuentemente el rapel."
     },
@@ -2145,9 +865,7 @@
       "nombre_infraestructura": "Parque de Aventura del Cerro Campana (San Ignacio)",
       "region": "Cajamarca",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Complejo que incluye el columpio extremo, un puente tibetano de 100 metros, miradores y circuito de Skybike."
     },
@@ -2156,75 +874,61 @@
       "nombre_infraestructura": "Sulluscocha Lodge",
       "region": "Cajamarca",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Complejo temÃ¡tico recreativo y de deportes extremos."
+      "descripcion": "Complejo temático recreativo y de deportes extremos."
     },
     {
       "id": "INF-CAJ-027",
       "nombre_infraestructura": "A. Venturas (La Shicuana)",
       "region": "Cajamarca",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Espacio recreativo de montaÃ±as con juegos de altura y puentes colgantes."
+      "descripcion": "Espacio recreativo de montañas con juegos de altura y puentes colgantes."
     },
     {
       "id": "INF-TUM-028",
       "nombre_infraestructura": "No se han registrado gimnasios de escalada artificial.",
       "region": "Tumbes",
       "tipo": "Palestra",
-      "url_foto": "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "No se han registrado gimnasios de escalada artificial."
     },
     {
       "id": "INF-TUM-029",
-      "nombre_infraestructura": "Ocasionalmente se realizan descensos en Ã¡reas como los Pilares de Papayal dentro de expediciones de senderismo (Cerros de Amotape).",
+      "nombre_infraestructura": "Ocasionalmente se realizan descensos en áreas como los Pilares de Papayal dentro de expediciones de senderismo (Cerros de Amotape).",
       "region": "Tumbes",
       "tipo": "Rapel",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Ocasionalmente se realizan descensos en Ã¡reas como los Pilares de Papayal dentro de expediciones de senderismo (Cerros de Amotape)."
+      "descripcion": "Ocasionalmente se realizan descensos en áreas como los Pilares de Papayal dentro de expediciones de senderismo (Cerros de Amotape)."
     },
     {
       "id": "INF-TUM-030",
-      "nombre_infraestructura": "Tumbes carece de parques de aventura aÃ©reos. Su oferta turÃ­stica de aventura gira entorno a canotaje, paseos en bote por el Santuario de los Manglares y deportes nÃ¡uticos (surf, buceo).",
+      "nombre_infraestructura": "Tumbes carece de parques de aventura aéreos. Su oferta turística de aventura gira entorno a canotaje, paseos en bote por el Santuario de los Manglares y deportes náuticos (surf, buceo).",
       "region": "Tumbes",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Tumbes carece de parques de aventura aÃ©reos. Su oferta turÃ­stica de aventura gira entorno a canotaje, paseos en bote por el Santuario de los Manglares y deportes nÃ¡uticos (surf, buceo)."
+      "descripcion": "Tumbes carece de parques de aventura aéreos. Su oferta turística de aventura gira entorno a canotaje, paseos en bote por el Santuario de los Manglares y deportes náuticos (surf, buceo)."
     },
     {
       "id": "INF-ARE-031",
-      "nombre_infraestructura": "Mono Blanco Aventura (RocÃ³dromo y entrenamiento, Av. La Marina 200)",
+      "nombre_infraestructura": "Mono Blanco Aventura (Rocódromo y entrenamiento, Av. La Marina 200)",
       "region": "Arequipa",
       "tipo": "Palestra",
-      "url_foto": "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Mono Blanco Aventura (RocÃ³dromo y entrenamiento, Av. La Marina 200)"
+      "descripcion": "Mono Blanco Aventura (Rocódromo y entrenamiento, Av. La Marina 200)"
     },
     {
       "id": "INF-ARE-032",
       "nombre_infraestructura": "Valle de Chilina (Rutas de escalada en roca natural)",
       "region": "Arequipa",
       "tipo": "Roca",
-      "url_foto": "https://images.unsplash.com/photo-1563299796-17596c35a7ac?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Valle de Chilina (Rutas de escalada en roca natural)"
     },
@@ -2233,9 +937,7 @@
       "nombre_infraestructura": "Quebrada de Calambucos (Paredes de basalto)",
       "region": "Arequipa",
       "tipo": "Roca",
-      "url_foto": "https://images.unsplash.com/photo-1563299796-17596c35a7ac?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Quebrada de Calambucos (Paredes de basalto)"
     },
@@ -2244,31 +946,25 @@
       "nombre_infraestructura": "Zipline del Valle de Chilina (Mirador de Carmen Alto)",
       "region": "Arequipa",
       "tipo": "Zipline",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Operado por Del Valle Extreme, Condor Xtreme, etc."
     },
     {
       "id": "INF-ARE-035",
-      "nombre_infraestructura": "Canopy en el CaÃ±Ã³n de Cotahuasi",
+      "nombre_infraestructura": "Canopy en el Cañón de Cotahuasi",
       "region": "Arequipa",
       "tipo": "Zipline",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Canopy en el CaÃ±Ã³n de Cotahuasi"
+      "descripcion": "Canopy en el Cañón de Cotahuasi"
     },
     {
       "id": "INF-ARE-036",
       "nombre_infraestructura": "Columpio Extremo del Mirador de Carmen Alto (Cayma)",
       "region": "Arequipa",
       "tipo": "Salto Extremo",
-      "url_foto": "https://images.unsplash.com/photo-1533575936798-25110d9ab188?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Columpio Extremo del Mirador de Carmen Alto (Cayma)"
     },
@@ -2277,9 +973,7 @@
       "nombre_infraestructura": "Puenting en el Valle de Chilina",
       "region": "Arequipa",
       "tipo": "Salto Extremo",
-      "url_foto": "https://images.unsplash.com/photo-1533575936798-25110d9ab188?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Puenting en el Valle de Chilina"
     },
@@ -2288,42 +982,34 @@
       "nombre_infraestructura": "Rapel en Quebrada de Calambucos",
       "region": "Arequipa",
       "tipo": "Rapel",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Rapel en Quebrada de Calambucos"
     },
     {
       "id": "INF-ARE-039",
-      "nombre_infraestructura": "CaÃ±onismo y Rapel en Catarata de Sipia (CaÃ±Ã³n de Cotahuasi)",
+      "nombre_infraestructura": "Cañonismo y Rapel en Catarata de Sipia (Cañón de Cotahuasi)",
       "region": "Arequipa",
       "tipo": "Rapel",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "CaÃ±onismo y Rapel en Catarata de Sipia (CaÃ±Ã³n de Cotahuasi)"
+      "descripcion": "Cañonismo y Rapel en Catarata de Sipia (Cañón de Cotahuasi)"
     },
     {
       "id": "INF-ARE-040",
-      "nombre_infraestructura": "Complejos de aventura en Mirador de Carmen Alto (Combos de actividades mÃºltiples)",
+      "nombre_infraestructura": "Complejos de aventura en Mirador de Carmen Alto (Combos de actividades múltiples)",
       "region": "Arequipa",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Complejos de aventura en Mirador de Carmen Alto (Combos de actividades mÃºltiples)"
+      "descripcion": "Complejos de aventura en Mirador de Carmen Alto (Combos de actividades múltiples)"
     },
     {
       "id": "INF-PUN-041",
       "nombre_infraestructura": "Sin circuitos equipados oficiales consolidados.",
       "region": "Puno",
       "tipo": "Roca",
-      "url_foto": "https://images.unsplash.com/photo-1563299796-17596c35a7ac?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Sin circuitos equipados oficiales consolidados."
     },
@@ -2332,9 +1018,7 @@
       "nombre_infraestructura": "Oferta limitada (ocasionalmente en el Lago Titicaca o zonas fronterizas, sin circuito permanente).",
       "region": "Puno",
       "tipo": "Zipline",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Oferta limitada (ocasionalmente en el Lago Titicaca o zonas fronterizas, sin circuito permanente)."
     },
@@ -2343,9 +1027,7 @@
       "nombre_infraestructura": "Sin circuitos comerciales establecidos.",
       "region": "Puno",
       "tipo": "Rapel",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Sin circuitos comerciales establecidos."
     },
@@ -2354,31 +1036,25 @@
       "nombre_infraestructura": "Sin instalaciones permanentes reportadas.",
       "region": "Moquegua",
       "tipo": "Palestra",
-      "url_foto": "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Sin instalaciones permanentes reportadas."
     },
     {
       "id": "INF-MOQ-045",
-      "nombre_infraestructura": "Zonas de trekking con potencial rocoso como Cerro BaÃºl, pero sin vÃ­as equipadas comerciales.",
+      "nombre_infraestructura": "Zonas de trekking con potencial rocoso como Cerro Baúl, pero sin vías equipadas comerciales.",
       "region": "Moquegua",
       "tipo": "Roca",
-      "url_foto": "https://images.unsplash.com/photo-1563299796-17596c35a7ac?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Zonas de trekking con potencial rocoso como Cerro BaÃºl, pero sin vÃ­as equipadas comerciales."
+      "descripcion": "Zonas de trekking con potencial rocoso como Cerro Baúl, pero sin vías equipadas comerciales."
     },
     {
       "id": "INF-MOQ-046",
       "nombre_infraestructura": "Tirolesa en la Laguna del Valle.",
       "region": "Moquegua",
       "tipo": "Zipline",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Tirolesa en la Laguna del Valle."
     },
@@ -2387,9 +1063,7 @@
       "nombre_infraestructura": "Rutas no comerciales en Catarata Mollesaja (principalmente trekking).",
       "region": "Moquegua",
       "tipo": "Rapel",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Rutas no comerciales en Catarata Mollesaja (principalmente trekking)."
     },
@@ -2398,31 +1072,25 @@
       "nombre_infraestructura": "Circuitos y \"Full Days\" temporales (ej. Valle Aventura) operados por agencias locales.",
       "region": "Moquegua",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Circuitos y \"Full Days\" temporales (ej. Valle Aventura) operados por agencias locales."
     },
     {
       "id": "INF-TAC-049",
-      "nombre_infraestructura": "Palestra en instalaciones del distrito de Gregorio AlbarracÃ­n.",
+      "nombre_infraestructura": "Palestra en instalaciones del distrito de Gregorio Albarracín.",
       "region": "Tacna",
       "tipo": "Palestra",
-      "url_foto": "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Palestra en instalaciones del distrito de Gregorio AlbarracÃ­n."
+      "descripcion": "Palestra en instalaciones del distrito de Gregorio Albarracín."
     },
     {
       "id": "INF-TAC-050",
       "nombre_infraestructura": "Zonas identificadas para escalada en Calana y Pocollay.",
       "region": "Tacna",
       "tipo": "Roca",
-      "url_foto": "https://images.unsplash.com/photo-1563299796-17596c35a7ac?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Zonas identificadas para escalada en Calana y Pocollay."
     },
@@ -2431,9 +1099,7 @@
       "nombre_infraestructura": "Canopy en la \"Zona de Aventura\" de Tarata.",
       "region": "Tacna",
       "tipo": "Zipline",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Canopy en la \"Zona de Aventura\" de Tarata."
     },
@@ -2442,9 +1108,7 @@
       "nombre_infraestructura": "Tirolesas en Palca y en las Cataratas de Panina.",
       "region": "Tacna",
       "tipo": "Zipline",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Tirolesas en Palca y en las Cataratas de Panina."
     },
@@ -2453,9 +1117,7 @@
       "nombre_infraestructura": "Columpio Extremo en la \"Zona de Aventura\" de Tarata.",
       "region": "Tacna",
       "tipo": "Salto Extremo",
-      "url_foto": "https://images.unsplash.com/photo-1533575936798-25110d9ab188?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Columpio Extremo en la \"Zona de Aventura\" de Tarata."
     },
@@ -2464,9 +1126,7 @@
       "nombre_infraestructura": "Rapel en las Cataratas de Panina.",
       "region": "Tacna",
       "tipo": "Rapel",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Rapel en las Cataratas de Panina."
     },
@@ -2475,328 +1135,268 @@
       "nombre_infraestructura": "\"Zona de Aventura\" en Tarata (Incluye Zipline Bike, Puente Tibetano, Columpio Extremo y Canopy).",
       "region": "Tacna",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "\"Zona de Aventura\" en Tarata (Incluye Zipline Bike, Puente Tibetano, Columpio Extremo y Canopy)."
     },
     {
       "id": "INF-APU-056",
-      "nombre_infraestructura": "Iniciativas locales por la ApurÃ­mac Rock Climbing Association, sin rocÃ³dromos comerciales grandes.",
-      "region": "ApurÃ­mac",
+      "nombre_infraestructura": "Iniciativas locales por la Apurímac Rock Climbing Association, sin rocódromos comerciales grandes.",
+      "region": "Apurímac",
       "tipo": "Palestra",
-      "url_foto": "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Iniciativas locales por la ApurÃ­mac Rock Climbing Association, sin rocÃ³dromos comerciales grandes."
+      "descripcion": "Iniciativas locales por la Apurímac Rock Climbing Association, sin rocódromos comerciales grandes."
     },
     {
       "id": "INF-APU-057",
       "nombre_infraestructura": "Rutas de roca en Yaca (Abancay) y formaciones naturales en Nevado Ampay.",
-      "region": "ApurÃ­mac",
+      "region": "Apurímac",
       "tipo": "Roca",
-      "url_foto": "https://images.unsplash.com/photo-1563299796-17596c35a7ac?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Rutas de roca en Yaca (Abancay) y formaciones naturales en Nevado Ampay."
     },
     {
       "id": "INF-APU-058",
-      "nombre_infraestructura": "Zipline en Yaca Aventura Park (RÃ­o Pachachaca).",
-      "region": "ApurÃ­mac",
+      "nombre_infraestructura": "Zipline en Yaca Aventura Park (Río Pachachaca).",
+      "region": "Apurímac",
       "tipo": "Zipline",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Zipline en Yaca Aventura Park (RÃ­o Pachachaca)."
+      "descripcion": "Zipline en Yaca Aventura Park (Río Pachachaca)."
     },
     {
       "id": "INF-APU-059",
-      "nombre_infraestructura": "Yaca Aventura Park en Abancay (Incluye Puente Colgante, Puente Tibetano, Bicicleta aÃ©rea y Zipline).",
-      "region": "ApurÃ­mac",
+      "nombre_infraestructura": "Yaca Aventura Park en Abancay (Incluye Puente Colgante, Puente Tibetano, Bicicleta aérea y Zipline).",
+      "region": "Apurímac",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Yaca Aventura Park en Abancay (Incluye Puente Colgante, Puente Tibetano, Bicicleta aÃ©rea y Zipline)."
+      "descripcion": "Yaca Aventura Park en Abancay (Incluye Puente Colgante, Puente Tibetano, Bicicleta aérea y Zipline)."
     },
     {
-      "id": "INF-ÃN-060",
+      "id": "INF-ÁN-060",
       "nombre_infraestructura": "Centro de Escalada Deportiva (CED)",
-      "region": "Ãncash",
+      "region": "Áncash",
       "tipo": "Palestra",
-      "url_foto": "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Huaraz"
     },
     {
-      "id": "INF-ÃN-061",
-      "nombre_infraestructura": "RocÃ³dromo de Los Olivos",
-      "region": "Ãncash",
+      "id": "INF-ÁN-061",
+      "nombre_infraestructura": "Rocódromo de Los Olivos",
+      "region": "Áncash",
       "tipo": "Palestra",
-      "url_foto": "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Huaraz (Cordillera Negra)"
     },
     {
-      "id": "INF-ÃN-062",
-      "nombre_infraestructura": "Muro del Instituto Eleazar GuzmÃ¡n BarrÃ³n (CAWAY)",
-      "region": "Ãncash",
+      "id": "INF-ÁN-062",
+      "nombre_infraestructura": "Muro del Instituto Eleazar Guzmán Barrón (CAWAY)",
+      "region": "Áncash",
       "tipo": "Palestra",
-      "url_foto": "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Huaraz"
     },
     {
-      "id": "INF-ÃN-063",
+      "id": "INF-ÁN-063",
       "nombre_infraestructura": "Monkeywasi Climbing Hostel",
-      "region": "Ãncash",
+      "region": "Áncash",
       "tipo": "Palestra",
-      "url_foto": "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Huaraz"
     },
     {
-      "id": "INF-ÃN-064",
+      "id": "INF-ÁN-064",
       "nombre_infraestructura": "Hatun Machay (Bosque de piedras)",
-      "region": "Ãncash",
+      "region": "Áncash",
       "tipo": "Roca",
-      "url_foto": "https://images.unsplash.com/photo-1563299796-17596c35a7ac?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Huaraz"
     },
     {
-      "id": "INF-ÃN-065",
+      "id": "INF-ÁN-065",
       "nombre_infraestructura": "Chancos",
-      "region": "Ãncash",
+      "region": "Áncash",
       "tipo": "Roca",
-      "url_foto": "https://images.unsplash.com/photo-1563299796-17596c35a7ac?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Huaraz"
     },
     {
-      "id": "INF-ÃN-066",
+      "id": "INF-ÁN-066",
       "nombre_infraestructura": "Antacocha",
-      "region": "Ãncash",
+      "region": "Áncash",
       "tipo": "Roca",
-      "url_foto": "https://images.unsplash.com/photo-1563299796-17596c35a7ac?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Huaraz"
     },
     {
-      "id": "INF-ÃN-067",
+      "id": "INF-ÁN-067",
       "nombre_infraestructura": "Zonas de Boulder",
-      "region": "Ãncash",
+      "region": "Áncash",
       "tipo": "Roca",
-      "url_foto": "https://images.unsplash.com/photo-1563299796-17596c35a7ac?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Huanchac, El Pinar y Nueva Florida - Huaraz"
     },
     {
-      "id": "INF-ÃN-068",
-      "nombre_infraestructura": "Circuito de Canopy Quillash (3 lÃ­neas, 1200 metros)",
-      "region": "Ãncash",
+      "id": "INF-ÁN-068",
+      "nombre_infraestructura": "Circuito de Canopy Quillash (3 líneas, 1200 metros)",
+      "region": "Áncash",
       "tipo": "Zipline",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Huaraz"
     },
     {
-      "id": "INF-ÃN-069",
-      "nombre_infraestructura": "Parque TurÃ­stico Entre Cordilleras",
-      "region": "Ãncash",
+      "id": "INF-ÁN-069",
+      "nombre_infraestructura": "Parque Turístico Entre Cordilleras",
+      "region": "Áncash",
       "tipo": "Zipline",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "VÃ­a Huaraz-Carhuaz"
+      "descripcion": "Vía Huaraz-Carhuaz"
     },
     {
-      "id": "INF-ÃN-070",
+      "id": "INF-ÁN-070",
       "nombre_infraestructura": "Puente Pariac (Puenting)",
-      "region": "Ãncash",
+      "region": "Áncash",
       "tipo": "Salto Extremo",
-      "url_foto": "https://images.unsplash.com/photo-1533575936798-25110d9ab188?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Huaraz"
     },
     {
-      "id": "INF-ÃN-071",
-      "nombre_infraestructura": "Columpio Extremo en Parque TurÃ­stico Entre Cordilleras",
-      "region": "Ãncash",
+      "id": "INF-ÁN-071",
+      "nombre_infraestructura": "Columpio Extremo en Parque Turístico Entre Cordilleras",
+      "region": "Áncash",
       "tipo": "Salto Extremo",
-      "url_foto": "https://images.unsplash.com/photo-1533575936798-25110d9ab188?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "VÃ­a Huaraz-Carhuaz"
+      "descripcion": "Vía Huaraz-Carhuaz"
     },
     {
-      "id": "INF-ÃN-072",
+      "id": "INF-ÁN-072",
       "nombre_infraestructura": "Catarata de Arzobispo (Olleros)",
-      "region": "Ãncash",
+      "region": "Áncash",
       "tipo": "Rapel",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Huaraz"
     },
     {
-      "id": "INF-ÃN-073",
-      "nombre_infraestructura": "Parque TurÃ­stico Entre Cordilleras (Bicicleta aÃ©rea, juegos de altura, redes)",
-      "region": "Ãncash",
+      "id": "INF-ÁN-073",
+      "nombre_infraestructura": "Parque Turístico Entre Cordilleras (Bicicleta aérea, juegos de altura, redes)",
+      "region": "Áncash",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Huaraz"
     },
     {
-      "id": "INF-ÃN-074",
+      "id": "INF-ÁN-074",
       "nombre_infraestructura": "Circuito de Quillash (Puentes colgantes)",
-      "region": "Ãncash",
+      "region": "Áncash",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Huaraz"
     },
     {
       "id": "INF-JUN-075",
-      "nombre_infraestructura": "Palestras en centros recreativos de San RamÃ³n y La Merced",
-      "region": "JunÃ­n",
+      "nombre_infraestructura": "Palestras en centros recreativos de San Ramón y La Merced",
+      "region": "Junín",
       "tipo": "Palestra",
-      "url_foto": "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Palestras en centros recreativos de San RamÃ³n y La Merced"
+      "descripcion": "Palestras en centros recreativos de San Ramón y La Merced"
     },
     {
       "id": "INF-JUN-076",
       "nombre_infraestructura": "Isla Las Turunas",
-      "region": "JunÃ­n",
+      "region": "Junín",
       "tipo": "Zipline",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "La Merced, Chanchamayo"
     },
     {
       "id": "INF-JUN-077",
-      "nombre_infraestructura": "Circuitos de Canopy en cataratas de San RamÃ³n",
-      "region": "JunÃ­n",
+      "nombre_infraestructura": "Circuitos de Canopy en cataratas de San Ramón",
+      "region": "Junín",
       "tipo": "Zipline",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Circuitos de Canopy en cataratas de San RamÃ³n"
+      "descripcion": "Circuitos de Canopy en cataratas de San Ramón"
     },
     {
       "id": "INF-JUN-078",
       "nombre_infraestructura": "Parque de Aventura Ingenio Xtremo (Columpio Extremo)",
-      "region": "JunÃ­n",
+      "region": "Junín",
       "tipo": "Salto Extremo",
-      "url_foto": "https://images.unsplash.com/photo-1533575936798-25110d9ab188?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Ingenio, Huancayo"
     },
     {
       "id": "INF-JUN-079",
       "nombre_infraestructura": "Central Park Las Palmeras (Columpio Extremo)",
-      "region": "JunÃ­n",
+      "region": "Junín",
       "tipo": "Salto Extremo",
-      "url_foto": "https://images.unsplash.com/photo-1533575936798-25110d9ab188?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Jauja"
     },
     {
       "id": "INF-JUN-080",
       "nombre_infraestructura": "Catarata Las Reinas",
-      "region": "JunÃ­n",
+      "region": "Junín",
       "tipo": "Rapel",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "San RamÃ³n"
+      "descripcion": "San Ramón"
     },
     {
       "id": "INF-JUN-081",
-      "nombre_infraestructura": "Catarata BorgoÃ±a (Kabur)",
-      "region": "JunÃ­n",
+      "nombre_infraestructura": "Catarata Borgoña (Kabur)",
+      "region": "Junín",
       "tipo": "Rapel",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "San RamÃ³n"
+      "descripcion": "San Ramón"
     },
     {
       "id": "INF-JUN-082",
       "nombre_infraestructura": "Catarata Velo de la Novia",
-      "region": "JunÃ­n",
+      "region": "Junín",
       "tipo": "Rapel",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Chanchamayo"
     },
     {
       "id": "INF-JUN-083",
       "nombre_infraestructura": "Parque Isla Las Turunas (Circuitos multiaventura, puentes colgantes)",
-      "region": "JunÃ­n",
+      "region": "Junín",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "La Merced"
     },
     {
       "id": "INF-JUN-084",
       "nombre_infraestructura": "Parque de Aventura Ingenio Xtremo (Puentes colgantes y juegos)",
-      "region": "JunÃ­n",
+      "region": "Junín",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Huancayo"
     },
@@ -2805,9 +1405,7 @@
       "nombre_infraestructura": "Bosque de Piedras de Huayllay (Sectores de escalada \"Los Primos\" y \"Siete Llaves\")",
       "region": "Pasco",
       "tipo": "Roca",
-      "url_foto": "https://images.unsplash.com/photo-1563299796-17596c35a7ac?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Huayllay"
     },
@@ -2816,9 +1414,7 @@
       "nombre_infraestructura": "Canopy \"La Tirolesa Pozuzo\"",
       "region": "Pasco",
       "tipo": "Zipline",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Pozuzo"
     },
@@ -2827,9 +1423,7 @@
       "nombre_infraestructura": "Rapel en cascadas de Pozuzo (Operadores locales como Pozuzo Aventura)",
       "region": "Pasco",
       "tipo": "Rapel",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Rapel en cascadas de Pozuzo (Operadores locales como Pozuzo Aventura)"
     },
@@ -2838,9 +1432,7 @@
       "nombre_infraestructura": "Rapel en el Santuario Nacional de Huayllay",
       "region": "Pasco",
       "tipo": "Rapel",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Rapel en el Santuario Nacional de Huayllay"
     },
@@ -2849,130 +1441,106 @@
       "nombre_infraestructura": "Circuitos de Arborismo y puentes colgantes en Pozuzo",
       "region": "Pasco",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Circuitos de Arborismo y puentes colgantes en Pozuzo"
     },
     {
       "id": "INF-HUÃ-090",
       "nombre_infraestructura": "Parque de aventura Villa Verde (Palestra y muros)",
-      "region": "HuÃ¡nuco",
+      "region": "Huánuco",
       "tipo": "Palestra",
-      "url_foto": "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Tingo MarÃ­a"
+      "descripcion": "Tingo María"
     },
     {
       "id": "INF-HUÃ-091",
       "nombre_infraestructura": "Cataratas de Honolulu (Escalada en pared natural)",
-      "region": "HuÃ¡nuco",
+      "region": "Huánuco",
       "tipo": "Roca",
-      "url_foto": "https://images.unsplash.com/photo-1563299796-17596c35a7ac?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Tingo MarÃ­a"
+      "descripcion": "Tingo María"
     },
     {
       "id": "INF-HUÃ-092",
-      "nombre_infraestructura": "Cueva Huaynacapac (EspeleologÃ­a y escalada)",
-      "region": "HuÃ¡nuco",
+      "nombre_infraestructura": "Cueva Huaynacapac (Espeleología y escalada)",
+      "region": "Huánuco",
       "tipo": "Roca",
-      "url_foto": "https://images.unsplash.com/photo-1563299796-17596c35a7ac?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Tingo MarÃ­a"
+      "descripcion": "Tingo María"
     },
     {
       "id": "INF-HUÃ-093",
-      "nombre_infraestructura": "Parque de aventura Villa Verde (Canopy extremo de mÃ¡s de 1,000m)",
-      "region": "HuÃ¡nuco",
+      "nombre_infraestructura": "Parque de aventura Villa Verde (Canopy extremo de más de 1,000m)",
+      "region": "Huánuco",
       "tipo": "Zipline",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Tingo MarÃ­a"
+      "descripcion": "Tingo María"
     },
     {
       "id": "INF-HUÃ-094",
       "nombre_infraestructura": "Pukka Shungo (Canopy)",
-      "region": "HuÃ¡nuco",
+      "region": "Huánuco",
       "tipo": "Zipline",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Tingo MarÃ­a"
+      "descripcion": "Tingo María"
     },
     {
       "id": "INF-HUÃ-095",
       "nombre_infraestructura": "Laguna de los Milagros (Columpio Extremo)",
-      "region": "HuÃ¡nuco",
+      "region": "Huánuco",
       "tipo": "Salto Extremo",
-      "url_foto": "https://images.unsplash.com/photo-1533575936798-25110d9ab188?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Tingo MarÃ­a"
+      "descripcion": "Tingo María"
     },
     {
       "id": "INF-HUÃ-096",
-      "nombre_infraestructura": "Cataratas Velo de las Ninfas (Circuito de las 12 cascadas y caÃ±onismo)",
-      "region": "HuÃ¡nuco",
+      "nombre_infraestructura": "Cataratas Velo de las Ninfas (Circuito de las 12 cascadas y cañónismo)",
+      "region": "Huánuco",
       "tipo": "Rapel",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Tingo MarÃ­a"
+      "descripcion": "Tingo María"
     },
     {
       "id": "INF-HUÃ-097",
       "nombre_infraestructura": "Cataratas de Honolulu (Rapel de cascada)",
-      "region": "HuÃ¡nuco",
+      "region": "Huánuco",
       "tipo": "Rapel",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Tingo MarÃ­a"
+      "descripcion": "Tingo María"
     },
     {
       "id": "INF-HUÃ-098",
       "nombre_infraestructura": "Cueva Huaynacapac (Rapel en descenso a la cueva)",
-      "region": "HuÃ¡nuco",
+      "region": "Huánuco",
       "tipo": "Rapel",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Tingo MarÃ­a"
+      "descripcion": "Tingo María"
     },
     {
       "id": "INF-HUÃ-099",
       "nombre_infraestructura": "Parque de aventura Villa Verde (Skybike, Canopy, circuito de puentes)",
-      "region": "HuÃ¡nuco",
+      "region": "Huánuco",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Tingo MarÃ­a"
+      "descripcion": "Tingo María"
     },
     {
       "id": "INF-AYA-100",
       "nombre_infraestructura": "Parque de Aventura Mantra (Muros de escalada)",
       "region": "Ayacucho",
       "tipo": "Palestra",
-      "url_foto": "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Huamanga"
     },
@@ -2981,9 +1549,7 @@
       "nombre_infraestructura": "Parques de Aventura en el Cerro La Picota (Palestras)",
       "region": "Ayacucho",
       "tipo": "Palestra",
-      "url_foto": "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Huamanga"
     },
@@ -2992,9 +1558,7 @@
       "nombre_infraestructura": "Bosque de piedras de Huaraca (Anchacchuasi)",
       "region": "Ayacucho",
       "tipo": "Roca",
-      "url_foto": "https://images.unsplash.com/photo-1563299796-17596c35a7ac?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Vinchos"
     },
@@ -3003,9 +1567,7 @@
       "nombre_infraestructura": "Parque de Aventura Mantra",
       "region": "Ayacucho",
       "tipo": "Zipline",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Huamanga"
     },
@@ -3014,53 +1576,43 @@
       "nombre_infraestructura": "Circuitos en Cerro La Picota",
       "region": "Ayacucho",
       "tipo": "Zipline",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Huamanga"
     },
     {
       "id": "INF-AYA-105",
-      "nombre_infraestructura": "Columpio Extremo estilo \"halcÃ³n\" / \"puenting\" en Cerro La Picota y Mantra",
+      "nombre_infraestructura": "Columpio Extremo estilo \"halcón\" / \"puenting\" en Cerro La Picota y Mantra",
       "region": "Ayacucho",
       "tipo": "Salto Extremo",
-      "url_foto": "https://images.unsplash.com/photo-1533575936798-25110d9ab188?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Huamanga"
     },
     {
       "id": "INF-AYA-106",
-      "nombre_infraestructura": "Parque de Aventura Mantra (Bicicleta aÃ©rea/sky bike, puentes colgantes)",
+      "nombre_infraestructura": "Parque de Aventura Mantra (Bicicleta aérea/sky bike, puentes colgantes)",
       "region": "Ayacucho",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Huamanga"
     },
     {
       "id": "INF-AYA-107",
-      "nombre_infraestructura": "Complejos en Cerro La Picota (Sky bike, cuatrimotos, tobogÃ¡n arcoÃ­ris)",
+      "nombre_infraestructura": "Complejos en Cerro La Picota (Sky bike, cuatrimotos, tobogán arcoíris)",
       "region": "Ayacucho",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Huamanga"
     },
     {
       "id": "INF-HUA-108",
-      "nombre_infraestructura": "Nevado de Chonta (MontaÃ±ismo de altura)",
+      "nombre_infraestructura": "Nevado de Chonta (Montañismo de altura)",
       "region": "Huancavelica",
       "tipo": "Roca",
-      "url_foto": "https://images.unsplash.com/photo-1563299796-17596c35a7ac?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Castrovirreyna"
     },
@@ -3069,9 +1621,7 @@
       "nombre_infraestructura": "Bosque de Piedras en la zona de Paccari",
       "region": "Huancavelica",
       "tipo": "Roca",
-      "url_foto": "https://images.unsplash.com/photo-1563299796-17596c35a7ac?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Bosque de Piedras en la zona de Paccari"
     },
@@ -3080,9 +1630,7 @@
       "nombre_infraestructura": "(Actividades emergentes no masivas organizadas por la Dircetur local)",
       "region": "Huancavelica",
       "tipo": "Zipline",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "(Actividades emergentes no masivas organizadas por la Dircetur local)"
     },
@@ -3091,130 +1639,106 @@
       "nombre_infraestructura": "Cascadas El Totoral (Potencial y descensos eventuales organizados)",
       "region": "Huancavelica",
       "tipo": "Rapel",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Cascadas El Totoral (Potencial y descensos eventuales organizados)"
     },
     {
       "id": "INF-HUA-112",
-      "nombre_infraestructura": "Circuitos Naturales de Trekking y aventura (Circuito Santa BÃ¡rbara, MontaÃ±a de Siete Colores en Huachocolpa)",
+      "nombre_infraestructura": "Circuitos Naturales de Trekking y aventura (Circuito Santa Bárbara, Montaña de Siete Colores en Huachocolpa)",
       "region": "Huancavelica",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Circuitos Naturales de Trekking y aventura (Circuito Santa BÃ¡rbara, MontaÃ±a de Siete Colores en Huachocolpa)"
+      "descripcion": "Circuitos Naturales de Trekking y aventura (Circuito Santa Bárbara, Montaña de Siete Colores en Huachocolpa)"
     },
     {
       "id": "INF-ÐŸŒ-113",
-      "nombre_infraestructura": "Infraestructura limitada. Algunas pequeÃ±as paredes de escalada (palestras) dentro de centros recreativos locales, orientadas principalmente a pÃºblico infantil y familiar.",
-      "region": "ðŸŒ¿ San MartÃ­n",
+      "nombre_infraestructura": "Infraestructura limitada. Algunas pequeñas paredes de escalada (palestras) dentro de centros recreativos locales, orientadas principalmente a público infantil y familiar.",
+      "region": "ðŸŒ¿ San Martín",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Infraestructura limitada. Algunas pequeÃ±as paredes de escalada (palestras) dentro de centros recreativos locales, orientadas principalmente a pÃºblico infantil y familiar."
+      "descripcion": "Infraestructura limitada. Algunas pequeñas paredes de escalada (palestras) dentro de centros recreativos locales, orientadas principalmente a público infantil y familiar."
     },
     {
       "id": "INF-ÐŸŒ-114",
       "nombre_infraestructura": "Laguna Azul (Sauce):",
-      "region": "ðŸŒ¿ San MartÃ­n",
+      "region": "ðŸŒ¿ San Martín",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Extensos circuitos de canopy y zipline que cruzan sobre la laguna y la exuberante vegetaciÃ³n selvÃ¡tica."
+      "descripcion": "Extensos circuitos de canopy y zipline que cruzan sobre la laguna y la exuberante vegetación selvática."
     },
     {
       "id": "INF-ÐŸŒ-115",
       "nombre_infraestructura": "Taytamaki (Tarapoto):",
-      "region": "ðŸŒ¿ San MartÃ­n",
+      "region": "ðŸŒ¿ San Martín",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Circuito de canopy y tirolesas. Destaca tambiÃ©n su innovador \"Sky Bike\" (Zipline Bike), una bicicleta suspendida en el aire sobre cables de alta tensiÃ³n."
+      "descripcion": "Circuito de canopy y tirolesas. Destaca también su innovador \"Sky Bike\" (Zipline Bike), una bicicleta suspendida en el aire sobre cables de alta tensión."
     },
     {
       "id": "INF-ÐŸŒ-116",
       "nombre_infraestructura": "Cascadas Locales:",
-      "region": "ðŸŒ¿ San MartÃ­n",
+      "region": "ðŸŒ¿ San Martín",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Diferentes operadores turÃ­sticos ofrecen circuitos de rapel en cascadas como Ahuashiyacu o Pucayaquillo, aprovechando los desniveles naturales y caÃ­das de agua."
+      "descripcion": "Diferentes operadores turísticos ofrecen circuitos de rapel en cascadas como Ahuashiyacu o Pucayaquillo, aprovechando los desniveles naturales y caídas de agua."
     },
     {
       "id": "INF-ÐŸŒ-117",
       "nombre_infraestructura": "Taytamaki (Tarapoto):",
-      "region": "ðŸŒ¿ San MartÃ­n",
+      "region": "ðŸŒ¿ San Martín",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Gran complejo temÃ¡tico y parque de aventura. Incluye circuitos extremos con puentes tibetanos, puentes colgantes, y el famoso mirador \"La Mano de Dios\"."
+      "descripcion": "Gran complejo temático y parque de aventura. Incluye circuitos extremos con puentes tibetanos, puentes colgantes, y el famoso mirador \"La Mano de Dios\"."
     },
     {
       "id": "INF-ÐŸŒ-118",
       "nombre_infraestructura": "Recreos en Laguna Azul:",
-      "region": "ðŸŒ¿ San MartÃ­n",
+      "region": "ðŸŒ¿ San Martín",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Centros de esparcimiento que integran actividades nÃ¡uticas con parques de aventura aÃ©reas."
+      "descripcion": "Centros de esparcimiento que integran actividades náuticas con parques de aventura aéreas."
     },
     {
       "id": "INF-ÐŸŒ-119",
       "nombre_infraestructura": "Donce Extremo (Cerca a Gocta/Chachapoyas):",
       "region": "ðŸŒ³ Amazonas",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Ubicado en el Km 6 de la carretera Pedro Ruiz - Chachapoyas. Ofrece un impresionante circuito de canopy de 135 metros de altura y 380 metros de longitud. *Nota La Catarata de Gocta en sÃ­ misma es un Ã¡rea protegida para senderismo y no tiene infraestructura de ziplines dentro del circuito.*"
+      "descripcion": "Ubicado en el Km 6 de la carretera Pedro Ruiz - Chachapoyas. Ofrece un impresionante circuito de canopy de 135 metros de altura y 380 metros de longitud. *Nota La Catarata de Gocta en sí misma es un área protegida para senderismo y no tiene infraestructura de ziplines dentro del circuito.*"
     },
     {
       "id": "INF-ÐŸŒ-120",
       "nombre_infraestructura": "Barranquismo en Cataratas Menores:",
       "region": "ðŸŒ³ Amazonas",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Agencias especializadas organizan expediciones de rapel y caÃ±onismo (canyoning) en los alrededores de cataratas como Yumbilla o ecosistemas cercanos a Gocta."
+      "descripcion": "Agencias especializadas organizan expediciones de rapel y cañónismo (canyoning) en los alrededores de cataratas como Yumbilla o ecosistemas cercanos a Gocta."
     },
     {
       "id": "INF-ÐŸŒ-121",
       "nombre_infraestructura": "Donce Extremo:",
       "region": "ðŸŒ³ Amazonas",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Ejerce como un parque de aventura focalizado en experiencias de altura y adrenalina con vistas al paisaje andino-amazÃ³nico."
+      "descripcion": "Ejerce como un parque de aventura focalizado en experiencias de altura y adrenalina con vistas al paisaje andino-amazónico."
     },
     {
       "id": "INF-ÐŸ-122",
       "nombre_infraestructura": "Avatar Canopy Park (Iquitos):",
       "region": "ðŸƒ Loreto",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Cuenta con muros de escalada (palestra) y torres adaptadas para ascender hacia las plataformas altas dentro de la selva."
     },
@@ -3223,86 +1747,70 @@
       "nombre_infraestructura": "Avatar Canopy Park (Iquitos):",
       "region": "ðŸƒ Loreto",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Extensas lÃ­neas de tirolesa (zipline) operando en lo alto del bosque tropical."
+      "descripcion": "Extensas líneas de tirolesa (zipline) operando en lo alto del bosque tropical."
     },
     {
       "id": "INF-ÐŸ-124",
       "nombre_infraestructura": "Tahuayo Lodge:",
       "region": "ðŸƒ Loreto",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Posee uno de los sistemas de canopy mÃ¡s largos e inmersivos de la AmazonÃ­a baja, conectando mÃºltiples plataformas en las copas de Ã¡rboles gigantes."
+      "descripcion": "Posee uno de los sistemas de canopy más largos e inmersivos de la Amazonía baja, conectando múltiples plataformas en las copas de árboles gigantes."
     },
     {
       "id": "INF-ÐŸ-125",
       "nombre_infraestructura": "Se registran \"columpios de liana\" o de altura adaptados (Tarzan swings) en ciertos parques de aventura como Avatar Canopy Park.",
       "region": "ðŸƒ Loreto",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Se registran \"columpios de liana\" o de altura adaptados (Tarzan swings) en ciertos parques de aventura como Avatar Canopy Park."
     },
     {
       "id": "INF-ÐŸ-126",
-      "nombre_infraestructura": "Ascenso y Rapel en Ãrboles Gigantes:",
+      "nombre_infraestructura": "Ascenso y Rapel en Árboles Gigantes:",
       "region": "ðŸƒ Loreto",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Operadores turÃ­sticos y lodges ofrecen rapel vertical usando cuerdas desde inmensos Ã¡rboles milenarios de ceiba (lupuna)."
+      "descripcion": "Operadores turísticos y lodges ofrecen rapel vertical usando cuerdas desde inmensos árboles milenarios de ceiba (lupuna)."
     },
     {
       "id": "INF-ÐŸ-127",
       "nombre_infraestructura": "Avatar Canopy Park:",
       "region": "ðŸƒ Loreto",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Un complejo que incluye redes para trepar, puentes colgantes, puentes tibetanos y circuitos de cuerdas altas, inmerso en la densa selva."
     },
     {
       "id": "INF-ÐŸŒ-128",
-      "nombre_infraestructura": "Padre Abad (El BoquerÃ³n)",
+      "nombre_infraestructura": "Padre Abad (El Boquerón)",
       "region": "ðŸŒ´ Ucayali",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Carece de vÃ­as ferratas. En la zona limÃ­trofe montaÃ±osa de  se pueden encontrar formaciones rocosas, pero sin equipamiento fijo oficial para turismo."
+      "descripcion": "Carece de vías ferratas. En la zona limítrofe montañosa de  se pueden encontrar formaciones rocosas, pero sin equipamiento fijo oficial para turismo."
     },
     {
       "id": "INF-ÐŸŒ-129",
       "nombre_infraestructura": "Yarina Canopy Eco-Park (Pucallpa):",
       "region": "ðŸŒ´ Ucayali",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "El circuito especializado de canopy/tirolesa mÃ¡s importante de la regiÃ³n, ofreciendo tramos para volar entre los Ã¡rboles cerca de la laguna Yarinacocha."
+      "descripcion": "El circuito especializado de canopy/tirolesa más importante de la región, ofreciendo tramos para volar entre los árboles cerca de la laguna Yarinacocha."
     },
     {
       "id": "INF-ÐŸŒ-130",
       "nombre_infraestructura": "No se han registrado instalaciones comerciales.",
       "region": "ðŸŒ´ Ucayali",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "No se han registrado instalaciones comerciales."
     },
@@ -3311,108 +1819,88 @@
       "nombre_infraestructura": "Provincia de Padre Abad:",
       "region": "ðŸŒ´ Ucayali",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Operadores turÃ­sticos locales desarrollan actividades de descenso con cuerdas (rapel) en cataratas de la regiÃ³n, como Velo de la Novia o Ducha del Diablo."
+      "descripcion": "Operadores turísticos locales desarrollan actividades de descenso con cuerdas (rapel) en cataratas de la región, como Velo de la Novia o Ducha del Diablo."
     },
     {
       "id": "INF-ÐŸŒ-132",
       "nombre_infraestructura": "Yarina Canopy Eco-Park:",
       "region": "ðŸŒ´ Ucayali",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "El complejo de aventura mÃ¡s representativo enfocado en circuitos aÃ©reos."
+      "descripcion": "El complejo de aventura más representativo enfocado en circuitos aéreos."
     },
     {
       "id": "INF-ÐŸŒ-133",
       "nombre_infraestructura": "Fundo Rumisa:",
       "region": "ðŸŒ´ Ucayali",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Parque recreativo con actividades turÃ­sticas y de aventura a las afueras de Pucallpa."
+      "descripcion": "Parque recreativo con actividades turísticas y de aventura a las afueras de Pucallpa."
     },
     {
       "id": "INF-ÐŸ¦-134",
-      "nombre_infraestructura": "Existen circuitos de zipline instalados frecuentemente dentro de concesiones ecoturÃ­sticas, lodges a lo largo del rÃ­o Madre de Dios y reservas naturales.",
+      "nombre_infraestructura": "Existen circuitos de zipline instalados frecuentemente dentro de concesiones ecoturísticas, lodges a lo largo del río Madre de Dios y reservas naturales.",
       "region": "ðŸ¦œ Madre de Dios",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Existen circuitos de zipline instalados frecuentemente dentro de concesiones ecoturÃ­sticas, lodges a lo largo del rÃ­o Madre de Dios y reservas naturales."
+      "descripcion": "Existen circuitos de zipline instalados frecuentemente dentro de concesiones ecoturísticas, lodges a lo largo del río Madre de Dios y reservas naturales."
     },
     {
       "id": "INF-ÐŸ¦-135",
       "nombre_infraestructura": "Canopy Walkways:",
       "region": "ðŸ¦œ Madre de Dios",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Circuitos de puentes suelen tener tramos combinados con descensos en tirolesa operados por albergues privados."
     },
     {
       "id": "INF-ÐŸ¦-136",
-      "nombre_infraestructura": "Ciertos lodges turÃ­sticos ofrecen \"tree climbing\" y rapel (descenso con cuerdas) desde las torres de observaciÃ³n ubicadas en el dosel arbÃ³reo.",
+      "nombre_infraestructura": "Ciertos lodges turísticos ofrecen \"tree climbing\" y rapel (descenso con cuerdas) desde las torres de observación ubicadas en el dosel arbóreo.",
       "region": "ðŸ¦œ Madre de Dios",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Ciertos lodges turÃ­sticos ofrecen \"tree climbing\" y rapel (descenso con cuerdas) desde las torres de observaciÃ³n ubicadas en el dosel arbÃ³reo."
+      "descripcion": "Ciertos lodges turísticos ofrecen \"tree climbing\" y rapel (descenso con cuerdas) desde las torres de observación ubicadas en el dosel arbóreo."
     },
     {
       "id": "INF-ÐŸ¦-137",
       "nombre_infraestructura": "Reserva Nacional de Tambopata / Inkaterra Canopy Walkway:",
       "region": "ðŸ¦œ Madre de Dios",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Grandes complejos de puentes colgantes (tibetanos y pasarelas de madera) suspendidos entre 30 y 40 metros de altura. Es la infraestructura de aventura/ecoturismo mÃ¡s destacada de la regiÃ³n."
+      "descripcion": "Grandes complejos de puentes colgantes (tibetanos y pasarelas de madera) suspendidos entre 30 y 40 metros de altura. Es la infraestructura de aventura/ecoturismo más destacada de la región."
     },
     {
       "id": "INF-LIM-138",
       "nombre_infraestructura": "Pirqa (Miraflores):",
       "region": "Lima",
       "tipo": "Palestra",
-      "url_foto": "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Uno de los rocÃ³dromos mÃ¡s grandes, con muros de hasta 15 metros y zonas de boulder."
+      "descripcion": "Uno de los rocódromos más grandes, con muros de hasta 15 metros y zonas de boulder."
     },
     {
       "id": "INF-LIM-139",
-      "nombre_infraestructura": "Vertical Gimnasio de Escalada (JesÃºs MarÃ­a):",
+      "nombre_infraestructura": "Vertical Gimnasio de Escalada (Jesús María):",
       "region": "Lima",
       "tipo": "Palestra",
-      "url_foto": "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Palestra con muros especializados y Ã¡rea de bloque."
+      "descripcion": "Palestra con muros especializados y área de bloque."
     },
     {
       "id": "INF-LIM-140",
-      "nombre_infraestructura": "Base Camp PerÃº (Surquillo):",
+      "nombre_infraestructura": "Base Camp Perú (Surquillo):",
       "region": "Lima",
       "tipo": "Palestra",
-      "url_foto": "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Centro con diversas zonas de escalada indoor."
     },
@@ -3421,53 +1909,43 @@
       "nombre_infraestructura": "(Nota",
       "region": "Lima",
       "tipo": "Palestra",
-      "url_foto": "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "La infraestructura indoor comercial se concentra exclusivamente en Lima Metropolitana).*"
     },
     {
       "id": "INF-LIM-142",
-      "nombre_infraestructura": "Las ViÃ±as (La Molina):",
+      "nombre_infraestructura": "Las Viñas (La Molina):",
       "region": "Lima",
       "tipo": "Roca",
-      "url_foto": "https://images.unsplash.com/photo-1563299796-17596c35a7ac?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Principal sector de escalada deportiva en roca natural en la capital."
     },
     {
       "id": "INF-LIM-143",
-      "nombre_infraestructura": "San JerÃ³nimo de Surco (HuarochirÃ­):",
+      "nombre_infraestructura": "San Jerónimo de Surco (Huarochirí):",
       "region": "Lima",
       "tipo": "Roca",
-      "url_foto": "https://images.unsplash.com/photo-1563299796-17596c35a7ac?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Formaciones de roca natural empleadas para la escalada."
     },
     {
       "id": "INF-LIM-144",
-      "nombre_infraestructura": "LunahuanÃ¡ (Valle de CaÃ±ete / San JerÃ³nimo):",
+      "nombre_infraestructura": "Lunahuaná (Valle de Cañete / San Jerónimo):",
       "region": "Lima",
       "tipo": "Zipline",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Epicentro absoluto del canopy en la regiÃ³n. MÃºltiples agencias operan extensos circuitos que cruzan el rÃ­o CaÃ±ete, con cables que van desde tramos cortos de 100 metros hasta lÃ­neas extremas de mÃ¡s de 900 metros."
+      "descripcion": "Epicentro absoluto del canopy en la región. Múltiples agencias operan extensos circuitos que cruzan el río Cañete, con cables que van desde tramos cortos de 100 metros hasta líneas extremas de más de 900 metros."
     },
     {
       "id": "INF-LIM-145",
       "nombre_infraestructura": "San Blas Park (Huaral):",
       "region": "Lima",
       "tipo": "Zipline",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Circuito de canopy recreativo."
     },
@@ -3476,42 +1954,34 @@
       "nombre_infraestructura": "Fundos en Chancay / Aucallama:",
       "region": "Lima",
       "tipo": "Zipline",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Instalaciones de tirolesas cortas como complemento en recorridos turÃ­sticos de Full Day."
+      "descripcion": "Instalaciones de tirolesas cortas como complemento en recorridos turísticos de Full Day."
     },
     {
       "id": "INF-LIM-147",
-      "nombre_infraestructura": "Azpitia (\"El BalcÃ³n del Cielo\"):",
+      "nombre_infraestructura": "Azpitia (\"El Balcón del Cielo\"):",
       "region": "Lima",
       "tipo": "Zipline",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Circuitos de canopy con vistas panorÃ¡micas al valle de Mala."
+      "descripcion": "Circuitos de canopy con vistas panorámicas al valle de Mala."
     },
     {
       "id": "INF-LIM-148",
-      "nombre_infraestructura": "CaÃ±Ã³n de Autisha (HuarochirÃ­):",
+      "nombre_infraestructura": "Cañón de Autisha (Huarochirí):",
       "region": "Lima",
       "tipo": "Salto Extremo",
-      "url_foto": "https://images.unsplash.com/photo-1533575936798-25110d9ab188?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Es el destino mÃ¡s extremo de Lima. Cuenta con el histÃ³rico **Puente Autisha**, infraestructura desde donde se realiza el famoso **puenting** (salto pendular al vacÃ­o) hacia la profundidad del caÃ±Ã³n."
+      "descripcion": "Es el destino más extremo de Lima. Cuenta con el histórico **Puente Autisha**, infraestructura desde donde se realiza el famoso **puenting** (salto pendular al vacío) hacia la profundidad del cañón."
     },
     {
       "id": "INF-LIM-149",
-      "nombre_infraestructura": "San Mateo de Otao (HuarochirÃ­):",
+      "nombre_infraestructura": "San Mateo de Otao (Huarochirí):",
       "region": "Lima",
       "tipo": "Salto Extremo",
-      "url_foto": "https://images.unsplash.com/photo-1533575936798-25110d9ab188?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": ""
     },
@@ -3520,9 +1990,7 @@
       "nombre_infraestructura": "Anexo Santa Cruz de Ucro",
       "region": "Lima",
       "tipo": "Salto Extremo",
-      "url_foto": "https://images.unsplash.com/photo-1533575936798-25110d9ab188?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "* Famoso por su vertiginoso columpio extremo sobre barrancos."
     },
@@ -3531,75 +1999,61 @@
       "nombre_infraestructura": "Anexo Canchacalla",
       "region": "Lima",
       "tipo": "Salto Extremo",
-      "url_foto": "https://images.unsplash.com/photo-1533575936798-25110d9ab188?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "* Ofrece un conocido columpio extremo ademÃ¡s de bicicleta suspendida (bicicleta extrema)."
+      "descripcion": "* Ofrece un conocido columpio extremo además de bicicleta suspendida (bicicleta extrema)."
     },
     {
       "id": "INF-LIM-152",
       "nombre_infraestructura": "Azpitia:",
       "region": "Lima",
       "tipo": "Salto Extremo",
-      "url_foto": "https://images.unsplash.com/photo-1533575936798-25110d9ab188?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Columpio extremo suspendido sobre el valle."
     },
     {
       "id": "INF-LIM-153",
-      "nombre_infraestructura": "CaÃ±Ã³n de Autisha (HuarochirÃ­):",
+      "nombre_infraestructura": "Cañón de Autisha (Huarochirí):",
       "region": "Lima",
       "tipo": "Rapel",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "La ruta de caÃ±onismo mÃ¡s tÃ©cnica y famosa. Exige senderismo subterrÃ¡neo y finaliza con un descenso en **rapel de 30 a 55 metros** junto a la catarata subterrÃ¡nea de Sheke."
+      "descripcion": "La ruta de cañónismo más técnica y famosa. Exige senderismo subterráneo y finaliza con un descenso en **rapel de 30 a 55 metros** junto a la catarata subterránea de Sheke."
     },
     {
       "id": "INF-LIM-154",
-      "nombre_infraestructura": "Catarata de Huanano (San JerÃ³nimo de Surco):",
+      "nombre_infraestructura": "Catarata de Huanano (San Jerónimo de Surco):",
       "region": "Lima",
       "tipo": "Rapel",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Paredes rocosas ideales para descensos en rapel mÃ¡s accesibles para principiantes."
+      "descripcion": "Paredes rocosas ideales para descensos en rapel más accesibles para principiantes."
     },
     {
       "id": "INF-LIM-155",
-      "nombre_infraestructura": "Callahuanca (HuarochirÃ­):",
+      "nombre_infraestructura": "Callahuanca (Huarochirí):",
       "region": "Lima",
       "tipo": "Rapel",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Destino que aprovecha formaciones rocosas naturales para el rapel."
     },
     {
       "id": "INF-LIM-156",
-      "nombre_infraestructura": "LunahuanÃ¡:",
+      "nombre_infraestructura": "Lunahuaná:",
       "region": "Lima",
       "tipo": "Rapel",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "AdemÃ¡s de canotaje, se realiza rapel en las paredes y farallones del valle de CaÃ±ete."
+      "descripcion": "Además de canotaje, se realiza rapel en las paredes y farallones del valle de Cañete."
     },
     {
       "id": "INF-LIM-157",
-      "nombre_infraestructura": "San Mateo de Otao (Canchacalla, HuarochirÃ­):",
+      "nombre_infraestructura": "San Mateo de Otao (Canchacalla, Huarochirí):",
       "region": "Lima",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Dispone de un largo puente tibetano suspendido en las alturas que atrae gran cantidad de turismo de aventura."
     },
@@ -3608,9 +2062,7 @@
       "nombre_infraestructura": "Callahuanca:",
       "region": "Lima",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
       "descripcion": "Instalaciones recreativas que incluyen cruces por puentes colgantes/tibetanos."
     },
@@ -3619,161 +2071,272 @@
       "nombre_infraestructura": "Fundos de Chancay y Huaral:",
       "region": "Lima",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "MÃºltiples fundos campestres ofrecen puentes colgantes temÃ¡ticos."
+      "descripcion": "Múltiples fundos campestres ofrecen puentes colgantes temáticos."
     },
     {
       "id": "INF-LIM-160",
       "nombre_infraestructura": "San Blas Park (Huaral):",
       "region": "Lima",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Complejo temÃ¡tico de aventura con mÃºltiples atracciones."
+      "descripcion": "Complejo temático de aventura con múltiples atracciones."
     },
     {
       "id": "INF-CAL-161",
-      "nombre_infraestructura": "Sin caÃ±ones ni paredes habilitadas; no se practica esta actividad.",
+      "nombre_infraestructura": "Sin cañónes ni paredes habilitadas; no se practica esta actividad.",
       "region": "Callao",
       "tipo": "Rapel",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Sin caÃ±ones ni paredes habilitadas; no se practica esta actividad."
+      "descripcion": "Sin cañónes ni paredes habilitadas; no se practica esta actividad."
     },
     {
       "id": "INF-CAL-162",
-      "nombre_infraestructura": "Si bien el Callao tiene parques locales e histÃ³ricos, no posee complejos temÃ¡ticos de aventura extrema ni puentes tibetanos.",
+      "nombre_infraestructura": "Si bien el Callao tiene parques locales e históricos, no posee complejos temáticos de aventura extrema ni puentes tibetanos.",
       "region": "Callao",
       "tipo": "Parque Aventura",
-      "url_foto": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "Si bien el Callao tiene parques locales e histÃ³ricos, no posee complejos temÃ¡ticos de aventura extrema ni puentes tibetanos."
+      "descripcion": "Si bien el Callao tiene parques locales e históricos, no posee complejos temáticos de aventura extrema ni puentes tibetanos."
     },
     {
       "id": "INF-ICA-163",
-      "nombre_infraestructura": "La regiÃ³n no cuenta con gimnasios especializados en escalada indoor ni rocÃ³dromos comerciales.",
+      "nombre_infraestructura": "La región no cuenta con gimnasios especializados en escalada indoor ni rocódromos comerciales.",
       "region": "Ica",
       "tipo": "Palestra",
-      "url_foto": "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "La regiÃ³n no cuenta con gimnasios especializados en escalada indoor ni rocÃ³dromos comerciales."
+      "descripcion": "La región no cuenta con gimnasios especializados en escalada indoor ni rocódromos comerciales."
     },
     {
       "id": "INF-ICA-164",
-      "nombre_infraestructura": "CaÃ±Ã³n de los Perdidos (Ocucaje):",
+      "nombre_infraestructura": "Cañón de los Perdidos (Ocucaje):",
       "region": "Ica",
       "tipo": "Rapel",
-      "url_foto": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=600",
       "nivel_dificultad": "Intermedio",
-      "estado_actual": "Activo",
       "precio_estimado": 50,
-      "descripcion": "A pesar de su denominaciÃ³n topogrÃ¡fica como \"caÃ±Ã³n\", **no** posee circuitos equipados para rapel o caÃ±onismo tÃ©cnico. Su relieve de arena y formaciones geolÃ³gicas frÃ¡giles solo permiten el trekking de exploraciÃ³n y observaciÃ³n."
+      "descripcion": "A pesar de su denominación topográfica como \"cañón\", **no** posee circuitos equipados para rapel o cañónismo técnico. Su relieve de arena y formaciones geológicas frágiles solo permiten el trekking de exploración y observación."
     }
   ],
   "guides": [
     {
       "id": 1,
-      "name": "Carlos \"El Puma\" Mamani"
+      "name": "Inti Quispe Mayhua",
+      "region": "Cusco & Valle Sagrado",
+      "specialty": "Alta Montaña & Camino Inca Maestro",
+      "languages": [
+        "Quechua",
+        "Español",
+        "Inglés"
+      ],
+      "exp": "18 años",
+      "cert": "UIAGM / AGMP Cert. #042 PE • DIRCETUR Cusco",
+      "desc": "Nacido en Ollantaytambo, maestro de las rutas incas y rescate en altura. Más de 200 cruces exitosos por Salkantay y Ausangate."
     },
     {
       "id": 2,
-      "name": "Sarah \"La Lince\" Jenkins"
+      "name": "Valeria Condori Salas",
+      "region": "Cusco & Valle Sagrado",
+      "specialty": "Escalada en Roca, Vía Ferrata & Enduro MTB",
+      "languages": [
+        "Español",
+        "Inglés",
+        "Francés"
+      ],
+      "exp": "9 años",
+      "cert": "Instructora FEPAM • WFR (Wilderness First Responder)",
+      "desc": "Campeona nacional de bouldering y referente técnica en vías ferratas del Valle Sagrado. Especialista en seguridad de cuerdas."
     },
     {
       "id": 3,
-      "name": "Marco \"Condor\" Quispe"
+      "name": "Alberto \"Betomontaña\" Morales",
+      "region": "Áncash & Cordillera Blanca",
+      "specialty": "Alpinismo Glaciar & Cumbres 6,000m (Huascarán / Alpamayo)",
+      "languages": [
+        "Español",
+        "Inglés",
+        "Alemán",
+        "Quechua"
+      ],
+      "exp": "22 años",
+      "cert": "Guía UIAGM Internacional • IFMGA Certified #108",
+      "desc": "Leyenda viva de Huaraz. Más de 40 ascensiones al Huascarán Sur (6,768m) y apertura de rutas en la pared SO del Alpamayo."
     },
     {
       "id": 4,
-      "name": "Elena \"River\" Tuanama"
+      "name": "Sofía Huamán Noriega",
+      "region": "Áncash & Cordillera Blanca",
+      "specialty": "Trekking Alpino Huayhuash & Orientación de Rescate",
+      "languages": [
+        "Español",
+        "Inglés",
+        "Italiano"
+      ],
+      "exp": "12 años",
+      "cert": "Guía Oficial de Montaña AGMP • Paramédico WEMT",
+      "desc": "Líder del circuito completo Cordillera Huayhuash. Experta en nutrición de resistencia, telemedicina y rescate en grietas."
+    },
+    {
+      "id": 5,
+      "name": "Mateo Ramos Cárdenas",
+      "region": "Arequipa & Cañón del Colca",
+      "specialty": "Volcanes del Sur (Misti, Chachani) & Cañón del Colca",
+      "languages": [
+        "Español",
+        "Inglés",
+        "Portugués"
+      ],
+      "exp": "14 años",
+      "cert": "Guía de Montaña DIRCETUR Arequipa • Rescatista Cruz Roja",
+      "desc": "Geólogo y montañista arequipeño. Más de 150 cumbres al Volcán Misti (5,822m) y descensos de cañones profundos en Cotahuasi."
+    },
+    {
+      "id": 6,
+      "name": "Elena \"Amazon\" Tuanama",
+      "region": "Selva & Amazonía Central",
+      "specialty": "Aguas Blancas, Rafting Clase IV-V & Supervivencia en Selva",
+      "languages": [
+        "Español",
+        "Portugués",
+        "Inglés",
+        "Shipibo"
+      ],
+      "exp": "15 años",
+      "cert": "Rescue 3 International • IRF White Water Guide Grade 5",
+      "desc": "Nacida junto al río Ucayali. Capitana de rafting en los cañones del Río Apurímac y Tambopata. Experta en supervivencia selvática."
     }
   ],
   "equips": [
     {
-      "name": "Osprey Aether 65 Elite",
-      "cat": "Mochilas",
-      "price": 1250
+      "name": "The North Face Mountain 25 (4 Estaciones)",
+      "cat": "Carpas & Campamento",
+      "price": 2850,
+      "rentPrice": 65,
+      "destinos": "Salkantay Trek, Huayhuash, Ausangate",
+      "desc": "Carpa geodésica de expedición diseñada para soportar nevadas intensas y vientos huracanados en pasos de más de 4,600 msnm."
     },
     {
-      "name": "Mammal Pro 45L Tactical",
-      "cat": "Mochilas",
-      "price": 850
+      "name": "MSR Hubba Hubba NX 2P Ultraligera",
+      "cat": "Carpas & Campamento",
+      "price": 1950,
+      "rentPrice": 48,
+      "destinos": "Camino Inca Clásico, Choquequirao, Santa Cruz",
+      "desc": "El estándar de oro para mochileros ultraligeros. Espaciosa, rápida de armar con varillas Easton Syclone indestructibles."
     },
     {
-      "name": "Arc teryx Bora 75",
-      "cat": "Mochilas",
-      "price": 1800
+      "name": "Ferrino Svalbard 3P Expedición",
+      "cat": "Carpas & Campamento",
+      "price": 2400,
+      "rentPrice": 55,
+      "destinos": "Campamento Base Huascarán, Cordillera Blanca",
+      "desc": "Carpa robusta con doble ábside para cocinar en tormentas de nieve y anclajes especiales para nieve compacta."
     },
     {
-      "name": "Gregory Baltoro 85 Pro",
-      "cat": "Mochilas",
-      "price": 1100
+      "name": "Bolsa de Dormir Marmot Col -29°C (800FP)",
+      "cat": "Sleepings & Matras",
+      "price": 3100,
+      "rentPrice": 50,
+      "destinos": "Salkantay Pass, Ausangate Circuit, Campo Alto Huascarán",
+      "desc": "Bolsa momia de alta cota tratada con Down Defender anti-humedad para noches bajo cero en los Andes."
     },
     {
-      "name": "Black Diamond Speed 30",
-      "cat": "Mochilas",
-      "price": 650
+      "name": "Sleeping Ferrino Nightec 800 -12°C",
+      "cat": "Sleepings & Matras",
+      "price": 1100,
+      "rentPrice": 32,
+      "destinos": "Camino Inca Clásico, Lares Trek, Valle Sagrado",
+      "desc": "Excelente aislamiento térmico de secado rápido, perfecto para campamentos con humedad matutina en ceja de selva."
     },
     {
-      "name": "La Sportiva Nepal Cube",
-      "cat": "Calzado",
-      "price": 2150
+      "name": "Matra Therm-a-Rest NeoAir XTherm NXT",
+      "cat": "Sleepings & Matras",
+      "price": 980,
+      "rentPrice": 28,
+      "destinos": "Nieve, Suelos Rocosos Andinos, Glaciares",
+      "desc": "La colchoneta inflable más cálida y liviana del planeta, bloquea el frío que asciende del suelo congelado."
     },
     {
-      "name": "Scarpa Phantom 6000",
-      "cat": "Calzado",
-      "price": 3200
+      "name": "Casaca Arc'teryx Alpha SV Gore-Tex Pro",
+      "cat": "Casacas & Ropa Técnica",
+      "price": 3600,
+      "rentPrice": 70,
+      "destinos": "Nevado Huascarán, Alpamayo, Salkantay, Chachani",
+      "desc": "Hardshell legendaria de grado militar y alpino. Resiste tormentas de nieve, granizo y rozaduras contra roca viva."
     },
     {
-      "name": "Salomon Quest 4 GTX",
-      "cat": "Calzado",
-      "price": 950
+      "name": "Parka Plumas The North Face Summit L3 (800FP)",
+      "cat": "Casacas & Ropa Técnica",
+      "price": 1850,
+      "rentPrice": 42,
+      "destinos": "Paso Salkantay, Cumbre Misti, Valle Sagrado frío nocturno",
+      "desc": "Aislamiento de pluma hidrorepelente ultraliviana para retener calor corporal cuando el termómetro baja de 0°C."
     },
     {
-      "name": "Zamberlan Vioz Lux",
-      "cat": "Calzado",
-      "price": 1300
+      "name": "Pantalón Hardshell Patagonia Triolet Gore-Tex 3L",
+      "cat": "Casacas & Ropa Técnica",
+      "price": 1450,
+      "rentPrice": 35,
+      "destinos": "Travesías glaciares, Trekking bajo lluvia torrencial",
+      "desc": "Pantalón impermeable respirable con refuerzos de Scuff Guard contra cortes de crampones en los tobillos."
     },
     {
-      "name": "Merrell Moab 3 Tactical",
-      "cat": "Calzado",
-      "price": 750
+      "name": "Piolets Técnicos Petzl Quark (Par Hielo/Mixto)",
+      "cat": "Escalada Hielo & Roca",
+      "price": 2100,
+      "rentPrice": 55,
+      "destinos": "Cascadas de Hielo, Nevado Mateo, Ishinca, Alpamayo",
+      "desc": "Piolets técnicos de alpinismo polivalente para escalada en hielo vertical, goulottes y corredores de nieve dura."
     },
     {
-      "name": "Black Diamond Spot 400",
-      "cat": "Accesorios",
-      "price": 220
+      "name": "Crampones Semiautomáticos Grivel G12 New-Matic",
+      "cat": "Escalada Hielo & Roca",
+      "price": 920,
+      "rentPrice": 30,
+      "destinos": "Glaciares de Cusco y Huaraz, Pastoruri, Pisco",
+      "desc": "El crampón de 12 puntas de referencia mundial para montañismo clásico, mixto y pasos de rimaya."
     },
     {
-      "name": "Garmin InReach Mini 2",
-      "cat": "Accesorios",
-      "price": 1650
+      "name": "Casco de Escalada Petzl Sirocco Ultraligero",
+      "cat": "Escalada Hielo & Roca",
+      "price": 580,
+      "rentPrice": 18,
+      "destinos": "Escalada en Roca Pachar, Balcón del Diablo, Vía Ferrata",
+      "desc": "Casco con cobertura envolvente en nuca y sienes para protección máxima contra impactos de caída de piedras."
     },
     {
-      "name": "Petzl Summit Evo Axe",
-      "cat": "Accesorios",
-      "price": 780
+      "name": "Arnés Black Diamond Solution Guide",
+      "cat": "Escalada Hielo & Roca",
+      "price": 490,
+      "rentPrice": 16,
+      "destinos": "Escalada deportiva, tradicional y vías ferratas en Cusco",
+      "desc": "Arnés de alta durabilidad pensado para escalada en granito andino y días intensos de entrenamiento en roca."
     },
     {
-      "name": "BioLite SolarPanel 5+",
-      "cat": "Accesorios",
-      "price": 420
+      "name": "Osprey Aether 65 Pro Expedition",
+      "cat": "Mochilas & Trekking",
+      "price": 1350,
+      "rentPrice": 45,
+      "destinos": "Camino Inca 4D/3N, Salkantay 5D, Choquequirao",
+      "desc": "Mochila de carga pesada con ajuste Fit-on-the-Fly que distribuye el peso directamente en las caderas."
     },
     {
-      "name": "Therma-Rest NeoAir XTherm",
-      "cat": "Accesorios",
-      "price": 950
+      "name": "Bastones Black Diamond Trail Pro Shock (Par)",
+      "cat": "Mochilas & Trekking",
+      "price": 520,
+      "rentPrice": 18,
+      "destinos": "Descensos empinados de escalinatas incas y pedreras",
+      "desc": "Protege las rodillas reduciendo un 35% del impacto acumulado en bajadas técnicas como la de Dead Woman's Pass."
+    },
+    {
+      "name": "GPS Satelital Garmin inReach Explorer+ SOS",
+      "cat": "Mochilas & Trekking",
+      "price": 1850,
+      "rentPrice": 50,
+      "destinos": "Zonas remotas sin señal móvil en todo el territorio peruano",
+      "desc": "Comunicador satelital de rescate que envía tu ubicación en tiempo real a familiares y rescatistas en caso de imprevisto."
     }
   ]
 }
