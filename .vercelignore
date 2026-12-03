@@ -8,6 +8,9 @@ data/*
 chroma_db
 docker
 backend
+!backend/src
+!backend/src/web_catalog.json
+api/upload-proof.js
 agents
 agents_core
 scripts
