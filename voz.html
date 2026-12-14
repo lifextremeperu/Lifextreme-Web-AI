@@ -565,6 +565,7 @@
 
             <nav class="personas" aria-label="Elegir director">
                 <button class="persona-pill active" data-persona="mandy">Mandy</button>
+                <button class="persona-pill" data-persona="jarvis">Jarvis · Socio Crítico</button>
                 <button class="persona-pill" data-persona="astra">Astra · Estrategia</button>
                 <button class="persona-pill" data-persona="fable">Fable · Creatividad</button>
                 <button class="persona-pill" data-persona="argon">Argon · Tecnología</button>
@@ -715,6 +716,7 @@
 
             const PERSONA_GREETINGS = {
                 mandy: 'Hola, soy Mandy de Lifextreme. Toca el micrófono y conversemos por voz.',
+                jarvis: 'Soy Jarvis, tu socio crítico. Pon sobre la mesa tu idea o decisión y evaluemos con criterio qué realmente hace crecer Lifextreme.',
                 astra: 'Hola, soy Astra, tu directora de estrategia. ¿Qué decisión de negocio evaluamos hoy?',
                 fable: 'Hola, soy Fable, directora creativa. Cuéntame qué presentación o contenido creamos.',
                 argon: 'Hola, soy Argon, director de tecnología e IA. ¿Qué sistema o automatización vemos hoy?'
@@ -1336,12 +1338,26 @@
                 els.btnMute.classList.toggle('danger', state.muted);
             });
 
+            function pickVoiceForPersona(persona) {
+                if (!availableVoices.length) return;
+                const isMale = persona === 'jarvis' || persona === 'argon';
+                const pattern = isMale
+                    ? /jorge|alonso|raul|pablo|alvaro|tomas|diego|carlos|male/i
+                    : /dalia|sabina|paulina|monica|helena|laura|elena|sofia|camila|google español/i;
+                const match = availableVoices.find(v => pattern.test(v.name)) || availableVoices[0];
+                if (match) {
+                    state.selectedVoiceURI = match.voiceURI;
+                    els.voiceSelect.value = match.voiceURI;
+                }
+            }
+
             // Personas / Directores
             document.querySelectorAll('.persona-pill').forEach(btn => {
                 btn.addEventListener('click', () => {
                     document.querySelectorAll('.persona-pill').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
                     state.persona = btn.dataset.persona;
+                    pickVoiceForPersona(state.persona);
                     state.history = [];
                     els.chatLog.innerHTML = '';
                     els.captionUser.textContent = '';
