@@ -247,6 +247,43 @@ function buildSmartContextFallback(message, history, profile) {
         ? [...history].reverse().find(m => m.role === 'assistant')?.content || ''
         : '';
 
+    // 0A. LOGÍSTICA INTEGRAL: HOTELES / AIRBNB / RESTAURANTES / VUELOS / RENT-A-CAR / TAXIS
+    if (/(hotel|airbnb|hospedaje|alojamiento|dormir en cusco|hostal|lodge)/.test(q) && !q.includes('domo')) {
+        return `Puedo coordinar tu **alojamiento en ${route.region}** directamente dentro de tu proyecto de viaje:\n\n` +
+            `• **Hotel Boutique San Blas / Centro Histórico (2 noches aclimatación):** S/ 340/noche (incluye desayuno temprano para treks y custodia de maletas).\n` +
+            `• **Airbnb Loft Vista Plaza de Armas / Valle Sagrado:** S/ 260/noche (ideal para grupos o teletrabajo).\n` +
+            `• **Hotel Aguas Calientes (noche previa a Machu Picchu):** S/ 290/noche.\n\n` +
+            `Agrégate cualquiera en 1 clic aquí abajo y lo sumo a tu itinerario y presupuesto total.`;
+    }
+    if (/(restaurante|cenar|almorzar|comer|gastronomia|mesa|comida tipica|cicciolina|chicha|pachapapa)/.test(q)) {
+        return `Te reservo mesa en los mejores **restaurantes de ${route.region}** coordinados con tu horario de aclimatación:\n\n` +
+            `• **Cicciolina (Cusco):** Tapas andinas y cocina de autor — reserva recomendada 24h antes (consumo ref. S/ 140/pax).\n` +
+            `• **Chicha by Gastón Acurio (Plaza Regocijo):** Gastronomía cusqueña contemporánea (ref. S/ 130/pax).\n` +
+            `• **Pachapapa (San Blas):** Horno de leña, trucha y cocina tradicional (ref. S/ 95/pax).\n\n` +
+            `Haz clic en el restaurante que prefieras para añadir la reserva de mesa a tu Panel del Viaje.`;
+    }
+    if (/(vuelo|vuelos|avion|aerolinea|latam|sky|boletos aereos|aeropuerto)/.test(q) && !/(traslado|taxi|transfer|recojo)/.test(q)) {
+        return `Puedo incluir la coordinación de tus **vuelos nacionales hacia ${route.region}** en tu plan de viaje:\n\n` +
+            `• **Vuelo Lima (LIM) ↔ Cusco (CUZ) Ida y Vuelta (LATAM / Sky · 1h 20m):** Tarifa referencial S/ 520/pax (recomendamos aterrizar antes del mediodía para aclimatar mejor).\n` +
+            `• **Conexión con Traslado Privado Aeropuerto CUZ → Hotel:** S/ 65 por vehículo (hasta 4 pax).\n\n` +
+            `Súmalo en 1 clic abajo y también podemos agregar tu recojo privado apenas aterrices.`;
+    }
+    if (/(rent car|rent-a-car|alquilar auto|alquiler de auto|camioneta|4x4|taxi|traslado|transfer|recojo|movilidad|chofer)/.test(q)) {
+        return `Gestionamos toda tu **movilidad privada, taxis seguros y Rent-a-Car en ${route.region}**:\n\n` +
+            `• **Traslado Privado Aeropuerto CUZ → Hotel:** S/ 65 por auto (monitoreo de vuelo + cartel con tu nombre).\n` +
+            `• **Traslado Privado Cusco ↔ Estación Ollantaytambo / Valle Sagrado:** S/ 180 por van privada.\n` +
+            `• **Rent-a-Car SUV 4x4 (Toyota Hilux / Fortuner · seguro incluido):** S/ 320/día.\n\n` +
+            `Añade el servicio que necesites en 1 clic aquí abajo para incluirlo en tu reserva integral.`;
+    }
+    if (/(tuboleto|consettur|perurail|peru rail|incarail|inka rail|machupicchu\.org|boleto turistico|cosituc|sernanp|entrada machu picchu|boletos oficiales|formulario)/.test(q)) {
+        return `Abrí tu **Panel de Boletos Oficiales (Fase 3 Handoff)** con todos los portales digitales del Perú listos para llenar con tu ficha de pasajero:\n\n` +
+            `• **Ministerio de Cultura (TuBoleto):** Ingreso oficial a la Llaqta de Machu Picchu (Circuitos 1, 2 y 3).\n` +
+            `• **Consettur Bus:** Ticket de subida/bajada Aguas Calientes ↔ Machu Picchu.\n` +
+            `• **PeruRail & Inca Rail:** Trenes Ollantaytambo / Poroy ↔ Aguas Calientes.\n` +
+            `• **Otros portales del Perú:** COSITUC (Boleto Turístico Cusco), SERNANP (Huascarán / Tambopata / Paracas), Teleférico Kuélap y aerolíneas.\n\n` +
+            `Completa tu ficha de pasajero en la pestaña **Boletos Oficiales** para abrir el portal o lanzar el **Agente Handoff (Playwright)** con pausa de seguridad antes del pago.`;
+    }
+
     // 0. GOCTA / CHACHAPOYAS / AMAZONAS / SELVA
     if (q.includes('gocta') || q.includes('chachapoyas') || q.includes('kuelap') || q.includes('amazonas') || q.includes('cocachimba')) {
         return `¡La **Catarata de Gocta (771 metros)** en **Chachapoyas (Amazonas)** es una de las joyas de selva alta y bosque de neblina más espectaculares del Perú!\n\n` +
@@ -405,6 +442,486 @@ function buildSmartContextFallback(message, history, profile) {
     return `En **Lifextreme Perú** diseñamos expediciones en **Cusco** (Salkantay Glamping, Ausangate 7 Lagunas, Choquequirao), **Amazonas / Selva** (Catarata de Gocta, Pacaya Samiria, Tambopata), **Huaraz** (Santa Cruz, Nevado Mateo) y **Arequipa** (Colca y Misti).\n\nCuéntame: ¿qué destino del Perú te gustaría conocer y cuántos días tienes planeados para tu viaje?`;
 }
 
+// ==============================================================================
+// GENERATIVE UI ENGINE (HARK-STYLE STRUCTURED RESPONSE FOR MAX WORKSPACE)
+// ==============================================================================
+const USD_RATE = 0.27; // Sincronizado con js/price-engine.js (1 PEN ≈ 0.27 USD)
+
+const ROUTE_ITINERARIES = {
+    salkantay: {
+        tourId: 101,
+        supabaseTourId: 1,
+        title: 'Salkantay Trek & Domos Glamping 4D',
+        dept: 'Cusco',
+        pricePen: 1630,
+        duration: '4 días / 3 noches',
+        days: 4,
+        difficulty: 'Media-Alta',
+        maxAltitude: '4,630 msnm',
+        itinerary: [
+            { day: 1, title: 'Cusco → Mollepata → Laguna Humantay → Domos Soraypampa', altitude: '3,900 m', highlight: 'Domo Geodésico frente al glaciar' },
+            { day: 2, title: 'Abra Salkantay (4,630 m) → Descenso a Chaullay', altitude: '4,630 m', highlight: 'Paso glaciar + ceja de selva' },
+            { day: 3, title: 'La Playa → Hidroeléctrica → Aguas Calientes', altitude: '2,040 m', highlight: 'Bosque nuboso y café orgánico' },
+            { day: 4, title: 'Ciudadela de Machu Picchu → Tren de retorno a Cusco', altitude: '2,430 m', highlight: 'Amanecer en Machu Picchu + Tren' }
+        ],
+        telemetryRelevant: true
+    },
+    camino_inca: {
+        tourId: 1,
+        supabaseTourId: 1,
+        title: 'Camino Inca a Machu Picchu 4D',
+        dept: 'Cusco',
+        pricePen: 2450,
+        duration: '4 días / 3 noches',
+        days: 4,
+        difficulty: 'Alta',
+        maxAltitude: '4,215 msnm',
+        itinerary: [
+            { day: 1, title: 'Km 82 Piscacucho → Patallacta → Wayllabamba', altitude: '3,000 m', highlight: 'Inicio oficial SERNANP' },
+            { day: 2, title: 'Abra Warmiwañusqa (4,215 m) → Pacaymayo', altitude: '4,215 m', highlight: 'Paso de la Mujer Muerta' },
+            { day: 3, title: 'Runkurakay → Sayacmarca → Phuyupatamarca → Wiñay Wayna', altitude: '3,650 m', highlight: 'Sitios arqueológicos exclusivos' },
+            { day: 4, title: 'Inti Punku (Puerta del Sol) → Machu Picchu → Tren a Cusco', altitude: '2,430 m', highlight: 'Ingreso ceremonial a Machu Picchu' }
+        ],
+        telemetryRelevant: true
+    },
+    ausangate: {
+        tourId: 5,
+        supabaseTourId: 5,
+        title: 'Circuito Ausangate & 7 Lagunas 6D',
+        dept: 'Cusco',
+        pricePen: 2100,
+        duration: '6 días / 5 noches',
+        days: 6,
+        difficulty: 'Técnica',
+        maxAltitude: '5,100 msnm',
+        itinerary: [
+            { day: 1, title: 'Cusco → Tinki → Upis (Aguas Termales)', altitude: '4,400 m', highlight: 'Vista cara norte del Apu Ausangate' },
+            { day: 2, title: 'Paso Arapa → Laguna Pucacocha', altitude: '4,850 m', highlight: 'Glaciares colgantes y alpacas' },
+            { day: 3, title: 'Paso Pucacocha → Anantapata', altitude: '4,900 m', highlight: 'Montañas minerales de colores' },
+            { day: 4, title: 'Paso Warmisaya → Laguna Surinecocha', altitude: '4,985 m', highlight: 'Acceso temprano a Vinicunca' },
+            { day: 5, title: 'Paso Palomani (5,100 m) → Jampa', altitude: '5,100 m', highlight: 'Punto más alto del circuito' },
+            { day: 6, title: '7 Lagunas → Termales de Pacchanta → Cusco', altitude: '4,300 m', highlight: 'Cierre en termales alpinas' }
+        ],
+        telemetryRelevant: true
+    },
+    choquequirao: {
+        tourId: 4,
+        supabaseTourId: 4,
+        title: 'Trekking Choquequirao 4D',
+        dept: 'Cusco',
+        pricePen: 3200,
+        duration: '4 días / 3 noches',
+        days: 4,
+        difficulty: 'Experto',
+        maxAltitude: '3,050 msnm',
+        itinerary: [
+            { day: 1, title: 'Cusco → Capuliyoc → Chiquisca → Playa Rosalina', altitude: '1,550 m', highlight: 'Descenso al Cañón del Apurímac' },
+            { day: 2, title: 'Playa Rosalina → Marampata → Ciudadela Choquequirao', altitude: '3,050 m', highlight: 'Atardecer sin multitudes' },
+            { day: 3, title: 'Exploración integral (Llamas del Sol) → Chiquisca', altitude: '1,900 m', highlight: 'Andenes ceremoniales incas' },
+            { day: 4, title: 'Ascenso a Capuliyoc → Retorno privado a Cusco', altitude: '2,915 m', highlight: 'Vuelo de cóndores en el cañón' }
+        ],
+        telemetryRelevant: true
+    },
+    vinicunca: {
+        tourId: 3,
+        supabaseTourId: 3,
+        title: 'Montaña de los 7 Colores & Valle Rojo Pro',
+        dept: 'Cusco',
+        pricePen: 450,
+        duration: '1 día',
+        days: 1,
+        difficulty: 'Media-Alta',
+        maxAltitude: '5,036 msnm',
+        itinerary: [
+            { day: 1, title: 'Cusco (03:30 am) → Cusipata → Cumbre Vinicunca → Valle Rojo → Cusco', altitude: '5,036 m', highlight: 'Salida anti-multitudes + desayuno & buffet' }
+        ],
+        telemetryRelevant: true
+    },
+    huaraz: {
+        tourId: 6,
+        supabaseTourId: 6,
+        title: 'Trekking Santa Cruz & Laguna 69 (4D)',
+        dept: 'Huaraz',
+        pricePen: 1200,
+        duration: '4 días / 3 noches',
+        days: 4,
+        difficulty: 'Media-Alta',
+        maxAltitude: '4,750 msnm',
+        itinerary: [
+            { day: 1, title: 'Huaraz → Vaquería → Campamento Paria', altitude: '3,870 m', highlight: 'Parque Nacional Huascarán' },
+            { day: 2, title: 'Paso Punta Unión (4,750 m) → Taullipampa', altitude: '4,750 m', highlight: 'Panorámica Taulliraju y Artesonraju' },
+            { day: 3, title: 'Mirador Alpamayo → Llamacorral', altitude: '3,760 m', highlight: 'La montaña más bella del mundo' },
+            { day: 4, title: 'Cashapampa → Retorno a Huaraz', altitude: '2,900 m', highlight: 'Cierre en Cordillera Blanca' }
+        ],
+        telemetryRelevant: false
+    },
+    gocta: {
+        tourId: 21,
+        supabaseTourId: 1,
+        title: 'Expedición Catarata de Gocta & Kuélap (3D)',
+        dept: 'Amazonas',
+        pricePen: 890,
+        duration: '3 días / 2 noches',
+        days: 3,
+        difficulty: 'Media',
+        maxAltitude: '2,400 msnm',
+        itinerary: [
+            { day: 1, title: 'Chachapoyas → Cocachimba → Trekking Catarata de Gocta (771 m)', altitude: '2,200 m', highlight: 'Eco-Lodge frente a la caída de agua' },
+            { day: 2, title: 'Teleférico → Fortaleza Preínca de Kuélap', altitude: '3,000 m', highlight: 'Arquitectura Chachapoyas' },
+            { day: 3, title: 'Sarcófagos de Karajía → Retorno a Chachapoyas', altitude: '2,400 m', highlight: 'Bosque de neblina' }
+        ],
+        telemetryRelevant: false
+    },
+    arequipa: {
+        tourId: 22,
+        supabaseTourId: 1,
+        title: 'Cañón del Colca & Volcán Misti (3D)',
+        dept: 'Arequipa',
+        pricePen: 880,
+        duration: '3 días / 2 noches',
+        days: 3,
+        difficulty: 'Media-Alta',
+        maxAltitude: '5,825 msnm',
+        itinerary: [
+            { day: 1, title: 'Arequipa → Cruz del Cóndor → Descenso a San Juan de Chuccho', altitude: '2,300 m', highlight: 'Vuelo de cóndores andinos' },
+            { day: 2, title: 'Cosñirhua → Oasis de Sangalle (piscinas temperadas)', altitude: '2,160 m', highlight: 'Noche en el fondo del cañón' },
+            { day: 3, title: 'Ascenso a Cabanaconde → Termales de Yanque → Arequipa', altitude: '3,287 m', highlight: 'Desayuno panorámico' }
+        ],
+        telemetryRelevant: false
+    }
+};
+
+function detectRouteKey(message, history) {
+    const combined = normText([
+        String(message || ''),
+        ...(Array.isArray(history) ? history.slice(-6).map(m => String(m.content || '')) : [])
+    ].join(' '));
+    if (combined.includes('gocta') || combined.includes('chachapoyas') || combined.includes('kuelap') || combined.includes('amazonas')) return 'gocta';
+    if (combined.includes('ausangate') || combined.includes('7 lagunas') || combined.includes('siete lagunas')) return 'ausangate';
+    if (combined.includes('choquequirao')) return 'choquequirao';
+    if (combined.includes('camino inca') || combined.includes('inca trail')) return 'camino_inca';
+    if (combined.includes('vinicunca') || combined.includes('7 colores') || combined.includes('siete colores') || combined.includes('valle rojo')) return 'vinicunca';
+    if (combined.includes('huaraz') || combined.includes('santa cruz') || combined.includes('laguna 69') || combined.includes('mateo')) return 'huaraz';
+    if (combined.includes('arequipa') || combined.includes('colca') || combined.includes('misti')) return 'arequipa';
+    return 'salkantay';
+}
+
+function toUsd(pen) {
+    return Math.round((Number(pen) || 0) * USD_RATE);
+}
+
+function buildGenerativeUiPayload(message, history, replyText, tripState = {}) {
+    const q = normText(message);
+    const routeKey = detectRouteKey(message, history);
+    const routeSpec = ROUTE_ITINERARIES[routeKey] || ROUTE_ITINERARIES.salkantay;
+    const equips = WEB_CATALOG.equips || [];
+    const tours = WEB_CATALOG.tours || [];
+
+    const wantsBooking = /(reservar|reserva|separar|confirmar|pagar|checkout|cupo|comprar|agendar|bloquear)/.test(q);
+    const wantsEquip = /(equipo|alquiler|alquilar|sleeping|baston|carpa|casaca|mochila|matra|gps|garmin|botas|ropa|implemento)/.test(q);
+    const wantsTelemetry = /(clima|tren|trenes|perurail|incarail|webcam|camara|tiempo|lluvia|viento|vivo|telemetria|machu picchu)/.test(q);
+    const wantsCatalog = /(tours|rutas|catalogo|opciones|cusco|que hacer|alternativas|expediciones)/.test(q);
+
+    // 1. Seleccionar tarjetas de tours reales
+    const cards = [];
+    const primaryTourCard = {
+        type: 'tour',
+        id: routeSpec.tourId,
+        supabaseTourId: routeSpec.supabaseTourId,
+        routeKey,
+        title: routeSpec.title,
+        dept: routeSpec.dept,
+        duration: routeSpec.duration,
+        days: routeSpec.days,
+        difficulty: routeSpec.difficulty,
+        maxAltitude: routeSpec.maxAltitude,
+        pricePen: routeSpec.pricePen,
+        priceUsd: toUsd(routeSpec.pricePen),
+        depositPen: Math.round(routeSpec.pricePen * 0.3),
+        badge: 'Ruta Recomendada'
+    };
+    cards.push(primaryTourCard);
+
+    if (wantsCatalog) {
+        const extraTours = tours
+            .filter(t => t.id !== routeSpec.tourId && (q.includes('cusco') ? normText(t.dept) === 'cusco' : true))
+            .slice(0, 2);
+        extraTours.forEach(t => {
+            const daysMatch = String(t.duration || '').match(/\d+/);
+            cards.push({
+                type: 'tour',
+                id: t.id,
+                supabaseTourId: t.id,
+                routeKey: normText(t.title).includes('ausangate') ? 'ausangate'
+                    : normText(t.title).includes('choquequirao') ? 'choquequirao'
+                    : normText(t.title).includes('7 colores') ? 'vinicunca'
+                    : normText(t.title).includes('camino inca') ? 'camino_inca' : routeKey,
+                title: t.title,
+                dept: t.dept,
+                duration: t.duration,
+                days: daysMatch ? Number(daysMatch[0]) : 1,
+                difficulty: t.difficulty,
+                pricePen: Number(t.price) || 450,
+                priceUsd: toUsd(t.price || 450),
+                depositPen: Math.round((Number(t.price) || 450) * 0.3),
+                detail: t.detail,
+                badge: t.dept
+            });
+        });
+    }
+
+    // 2. Seleccionar equipos recomendados reales (sleeping, bastones, casaca/carpa)
+    const defaultEquipNames = ['Sleeping Ferrino', 'Bastones Black Diamond', 'Bolsa de Dormir Marmot', 'Osprey Aether'];
+    let pickedEquips = [];
+    if (wantsEquip) {
+        const qWords = q.split(/\s+/).filter(w => w.length >= 4);
+        pickedEquips = equips.filter(eq => {
+            const txt = normText(`${eq.name} ${eq.cat} ${eq.desc}`);
+            return qWords.some(w => txt.includes(w));
+        }).slice(0, 3);
+    }
+    if (!pickedEquips.length) {
+        pickedEquips = equips.filter(eq =>
+            defaultEquipNames.some(k => normText(eq.name).includes(normText(k)))
+        ).slice(0, 2);
+    }
+
+    if (wantsEquip || cards.length < 3) {
+        pickedEquips.slice(0, wantsEquip ? 3 : 1).forEach((eq, idx) => {
+            cards.push({
+                type: 'equip',
+                id: `eq-${idx}-${normText(eq.name).slice(0, 12).replace(/[^a-z0-9]/g, '')}`,
+                title: eq.name,
+                category: eq.cat,
+                rentPricePen: Number(eq.rentPrice) || 25,
+                rentPriceUsd: toUsd(eq.rentPrice || 25),
+                salePricePen: Number(eq.price) || 0,
+                desc: eq.desc,
+                badge: 'Alquiler Técnico'
+            });
+        });
+    }
+
+    // 3. Botones de acción 1-clic estilo Hark
+    const sleepingEq = equips.find(e => normText(e.name).includes('sleeping')) || { name: 'Sleeping Ferrino Nightec 800 -12°C', rentPrice: 32 };
+    const polesEq = equips.find(e => normText(e.name).includes('baston')) || { name: 'Bastones Black Diamond Trail Pro', rentPrice: 18 };
+    const comboEquipPen = (Number(sleepingEq.rentPrice) || 32) + (Number(polesEq.rentPrice) || 18);
+
+    const actionButtons = [
+        {
+            id: `add-tour-${routeSpec.tourId}`,
+            kind: 'add_tour',
+            label: `Agregar ${routeSpec.title.split('(')[0].trim()} · $${toUsd(routeSpec.pricePen)}`,
+            sublabel: `S/ ${routeSpec.pricePen.toLocaleString('es-PE')}`,
+            variant: 'primary',
+            payload: primaryTourCard
+        },
+        {
+            id: 'add-equip-combo',
+            kind: 'add_equip',
+            label: `Sumar sleeping + bastones · S/ ${comboEquipPen}/día`,
+            variant: 'secondary',
+            payload: {
+                id: 'combo-sleeping-bastones',
+                title: 'Kit Sleeping -12°C + Bastones Carbono',
+                category: 'Alquiler Técnico',
+                rentPricePen: comboEquipPen,
+                rentPriceUsd: toUsd(comboEquipPen)
+            }
+        }
+    ];
+
+    if (routeSpec.telemetryRelevant || wantsTelemetry) {
+        actionButtons.push({
+            id: 'show-live-telemetry',
+            kind: 'show_telemetry',
+            label: 'Ver clima y trenes en vivo',
+            variant: 'ghost',
+            payload: { region: routeSpec.dept }
+        });
+    }
+
+    actionButtons.push({
+        id: 'open-booking-confirm',
+        kind: 'open_booking',
+        label: 'Confirmar y Reservar (30%)',
+        variant: 'accent',
+        payload: { routeKey, tour: primaryTourCard }
+    });
+
+    // 4. Patch del Panel Vivo del Viaje (columna derecha)
+    const tripPanel = {
+        routeKey,
+        routeTitle: routeSpec.title,
+        dept: routeSpec.dept,
+        duration: routeSpec.duration,
+        days: routeSpec.days,
+        difficulty: routeSpec.difficulty,
+        maxAltitude: routeSpec.maxAltitude,
+        pricePen: routeSpec.pricePen,
+        priceUsd: toUsd(routeSpec.pricePen),
+        itinerary: routeSpec.itinerary,
+        showTelemetry: Boolean(wantsTelemetry || routeSpec.telemetryRelevant),
+        recommendedEquips: pickedEquips.map((eq, i) => ({
+            id: `rec-${i}-${normText(eq.name).slice(0, 10).replace(/[^a-z0-9]/g, '')}`,
+            title: eq.name,
+            rentPricePen: Number(eq.rentPrice) || 25,
+            rentPriceUsd: toUsd(eq.rentPrice || 25)
+        }))
+    };
+
+    // 5. Tarjeta de Aprobación Human-in-the-Loop cuando pide reservar
+    const bookingConfirmation = wantsBooking ? {
+        ready: true,
+        tourId: routeSpec.tourId,
+        supabaseTourId: routeSpec.supabaseTourId,
+        tourTitle: tripState?.tour?.title || routeSpec.title,
+        days: tripState?.tour?.days || routeSpec.days,
+        pax: Number(tripState?.pax) || 2,
+        date: tripState?.date || '',
+        depositPercent: 30,
+        paymentMethods: ['supabase_direct', 'paypal', 'yape', 'whatsapp']
+    } : null;
+
+    // 6. FASE 2: LOGÍSTICA INTEGRAL (Hoteles/Airbnb, Restaurantes, Vuelos, Rent-a-Car y Traslados)
+    const LOGISTICS_CATALOG = {
+        hotel: [
+            { id: 'log-hotel-cusco', category: 'hotel', badge: 'Hotel Boutique', title: 'Hotel Boutique San Blas · Cusco (2 noches aclimatación)', meta: 'Desayuno 4:30 am + custodia de maletas', pricePen: 680, unitLabel: '2 noches' },
+            { id: 'log-airbnb-cusco', category: 'hotel', badge: 'Airbnb Verificado', title: 'Airbnb Loft Vista Plaza de Armas · Cusco (2 noches)', meta: 'Wi-Fi alta velocidad · hasta 3 huéspedes', pricePen: 520, unitLabel: '2 noches' }
+        ],
+        restaurant: [
+            { id: 'log-rest-cicciolina', category: 'restaurant', badge: 'Restaurante · Reserva', title: 'Reserva de Mesa · Cicciolina Cusco', meta: 'Cocina andina de autor · Cena 19:30 h', pricePen: 140, unitLabel: 'consumo ref./pax' },
+            { id: 'log-rest-chicha', category: 'restaurant', badge: 'Restaurante · Reserva', title: 'Reserva de Mesa · Chicha by Gastón Acurio', meta: 'Plaza Regocijo · Cocina cusqueña', pricePen: 130, unitLabel: 'consumo ref./pax' },
+            { id: 'log-rest-pachapapa', category: 'restaurant', badge: 'Restaurante · Reserva', title: 'Reserva de Mesa · Pachapapa San Blas', meta: 'Horno de leña tradicional · Almuerzo/Cena', pricePen: 95, unitLabel: 'consumo ref./pax' }
+        ],
+        flight: [
+            { id: 'log-flight-lim-cuz', category: 'flight', badge: 'Vuelo Nacional', title: 'Vuelo Lima (LIM) ↔ Cusco (CUZ) Ida y Vuelta', meta: 'LATAM / Sky · 1h 20m · Equipaje de mano', pricePen: 520, unitLabel: 'ref./pax' }
+        ],
+        transfer: [
+            { id: 'log-transfer-cuz', category: 'transfer', badge: 'Traslado Privado', title: 'Traslado Privado Aeropuerto CUZ → Hotel', meta: 'Chofer verificado + monitoreo de vuelo (hasta 4 pax)', pricePen: 65, unitLabel: 'por vehículo' },
+            { id: 'log-transfer-ollanta', category: 'transfer', badge: 'Taxi / Van Privada', title: 'Traslado Privado Cusco ↔ Estación Ollantaytambo', meta: 'Puerta a puerta · Van turística privada', pricePen: 180, unitLabel: 'por trayecto' },
+            { id: 'log-rentcar-4x4', category: 'transfer', badge: 'Rent-a-Car 4x4', title: 'Alquiler SUV 4x4 Toyota Hilux / Fortuner', meta: 'Seguro todo riesgo · Kilometraje libre Cusco', pricePen: 320, unitLabel: 'por día' }
+        ]
+    };
+
+    const wantsHotel = /(hotel|airbnb|hospedaje|alojamiento|hostal|dormir|noches)/.test(q);
+    const wantsRestaurant = /(restaurante|cenar|almorzar|comer|mesa|gastronomia|cicciolina|chicha|pachapapa)/.test(q);
+    const wantsFlight = /(vuelo|vuelos|avion|aerolinea|latam|sky|boletos aereos)/.test(q);
+    const wantsTransfer = /(rent car|rent-a-car|alquilar auto|alquiler de auto|camioneta|4x4|taxi|traslado|transfer|recojo|aeropuerto|movilidad)/.test(q);
+    const wantsOfficialPortals = /(tuboleto|consettur|perurail|peru rail|incarail|inka rail|machupicchu\.org|boleto turistico|cosituc|sernanp|entrada machu picchu|boletos oficiales|formulario)/.test(q);
+
+    if (wantsOfficialPortals) {
+        actionButtons.unshift({
+            id: 'open-official-portals',
+            kind: 'show_portals',
+            label: 'Abrir Boletos Oficiales (TuBoleto · Consettur · Trenes)',
+            variant: 'primary',
+            payload: { region: routeSpec.dept }
+        });
+    }
+
+    const addLogisticsCards = (items) => {
+        items.forEach(item => {
+            cards.push({
+                type: 'logistics',
+                ...item,
+                priceUsd: toUsd(item.pricePen)
+            });
+        });
+    };
+
+    if (wantsHotel) addLogisticsCards(LOGISTICS_CATALOG.hotel);
+    if (wantsRestaurant) addLogisticsCards(LOGISTICS_CATALOG.restaurant.slice(0, 2));
+    if (wantsFlight) addLogisticsCards(LOGISTICS_CATALOG.flight);
+    if (wantsTransfer) addLogisticsCards(LOGISTICS_CATALOG.transfer);
+
+    // 7. FASE 2: EXTRACTOR DE MEMORIA DEL VIAJERO (para guardar en Supabase trip_memory)
+    const memoryUpdates = {};
+    if (/(principiante|primera vez|novato|suave)/.test(q)) memoryUpdates.fitness_level = 'Principiante';
+    else if (/(avanzado|experto|atleta|maraton|trail runner)/.test(q)) memoryUpdates.fitness_level = 'Avanzado';
+    else if (/(intermedio|regular)/.test(q)) memoryUpdates.fitness_level = 'Intermedio';
+
+    const sizeMatch = q.match(/\btalla\s*(xs|s|m|l|xl|xxl)\b/i);
+    if (sizeMatch) memoryUpdates.gear_size = sizeMatch[1].toUpperCase();
+
+    if (/(ingles|english)/.test(q)) memoryUpdates.language = 'Inglés';
+    else if (/(portugues|brasil)/.test(q)) memoryUpdates.language = 'Portugués';
+
+    if (/(vegano|vegana)/.test(q)) memoryUpdates.dietary_notes = 'Vegano';
+    else if (/(vegetariano|vegetariana)/.test(q)) memoryUpdates.dietary_notes = 'Vegetariano';
+    else if (/(sin gluten|celiaco)/.test(q)) memoryUpdates.dietary_notes = 'Sin gluten';
+
+    const budgetMatch = String(message || '').match(/(?:presupuesto|budget)[^\d]{0,12}(?:s\/|\$|usd)?\s*(\d{3,5})/i);
+    if (budgetMatch) {
+        const rawNum = Number(budgetMatch[1]);
+        const isUsd = /\$|usd|dolar/i.test(budgetMatch[0]);
+        memoryUpdates.budget_pen = isUsd ? Math.round(rawNum / USD_RATE) : rawNum;
+    }
+
+    // 8. FASE 2: PROACTIVIDAD ESTILO HARK (Reglas inteligentes según altitud y logística faltante)
+    const altitudeNum = Number(String(routeSpec.maxAltitude || '').replace(/[^\d]/g, '')) || 0;
+    const isHighAltitude = altitudeNum >= 3500;
+    const currentLogistics = Array.isArray(tripState?.logistics) ? tripState.logistics : [];
+    const hasTransfer = currentLogistics.some(l => l.category === 'transfer');
+    const hasHotel = currentLogistics.some(l => l.category === 'hotel');
+
+    const proactiveSuggestions = [];
+    if (isHighAltitude) {
+        proactiveSuggestions.push({
+            id: 'proactive-gear-altitude',
+            kind: 'add_equip',
+            label: '¿Añadimos bastones y bolsa de dormir -12°C?',
+            reason: `Ruta sobre ${routeSpec.maxAltitude}`,
+            payload: {
+                id: 'combo-sleeping-bastones',
+                title: 'Kit Sleeping -12°C + Bastones Carbono',
+                category: 'Alquiler Técnico',
+                rentPricePen: comboEquipPen,
+                rentPriceUsd: toUsd(comboEquipPen)
+            }
+        });
+        if (!hasTransfer) {
+            proactiveSuggestions.push({
+                id: 'proactive-airport-transfer',
+                kind: 'add_logistics',
+                label: '¿Agregamos traslado privado desde el aeropuerto CUZ? (S/ 65)',
+                reason: 'Llegada sin estrés',
+                payload: LOGISTICS_CATALOG.transfer[0]
+            });
+        }
+        if (!hasHotel) {
+            proactiveSuggestions.push({
+                id: 'proactive-hotel-acclim',
+                kind: 'add_logistics',
+                label: '¿Sumamos 2 noches en Cusco para aclimatación?',
+                reason: 'Protocolo médico 48 h',
+                payload: LOGISTICS_CATALOG.hotel[0]
+            });
+        }
+        proactiveSuggestions.push({
+            id: 'proactive-acclim-pdf',
+            kind: 'generate_acclimatization_pdf',
+            label: '¿Te genero el PDF de aclimatación?',
+            reason: 'Guía médica WFR',
+            payload: {
+                routeTitle: routeSpec.title,
+                maxAltitude: routeSpec.maxAltitude,
+                dept: routeSpec.dept
+            }
+        });
+    }
+
+    return {
+        text: replyText,
+        cards,
+        action_buttons: actionButtons,
+        proactive_suggestions: proactiveSuggestions,
+        memory_updates: Object.keys(memoryUpdates).length ? memoryUpdates : null,
+        trip_panel: tripPanel,
+        booking_confirmation: bookingConfirmation
+    };
+}
+
 export default async function handler(req, res) {
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -418,13 +935,115 @@ export default async function handler(req, res) {
     }
 
     try {
-        const { action = '', booking = null, message = '', history = [], profile = {} } = req.body || {};
+        const { action = '', booking = null, message = '', history = [], profile = {}, tripState = {}, persona = 'jarvis' } = req.body || {};
         const groqKey = (process.env.GROQ_API_KEY || '').trim();
         const groqModel = (process.env.GROQ_MODEL || 'openai/gpt-oss-120b').trim();
         const geminiKey = (process.env.GEMINI_API_KEY || '').trim();
         const qdrantTunnelUrl = (process.env.QDRANT_TUNNEL_URL || 'https://max.lifextreme.store').replace(/\/$/, '');
 
-        // 0. REGISTRO DIRECTO DE RESERVAS EN BACKEND QDRANT
+        // 0. MODO VOZ EN VIVO (/voz — Lifextreme Voice: Jarvis, Astra, Fable, Argon)
+        if (action === 'voice_chat') {
+            const voiceMsg = String(message || '').trim();
+            if (!voiceMsg) return res.status(400).json({ error: 'Mensaje vacío' });
+
+            const VOICE_PROMPTS = {
+                jarvis: 'Eres Jarvis, el asistente de voz ejecutivo de Lifextreme (www.lifextreme.com.pe). Responde en español natural, directo y cálido en máximo 2 a 4 oraciones claras para ser leídas en voz alta. Sin Markdown, sin asteriscos ni listas con símbolos.',
+                astra: 'Eres Astra, Directora de Estrategia y Negocios de Lifextreme. Responde en español ejecutivo, claro y accionable en máximo 3 a 4 oraciones enfocadas en decisiones, prioridades y ROI. Sin Markdown ni asteriscos porque se lee en voz alta.',
+                fable: 'Eres Fable, Directora Creativa de Contenido y Presentaciones de Lifextreme. Responde en español expresivo y persuasivo en máximo 3 a 4 oraciones con ganchos y estructura clara. Sin Markdown ni asteriscos porque se lee en voz alta.',
+                argon: 'Eres Argon, Director de Tecnología, IA y Sistemas de Lifextreme. Responde en español técnico pero claro y práctico en máximo 3 a 4 oraciones sobre arquitectura y automatización. Sin Markdown, código ni asteriscos porque se lee en voz alta.'
+            };
+            const pKey = String(persona || 'jarvis').toLowerCase();
+            const sysVoice = VOICE_PROMPTS[pKey] || VOICE_PROMPTS.jarvis;
+            const cleanSpeech = (txt) => String(txt || '')
+                .replace(/```[\s\S]*?```/g, ' ')
+                .replace(/`([^`]+)`/g, '$1')
+                .replace(/\*\*([^*]+)\*\*/g, '$1')
+                .replace(/\*([^*]+)\*/g, '$1')
+                .replace(/^#+\s*/gm, '')
+                .replace(/^\s*[-•*]\s+/gm, '')
+                .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+                .replace(/\s+/g, ' ')
+                .trim();
+
+            const safeHist = Array.isArray(history) ? history.slice(-10) : [];
+
+            if (groqKey) {
+                try {
+                    const vModel = (process.env.GROQ_VOICE_MODEL || 'llama-3.3-70b-versatile').trim();
+                    const gRes = await fetchWithTimeout('https://api.groq.com/openai/v1/chat/completions', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${groqKey}` },
+                        body: JSON.stringify({
+                            model: vModel,
+                            messages: [
+                                { role: 'system', content: sysVoice },
+                                ...safeHist.map(h => ({ role: h.role === 'assistant' ? 'assistant' : 'user', content: String(h.content || '') })),
+                                { role: 'user', content: voiceMsg }
+                            ],
+                            temperature: 0.7,
+                            max_tokens: 320
+                        })
+                    }, 12000);
+                    if (gRes.ok) {
+                        const gData = await gRes.json();
+                        const raw = gData?.choices?.[0]?.message?.content;
+                        if (raw) return res.status(200).json({ reply: cleanSpeech(raw), provider: 'groq', model: vModel, persona: pKey });
+                    }
+                } catch (_) {}
+            }
+
+            if (geminiKey) {
+                try {
+                    const gemRes = await fetchWithTimeout(
+                        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`,
+                        {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                system_instruction: { parts: [{ text: sysVoice }] },
+                                contents: [
+                                    ...safeHist.map(h => ({ role: h.role === 'assistant' ? 'model' : 'user', parts: [{ text: String(h.content || '') }] })),
+                                    { role: 'user', parts: [{ text: voiceMsg }] }
+                                ],
+                                generationConfig: { temperature: 0.7, maxOutputTokens: 350 }
+                            })
+                        },
+                        14000
+                    );
+                    if (gemRes.ok) {
+                        const gemData = await gemRes.json();
+                        const raw = gemData?.candidates?.[0]?.content?.parts?.[0]?.text;
+                        if (raw) return res.status(200).json({ reply: cleanSpeech(raw), provider: 'gemini', model: 'gemini-2.5-flash', persona: pKey });
+                    }
+                } catch (_) {}
+            }
+
+            return res.status(503).json({ error: 'Motor de voz temporalmente no disponible.' });
+        }
+
+        // 0A. BOOTSTRAP CATÁLOGO PARA WORKSPACE MAX ESTILO HARK
+        if (action === 'get_workspace_bootstrap') {
+            return res.status(200).json({
+                ok: true,
+                usdRate: USD_RATE,
+                featuredRoutes: Object.entries(ROUTE_ITINERARIES).map(([key, r]) => ({
+                    routeKey: key,
+                    ...r,
+                    priceUsd: toUsd(r.pricePen)
+                })),
+                equips: (WEB_CATALOG.equips || []).slice(0, 12).map((eq, i) => ({
+                    id: `cat-eq-${i}`,
+                    title: eq.name,
+                    category: eq.cat,
+                    rentPricePen: Number(eq.rentPrice) || 25,
+                    rentPriceUsd: toUsd(eq.rentPrice || 25),
+                    salePricePen: Number(eq.price) || 0,
+                    desc: eq.desc
+                }))
+            });
+        }
+
+        // 0B. REGISTRO DIRECTO DE RESERVAS EN BACKEND QDRANT
         if (action === 'register_booking' && booking) {
             if (qdrantTunnelUrl) {
                 try {
@@ -442,6 +1061,15 @@ export default async function handler(req, res) {
             return res.status(200).json({ ok: true, booking });
         }
 
+        const respondWithGenerativeUi = (replyText, source) => {
+            const genUi = buildGenerativeUiPayload(message, history, replyText, tripState);
+            return res.status(200).json({
+                mensaje: replyText,
+                source,
+                ...genUi
+            });
+        };
+
         // 1. PRIORIDAD 1: Puente directo a Cerebro Vectorial Qdrant (si QDRANT_TUNNEL_URL está configurado y activo)
         if (qdrantTunnelUrl) {
             try {
@@ -454,10 +1082,7 @@ export default async function handler(req, res) {
                     const qdrantData = await qdrantRes.json();
                     const qdrantReply = qdrantData.mensaje || qdrantData.reply || '';
                     if (qdrantReply && !qdrantReply.includes('Disculpa, estoy teniendo un problema')) {
-                        return res.status(200).json({
-                            mensaje: qdrantReply,
-                            source: 'qdrant_337k_rag'
-                        });
+                        return respondWithGenerativeUi(qdrantReply, 'qdrant_337k_rag');
                     }
                 }
             } catch (_) {}
@@ -509,7 +1134,7 @@ export default async function handler(req, res) {
                         const data = await groqRes.json();
                         const reply = data.choices?.[0]?.message?.content?.trim() || '';
                         if (reply) {
-                            return res.status(200).json({ mensaje: reply, source: `groq_${mdl}` });
+                            return respondWithGenerativeUi(reply, `groq_${mdl}`);
                         }
                     }
                 } catch (_) {}
@@ -518,10 +1143,11 @@ export default async function handler(req, res) {
 
         // 3. PRIORIDAD 3: Motor Conversacional Contextual Multi-Destino (Instantáneo y Verificado)
         const fallbackReply = buildSmartContextFallback(message, history, profile);
-        return res.status(200).json({ mensaje: fallbackReply, source: 'context_domain_v3' });
+        return respondWithGenerativeUi(fallbackReply, 'context_domain_v3');
 
     } catch (err) {
         const safeReply = buildSmartContextFallback(req.body?.message || '', req.body?.history || [], {});
-        return res.status(200).json({ mensaje: safeReply, source: 'emergency_fallback' });
+        const genUi = buildGenerativeUiPayload(req.body?.message || '', req.body?.history || [], safeReply, {});
+        return res.status(200).json({ mensaje: safeReply, source: 'emergency_fallback', ...genUi });
     }
 }

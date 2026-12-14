@@ -1053,10 +1053,11 @@
                         const data = await res.json();
                         reply = (data?.message?.content || '').replace(/[*#`]/g, '').trim();
                     } else {
-                        const res = await fetch('/api/voice-chat', {
+                        const res = await fetch('/api/max-chat', {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
                             body: JSON.stringify({
+                                action: 'voice_chat',
                                 message: msg,
                                 persona: state.persona,
                                 history: state.history.slice(-10)
