@@ -1050,38 +1050,56 @@
             }
 
             async function tryLocalNeuralTts(text, persona, onFinished) {
-                const controller = new AbortController();
-                const timer = setTimeout(() => controller.abort(), 6000);
-                try {
-                    const res = await fetch('http://127.0.0.1:8020/tts', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ text, persona, rate: state.rate }),
-                        signal: controller.signal
-                    });
-                    clearTimeout(timer);
-                    if (!res.ok) return false;
-                    const blob = await res.blob();
-                    if (!blob || blob.size < 200) return false;
-                    if (state.mode !== 'speaking') return true;
+                // Dividir por oraciones para empezar a hablar la primera frase en ~0.4s (streaming rápido)
+                const parts = (text.match(/[^.!?]+[.!?]*/g) || [text]).map(s => s.trim()).filter(Boolean);
+                if (!parts.length) return false;
+
+                const fetchChunk = async (chunkText) => {
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => controller.abort(), 4500);
+                    try {
+                        const res = await fetch('http://127.0.0.1:8020/tts', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ text: chunkText, persona, rate: state.rate }),
+                            signal: controller.signal
+                        });
+                        clearTimeout(timer);
+                        if (!res.ok) return null;
+                        const blob = await res.blob();
+                        return (blob && blob.size > 200) ? blob : null;
+                    } catch (_) {
+                        clearTimeout(timer);
+                        return null;
+                    }
+                };
+
+                // Pre-generar primera frase ya, y pre-cargar la siguiente en paralelo mientras habla
+                let nextPromise = fetchChunk(parts[0]);
+                const firstBlob = await nextPromise;
+                if (!firstBlob) return false;
+
+                const playBlob = (blob) => new Promise((resolve) => {
+                    if (state.mode !== 'speaking') return resolve(false);
                     const url = URL.createObjectURL(blob);
                     currentAudio = new Audio(url);
-                    currentAudio.onended = () => {
-                        URL.revokeObjectURL(url);
-                        currentAudio = null;
-                        if (onFinished) onFinished();
-                    };
-                    currentAudio.onerror = () => {
-                        URL.revokeObjectURL(url);
-                        currentAudio = null;
-                        if (onFinished) onFinished();
-                    };
-                    await currentAudio.play();
-                    return true;
-                } catch (_) {
-                    clearTimeout(timer);
-                    return false;
+                    currentAudio.onended = () => { URL.revokeObjectURL(url); currentAudio = null; resolve(true); };
+                    currentAudio.onerror = () => { URL.revokeObjectURL(url); currentAudio = null; resolve(false); };
+                    currentAudio.play().catch(() => resolve(false));
+                });
+
+                let curBlob = firstBlob;
+                for (let i = 0; i < parts.length; i++) {
+                    if (state.mode !== 'speaking') break;
+                    nextPromise = (i + 1 < parts.length) ? fetchChunk(parts[i + 1]) : null;
+                    await playBlob(curBlob);
+                    if (nextPromise) {
+                        curBlob = await nextPromise;
+                        if (!curBlob) break;
+                    }
                 }
+                if (onFinished) onFinished();
+                return true;
             }
 
             async function speakText(text, onFinished) {
@@ -1261,10 +1279,10 @@
                                 clearTimeout(silenceTimer);
                                 silenceTimer = null;
                             }
-                        } else if (speechDetected && !silenceTimer && elapsed > 900) {
+                        } else if (speechDetected && !silenceTimer && elapsed > 550) {
                             silenceTimer = setTimeout(() => {
                                 finishRecordingAndSend();
-                            }, 1350);
+                            }, 650);
                         }
 
                         // Tope de seguridad: 20 segundos por turno
@@ -1298,13 +1316,18 @@
             }
 
             async function queryLocalQdrantRag(queryText) {
+                const q = String(queryText || '').trim();
+                // Saltar RAG en saludos ultra-cortos o comandos de color para respuesta instantánea
+                if (q.split(/\s+/).length <= 3 || /^(hola|buenos|buenas|gracias|oki|ok|cambia el color)/i.test(q)) {
+                    return '';
+                }
                 const controller = new AbortController();
-                const timer = setTimeout(() => controller.abort(), 3500);
+                const timer = setTimeout(() => controller.abort(), 1400);
                 try {
                     const r = await fetch('http://127.0.0.1:8020/rag', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ query: queryText, persona: state.persona, limit: 4 }),
+                        body: JSON.stringify({ query: q, persona: state.persona, limit: 3 }),
                         signal: controller.signal
                     });
                     clearTimeout(timer);

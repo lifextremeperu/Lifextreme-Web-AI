@@ -1532,10 +1532,12 @@ REGLAS DE PERSONALIDAD Y VOZ (OBLIGATORIAS):
             const safeHist = Array.isArray(history) ? history.slice(-10) : [];
 
             if (groqKey) {
+                // Priorizar modelos ultra-rápidos (sin thinking lento) para conversación fluida en vivo
                 const candidateModels = [...new Set([
                     (process.env.GROQ_VOICE_MODEL || '').trim(),
-                    groqModel,
-                    'llama-3.3-70b-versatile'
+                    'llama-3.3-70b-versatile',
+                    'llama-3.1-8b-instant',
+                    groqModel
                 ].filter(Boolean))];
                 for (const vModel of candidateModels) {
                     try {
@@ -1550,9 +1552,9 @@ REGLAS DE PERSONALIDAD Y VOZ (OBLIGATORIAS):
                                     { role: 'user', content: voiceMsg }
                                 ],
                                 temperature: 0.7,
-                                max_tokens: 320
+                                max_tokens: 210
                             })
-                        }, 12000);
+                        }, 8000);
                         if (gRes.ok) {
                             const gData = await gRes.json();
                             const raw = gData?.choices?.[0]?.message?.content;
