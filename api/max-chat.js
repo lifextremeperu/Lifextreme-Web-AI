@@ -6,6 +6,7 @@
 
 import fs from 'fs';
 import path from 'path';
+import nodemailer from 'nodemailer';
 import { createClient } from '@supabase/supabase-js';
 
 // ==============================================================================
@@ -177,6 +178,104 @@ async function sendTelegramExecutiveNote(text) {
     } catch (_) {
         return false;
     }
+}
+
+async function sendExecutiveEmail({ to, subject, body }) {
+    const user = (process.env.ZOHO_USER || '').trim();
+    const pass = (process.env.ZOHO_PASS || '').trim();
+    if (!user || !pass) {
+        return { ok: false, error: 'ZOHO_USER / ZOHO_PASS no configurados en Vercel.' };
+    }
+    const transporter = nodemailer.createTransport({
+        host: 'smtp.zoho.com',
+        port: 465,
+        secure: true,
+        auth: { user, pass }
+    });
+    const safeHtml = `
+        <div style="font-family:Inter,Arial,sans-serif;max-width:600px;margin:0 auto;color:#0f172a;line-height:1.6;">
+            <div style="background:linear-gradient(135deg,#ec4899,#7c3aed);padding:20px 24px;border-radius:12px 12px 0 0;color:#fff;">
+                <strong style="font-size:16px;">LIFEXTREME PERÚ</strong>
+                <div style="font-size:12px;opacity:0.9;">Comunicación Ejecutiva · contacto@lifextreme.com.pe</div>
+            </div>
+            <div style="padding:24px;border:1px solid #e2e8f0;border-top:none;border-radius:0 0 12px 12px;background:#ffffff;">
+                ${String(body || '').replace(/\n/g, '<br/>')}
+                <hr style="margin:24px 0;border:none;border-top:1px solid #e2e8f0;"/>
+                <div style="font-size:12px;color:#64748b;">
+                    Enviado desde <strong>contacto@lifextreme.com.pe</strong> · <a href="https://www.lifextreme.com.pe" style="color:#ec4899;">www.lifextreme.com.pe</a>
+                </div>
+            </div>
+        </div>`;
+    await transporter.sendMail({
+        from: `"Mandy · CEO Lifextreme" <${user}>`,
+        to: String(to || '').trim(),
+        subject: String(subject || 'Mensaje de Lifextreme Perú').trim(),
+        text: String(body || ''),
+        html: safeHtml
+    });
+    return { ok: true, from: user, to };
+}
+
+async function createGithubTaskIssue({ title, body }) {
+    const token = (process.env.GITHUB_TOKEN || '').trim();
+    if (!token) {
+        return { ok: false, needsToken: true, error: 'GITHUB_TOKEN no configurado en Vercel (se envió respaldo a Telegram).' };
+    }
+    const res = await fetchWithTimeout('https://api.github.com/repos/lifextremeperu/Lifextreme-Web-AI/issues', {
+        method: 'POST',
+        headers: {
+            'Accept': 'application/vnd.github+json',
+            'Authorization': `Bearer ${token}`,
+            'User-Agent': 'Lifextreme-Mandy-CEO',
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            title: String(title || 'Orden ejecutiva desde Mandy Voice').slice(0, 140),
+            body: String(body || ''),
+            labels: ['mandy-ceo']
+        })
+    }, 8000);
+    if (!res.ok) {
+        return { ok: false, error: `GitHub API respondió ${res.status}` };
+    }
+    const data = await res.json();
+    return { ok: true, url: data.html_url, number: data.number };
+}
+
+function detectPendingApprovalCommand(rawText) {
+    const q = normText(rawText);
+    const emailMatch = String(rawText || '').match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+
+    // 1. Solicitud de envío de correo desde contacto@lifextreme.com.pe
+    if (/(envia|manda|redacta|escribe).*(correo|email|mail)/.test(q)) {
+        const to = emailMatch ? emailMatch[0] : '';
+        const topic = String(rawText || '').replace(emailMatch ? emailMatch[0] : '', '').trim();
+        return {
+            type: 'send_email',
+            title: 'Enviar correo desde contacto@lifextreme.com.pe',
+            summary: to ? `Para: ${to}` : 'Indica el correo destinatario antes de autorizar',
+            payload: {
+                to,
+                subject: 'Propuesta Ejecutiva — Lifextreme Perú',
+                body: `Hola,\n\nTe escribimos desde Lifextreme Perú (www.lifextreme.com.pe) en seguimiento a nuestra conversación:\n\n${topic}\n\nQuedamos atentos para coordinar el siguiente paso.\n\nUn saludo cordial,\nMandy · Dirección General Lifextreme`
+            }
+        };
+    }
+
+    // 2. Solicitud de orden técnica / tarea para GitHub + Antigravity + n8n
+    if (/(crea|abre|registra|agenda|genera).*(issue|tarea tecnica|orden tecnica|cambio en github|cambio en la web|flujo en n8n)/.test(q)) {
+        return {
+            type: 'github_issue',
+            title: 'Registrar orden técnica (GitHub + Antigravity + Telegram)',
+            summary: 'Se guardará en tu cola local de órdenes y en GitHub/Telegram al autorizar',
+            payload: {
+                title: String(rawText || '').slice(0, 90),
+                body: `Orden dictada por voz a Mandy CEO:\n\n"${String(rawText || '')}"\n\nEstado: Autorizado por el fundador.`
+            }
+        };
+    }
+
+    return null;
 }
 
 function parseJarvisLiveCommand(rawText, currentTheme) {
@@ -1219,7 +1318,7 @@ export default async function handler(req, res) {
     }
 
     try {
-        const { action = '', booking = null, message = '', history = [], profile = {}, tripState = {}, persona = 'mandy', theme: incomingTheme = null, localRagContext = '' } = req.body || {};
+        const { action = '', booking = null, message = '', history = [], profile = {}, tripState = {}, persona = 'mandy', theme: incomingTheme = null, localRagContext = '', approval = null } = req.body || {};
         const groqKey = (process.env.GROQ_API_KEY || '').trim();
         const groqModel = (process.env.GROQ_MODEL || 'openai/gpt-oss-120b').trim();
         const geminiKey = (process.env.GEMINI_API_KEY || '').trim();
@@ -1234,6 +1333,45 @@ export default async function handler(req, res) {
         if (action === 'set_live_theme' && incomingTheme) {
             const saved = await writeLiveTheme(incomingTheme);
             return res.status(200).json(saved);
+        }
+
+        // 00B. EJECUTAR ACCIÓN EXPLÍCITAMENTE AUTORIZADA POR EL FUNDADOR EN /voz
+        if (action === 'execute_authorized_action' && approval) {
+            const aType = String(approval.type || '');
+            const p = approval.payload || {};
+
+            if (aType === 'send_email') {
+                if (!p.to || !String(p.to).includes('@')) {
+                    return res.status(400).json({ ok: false, error: 'Falta un correo destinatario válido.' });
+                }
+                try {
+                    const sent = await sendExecutiveEmail(p);
+                    if (!sent.ok) return res.status(502).json(sent);
+                    await sendTelegramExecutiveNote(`📧 Correo enviado desde contacto@lifextreme.com.pe\nPara: ${p.to}\nAsunto: ${p.subject}`);
+                    return res.status(200).json({
+                        ok: true,
+                        reply: `Listo, autorizaste el envío y el correo ya salió desde contacto@lifextreme.com.pe hacia ${p.to}.`,
+                        live_action: `Correo enviado a ${p.to}`
+                    });
+                } catch (mailErr) {
+                    return res.status(502).json({ ok: false, error: `Error Zoho SMTP: ${mailErr.message}` });
+                }
+            }
+
+            if (aType === 'github_issue') {
+                const gh = await createGithubTaskIssue(p);
+                await sendTelegramExecutiveNote(`🛠️ Orden técnica autorizada:\n${p.title}\n${gh.ok ? `GitHub Issue #${gh.number}: ${gh.url}` : '(Registrada en cola local y Telegram)'}`);
+                return res.status(200).json({
+                    ok: true,
+                    github: gh,
+                    reply: gh.ok
+                        ? `Perfecto, creé el Issue número ${gh.number} en GitHub y te envié la confirmación a Telegram.`
+                        : `Perfecto, dejé la orden técnica registrada en tu cola local y enviada a tu Telegram para ejecutarla en Antigravity.`,
+                    live_action: gh.ok ? `GitHub Issue #${gh.number}` : 'Orden técnica registrada'
+                });
+            }
+
+            return res.status(400).json({ ok: false, error: 'Tipo de acción no soportado.' });
         }
 
         // 0. MODO VOZ EN VIVO (/voz — Lifextreme Voice: Mandy, Jarvis, Astra, Fable, Argon)
@@ -1329,6 +1467,24 @@ REGLAS DE PERSONALIDAD Y VOZ (OBLIGATORIAS):
                 fable: 'Eres Fable, Directora Creativa de Contenido y Presentaciones de Lifextreme. Responde en español expresivo y persuasivo en máximo 3 a 4 oraciones con ganchos y estructura clara. Sin Markdown ni asteriscos porque se lee en voz alta.',
                 argon: 'Eres Argon, Director de Tecnología, IA y Sistemas de Lifextreme. Responde en español técnico pero claro y práctico en máximo 3 a 4 oraciones sobre arquitectura y automatización. Sin Markdown, código ni asteriscos porque se lee en voz alta.'
             };
+            // Detectar acciones sensibles que requieren Tarjeta de Autorización explícita (correo, orden técnica)
+            const pendingApproval = detectPendingApprovalCommand(voiceMsg);
+            if (pendingApproval) {
+                const replyTxt = pendingApproval.type === 'send_email'
+                    ? (pendingApproval.payload.to
+                        ? `Oki, ya preparé el borrador del correo desde contacto@lifextreme.com.pe para ${pendingApproval.payload.to}. Revisa la tarjeta en pantalla y presiona Autorizar para enviarlo.`
+                        : 'Oki, preparé el borrador del correo desde contacto@lifextreme.com.pe. Escribe el correo destinatario en la tarjeta de autorización en pantalla y presiona Autorizar para enviarlo.')
+                    : 'Oki, preparé la orden técnica para GitHub y tu cola de Antigravity. Revisa la tarjeta en pantalla y presiona Autorizar para registrarla.';
+                return res.status(200).json({
+                    transcript: transcript || voiceMsg,
+                    reply: replyTxt,
+                    provider: 'mandy_approval_gate',
+                    model: 'human-in-the-loop',
+                    persona: String(persona || 'mandy').toLowerCase(),
+                    pending_approval: pendingApproval
+                });
+            }
+
             const pKey = String(persona || 'mandy').toLowerCase();
             let sysVoice = (VOICE_PROMPTS[pKey] || VOICE_PROMPTS.mandy) + '\n\n' + LIFEXTREME_STACK_BRIEF;
 
