@@ -968,28 +968,34 @@ export default async function handler(req, res) {
             const safeHist = Array.isArray(history) ? history.slice(-10) : [];
 
             if (groqKey) {
-                try {
-                    const vModel = (process.env.GROQ_VOICE_MODEL || 'llama-3.3-70b-versatile').trim();
-                    const gRes = await fetchWithTimeout('https://api.groq.com/openai/v1/chat/completions', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${groqKey}` },
-                        body: JSON.stringify({
-                            model: vModel,
-                            messages: [
-                                { role: 'system', content: sysVoice },
-                                ...safeHist.map(h => ({ role: h.role === 'assistant' ? 'assistant' : 'user', content: String(h.content || '') })),
-                                { role: 'user', content: voiceMsg }
-                            ],
-                            temperature: 0.7,
-                            max_tokens: 320
-                        })
-                    }, 12000);
-                    if (gRes.ok) {
-                        const gData = await gRes.json();
-                        const raw = gData?.choices?.[0]?.message?.content;
-                        if (raw) return res.status(200).json({ reply: cleanSpeech(raw), provider: 'groq', model: vModel, persona: pKey });
-                    }
-                } catch (_) {}
+                const candidateModels = [...new Set([
+                    (process.env.GROQ_VOICE_MODEL || '').trim(),
+                    groqModel,
+                    'llama-3.3-70b-versatile'
+                ].filter(Boolean))];
+                for (const vModel of candidateModels) {
+                    try {
+                        const gRes = await fetchWithTimeout('https://api.groq.com/openai/v1/chat/completions', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${groqKey}` },
+                            body: JSON.stringify({
+                                model: vModel,
+                                messages: [
+                                    { role: 'system', content: sysVoice },
+                                    ...safeHist.map(h => ({ role: h.role === 'assistant' ? 'assistant' : 'user', content: String(h.content || '') })),
+                                    { role: 'user', content: voiceMsg }
+                                ],
+                                temperature: 0.7,
+                                max_tokens: 320
+                            })
+                        }, 12000);
+                        if (gRes.ok) {
+                            const gData = await gRes.json();
+                            const raw = gData?.choices?.[0]?.message?.content;
+                            if (raw) return res.status(200).json({ reply: cleanSpeech(raw), provider: 'groq', model: vModel, persona: pKey });
+                        }
+                    } catch (_) {}
+                }
             }
 
             if (geminiKey) {
