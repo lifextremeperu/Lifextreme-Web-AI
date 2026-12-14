@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Lifextreme Voice — Asistente de Voz en Vivo</title>
+    <meta name="description" content="Conversa en vivo por voz con Jarvis, Astra, Fable y Argon en Lifextreme." />
+    <meta name="theme-color" content="#050816" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg-0: #040712;
+            --bg-1: #0a1026;
+            --surface: rgba(255, 255, 255, 0.06);
+            --surface-strong: rgba(255, 255, 255, 0.11);
+            --border: rgba(255, 255, 255, 0.12);
+            --text: #f3f6ff;
+            --muted: #9aa6c8;
+            --accent-1: #4f8cff;
+            --accent-2: #22d3ee;
+            --accent-3: #8b5cf6;
+            --danger: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            background: var(--bg-0);
+            color: var(--text);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            user-select: none;
+        }
+
+        /* Fondo ambiental tipo Gemini Live */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(circle at 50% 42%, rgba(79, 140, 255, 0.22), transparent 55%),
+                radial-gradient(circle at 20% 85%, rgba(139, 92, 246, 0.16), transparent 45%),
+                radial-gradient(circle at 80% 15%, rgba(34, 211, 238, 0.14), transparent 45%),
+                linear-gradient(180deg, #040712 0%, #080d20 100%);
+            transition: filter 0.6s ease, opacity 0.6s ease;
+        }
+
+        body[data-state="listening"] .ambient-bg {
+            background:
+                radial-gradient(circle at 50% 44%, rgba(34, 211, 238, 0.30), transparent 56%),
+                radial-gradient(circle at 25% 80%, rgba(16, 185, 129, 0.18), transparent 45%),
+                linear-gradient(180deg, #030a14 0%, #071426 100%);
+        }
+
+        body[data-state="thinking"] .ambient-bg {
+            background:
+                radial-gradient(circle at 50% 44%, rgba(139, 92, 246, 0.30), transparent 56%),
+                radial-gradient(circle at 75% 75%, rgba(236, 72, 153, 0.16), transparent 45%),
+                linear-gradient(180deg, #090616 0%, #100b26 100%);
+        }
+
+        body[data-state="speaking"] .ambient-bg {
+            background:
+                radial-gradient(circle at 50% 44%, rgba(79, 140, 255, 0.32), transparent 58%),
+                radial-gradient(circle at 50% 85%, rgba(34, 211, 238, 0.22), transparent 50%),
+                linear-gradient(180deg, #04091a 0%, #091533 100%);
+        }
+
+        .app {
+            position: relative;
+            z-index: 1;
+            height: 100dvh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: env(safe-area-inset-top, 16px) 20px env(safe-area-inset-bottom, 22px);
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .brand-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #22d3ee, #4f8cff);
+            box-shadow: 0 0 14px rgba(34, 211, 238, 0.8);
+        }
+
+        .brand-title {
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: -0.01em;
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: var(--muted);
+            display: block;
+            margin-top: 1px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            backdrop-filter: blur(12px);
+            transition: background 0.2s, transform 0.15s, border-color 0.2s;
+        }
+
+        .icon-btn:hover {
+            background: var(--surface-strong);
+            border-color: rgba(255, 255, 255, 0.24);
+        }
+
+        .icon-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Selector de Director */
+        .personas {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .persona-pill {
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--muted);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            backdrop-filter: blur(12px);
+            transition: all 0.2s ease;
+        }
+
+        .persona-pill:hover {
+            color: var(--text);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .persona-pill.active {
+            color: #fff;
+            background: linear-gradient(135deg, rgba(79, 140, 255, 0.35), rgba(34, 211, 238, 0.25));
+            border-color: rgba(110, 175, 255, 0.65);
+            box-shadow: 0 0 18px rgba(79, 140, 255, 0.28);
+        }
+
+        /* Centro: Orbe + Subtítulos */
+        .stage {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            min-height: 0;
+            position: relative;
+        }
+
+        .orb-wrap {
+            position: relative;
+            width: min(290px, 64vw);
+            height: min(290px, 64vw);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 999px;
+        }
+
+        #orbCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .status-badge {
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: #64748b;
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+
+        body[data-state="listening"] .status-dot {
+            background: #22d3ee;
+            box-shadow: 0 0 12px #22d3ee;
+        }
+        body[data-state="thinking"] .status-dot {
+            background: #a78bfa;
+            box-shadow: 0 0 12px #a78bfa;
+        }
+        body[data-state="speaking"] .status-dot {
+            background: #4f8cff;
+            box-shadow: 0 0 12px #4f8cff;
+        }
+
+        .caption-box {
+            width: 100%;
+            max-width: 680px;
+            min-height: 84px;
+            max-height: 140px;
+            overflow-y: auto;
+            text-align: center;
+            padding: 0 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .caption-user {
+            font-size: 15px;
+            color: #93c5fd;
+            font-style: italic;
+            line-height: 1.4;
+        }
+
+        .caption-ai {
+            font-size: clamp(16px, 2.4vw, 20px);
+            font-weight: 400;
+            color: var(--text);
+            line-height: 1.45;
+            user-select: text;
+        }
+
+        /* Controles inferiores estilo Gemini Live móvil */
+        .controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 22px;
+            padding: 10px 0 6px;
+        }
+
+        .ctrl-btn {
+            width: 54px;
+            height: 54px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            backdrop-filter: blur(14px);
+            transition: all 0.2s ease;
+        }
+
+        .ctrl-btn:hover {
+            background: var(--surface-strong);
+            transform: translateY(-1px);
+        }
+
+        .ctrl-btn.danger {
+            background: rgba(239, 68, 68, 0.16);
+            border-color: rgba(239, 68, 68, 0.45);
+            color: #fca5a5;
+        }
+
+        .mic-main {
+            width: 76px;
+            height: 76px;
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(135deg, #4f8cff, #22d3ee);
+            color: #041024;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 34px rgba(56, 189, 248, 0.38);
+            transition: transform 0.18s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
+
+        .mic-main:hover {
+            transform: scale(1.04);
+        }
+
+        .mic-main:active {
+            transform: scale(0.95);
+        }
+
+        .mic-main.live {
+            background: linear-gradient(135deg, #ef4444, #f97316);
+            color: #fff;
+            box-shadow: 0 10px 34px rgba(239, 68, 68, 0.42);
+        }
+
+        .hint {
+            text-align: center;
+            font-size: 12px;
+            color: var(--muted);
+            opacity: 0.85;
+            margin-top: 6px;
+        }
+
+        /* Drawer de historial + texto */
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 18, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 20;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .drawer-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .drawer {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            width: min(440px, 100vw);
+            height: min(82dvh, 680px);
+            background: #0b1228;
+            border-top: 1px solid var(--border);
+            border-left: 1px solid var(--border);
+            border-top-left-radius: 22px;
+            border-top-right-radius: 22px;
+            z-index: 25;
+            transform: translateY(105%);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .drawer.open {
+            transform: translateY(0);
+        }
+
+        .drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .drawer-title {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            user-select: text;
+        }
+
+        .msg {
+            max-width: 88%;
+            padding: 10px 14px;
+            border-radius: 16px;
+            font-size: 14px;
+            line-height: 1.45;
+        }
+
+        .msg.user {
+            align-self: flex-end;
+            background: linear-gradient(135deg, #2563eb, #0284c7);
+            color: #fff;
+            border-bottom-right-radius: 4px;
+        }
+
+        .msg.assistant {
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-bottom-left-radius: 4px;
+        }
+
+        .drawer-input {
+            display: flex;
+            gap: 8px;
+            padding: 12px 14px;
+            border-top: 1px solid var(--border);
+            background: rgba(4, 7, 18, 0.65);
+        }
+
+        .drawer-input input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 10px 16px;
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+        }
+
+        .drawer-input input:focus {
+            border-color: rgba(79, 140, 255, 0.7);
+        }
+
+        .drawer-input button {
+            border: none;
+            border-radius: 999px;
+            padding: 0 18px;
+            background: linear-gradient(135deg, #4f8cff, #22d3ee);
+            color: #041024;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* Modal Configuración */
+        .settings-body {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            overflow-y: auto;
+        }
+
+        .field label {
+            display: block;
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .field select, .field input[type="text"], .field input[type="range"] {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+        }
+
+        .field select option {
+            background: #0b1228;
+            color: #f3f6ff;
+        }
+
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        .toggle-row input {
+            width: 18px;
+            height: 18px;
+            accent-color: #22d3ee;
+        }
+
+        .small-note {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body data-state="idle">
+    <div class="ambient-bg"></div>
+
+    <div class="app">
+        <div>
+            <header class="header">
+                <a class="brand" href="/">
+                    <span class="brand-dot"></span>
+                    <span>
+                        <span class="brand-title">Lifextreme Voice</span>
+                        <span class="brand-sub" id="engineLabel">Nube Lifextreme · Audio en vivo</span>
+                    </span>
+                </a>
+                <div class="header-actions">
+                    <button class="icon-btn" id="btnClear" title="Nueva conversación" aria-label="Nueva conversación">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    </button>
+                    <button class="icon-btn" id="btnSettings" title="Configuración de voz y motor" aria-label="Configuración">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    </button>
+                </div>
+            </header>
+
+            <nav class="personas" aria-label="Elegir director">
+                <button class="persona-pill active" data-persona="jarvis">Jarvis</button>
+                <button class="persona-pill" data-persona="astra">Astra · Estrategia</button>
+                <button class="persona-pill" data-persona="fable">Fable · Creatividad</button>
+                <button class="persona-pill" data-persona="argon">Argon · Tecnología</button>
+            </nav>
+        </div>
+
+        <main class="stage">
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                <span id="statusText">Toca el micrófono para hablar</span>
+            </div>
+
+            <div class="orb-wrap" id="orbTrigger" title="Toca para hablar o interrumpir">
+                <canvas id="orbCanvas" width="420" height="420"></canvas>
+            </div>
+
+            <div class="caption-box">
+                <div class="caption-user" id="captionUser"></div>
+                <div class="caption-ai" id="captionAi">Hola, soy Jarvis de Lifextreme. Toca el micrófono y conversemos por voz.</div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="controls">
+                <button class="ctrl-btn" id="btnChat" title="Ver transcripción o escribir" aria-label="Chat y transcripción">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </button>
+
+                <button class="mic-main" id="btnMic" title="Iniciar / Detener conversación en vivo" aria-label="Micrófono">
+                    <svg id="iconMic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                    <svg id="iconStop" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>
+                </button>
+
+                <button class="ctrl-btn" id="btnMute" title="Silenciar respuesta hablada" aria-label="Silenciar audio">
+                    <svg id="iconVolOn" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                    <svg id="iconVolOff" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                </button>
+            </div>
+            <div class="hint" id="hintText">Modo Live continuo activo · Toca el orbe para interrumpir cuando habla</div>
+        </footer>
+    </div>
+
+    <!-- Drawer Transcripción -->
+    <div class="drawer-backdrop" id="backdrop"></div>
+    <aside class="drawer" id="chatDrawer" aria-label="Historial de conversación">
+        <div class="drawer-header">
+            <span class="drawer-title">Transcripción y chat</span>
+            <button class="icon-btn" id="closeChat" aria-label="Cerrar">✕</button>
+        </div>
+        <div class="drawer-body" id="chatLog"></div>
+        <form class="drawer-input" id="textForm">
+            <input type="text" id="textInput" placeholder="Escribe o dicta un mensaje..." autocomplete="off" />
+            <button type="submit">Enviar</button>
+        </form>
+    </aside>
+
+    <!-- Drawer Configuración -->
+    <aside class="drawer" id="settingsDrawer" aria-label="Configuración">
+        <div class="drawer-header">
+            <span class="drawer-title">Configuración de voz</span>
+            <button class="icon-btn" id="closeSettings" aria-label="Cerrar">✕</button>
+        </div>
+        <div class="settings-body">
+            <div class="field">
+                <label for="engineSelect">Motor de inteligencia</label>
+                <select id="engineSelect">
+                    <option value="cloud">Nube Lifextreme (Groq / Gemini — funciona en móvil y PC)</option>
+                    <option value="ollama">Ollama Local en esta PC (http://127.0.0.1:11434)</option>
+                </select>
+            </div>
+
+            <div class="field" id="ollamaModelField" style="display:none;">
+                <label for="ollamaModel">Modelo local de Ollama</label>
+                <input type="text" id="ollamaModel" value="phi3:latest" />
+            </div>
+
+            <div class="field">
+                <label for="voiceSelect">Voz de respuesta (Español)</label>
+                <select id="voiceSelect"></select>
+            </div>
+
+            <div class="field">
+                <label for="rateRange">Velocidad de voz: <span id="rateVal">1.05x</span></label>
+                <input type="range" id="rateRange" min="0.8" max="1.4" step="0.05" value="1.05" />
+            </div>
+
+            <div class="toggle-row">
+                <span>Modo Live continuo (volver a escuchar tras responder)</span>
+                <input type="checkbox" id="liveToggle" checked />
+            </div>
+
+            <p class="small-note">
+                Si usas tu laptop conectada al Samsung Smart TV por HDMI o Win + K, la voz saldrá automáticamente por el TV si lo elegiste como salida de audio en Windows.
+            </p>
+        </div>
+    </aside>
+
+    <script>
+        (() => {
+            const state = {
+                mode: 'idle', // idle | listening | thinking | speaking
+                liveSession: false,
+                continuousLive: true,
+                muted: false,
+                persona: 'jarvis',
+                engine: 'cloud',
+                ollamaModel: 'phi3:latest',
+                rate: 1.05,
+                selectedVoiceURI: '',
+                history: [],
+                micLevel: 0
+            };
+
+            const els = {
+                body: document.body,
+                statusText: document.getElementById('statusText'),
+                engineLabel: document.getElementById('engineLabel'),
+                captionUser: document.getElementById('captionUser'),
+                captionAi: document.getElementById('captionAi'),
+                btnMic: document.getElementById('btnMic'),
+                iconMic: document.getElementById('iconMic'),
+                iconStop: document.getElementById('iconStop'),
+                btnMute: document.getElementById('btnMute'),
+                iconVolOn: document.getElementById('iconVolOn'),
+                iconVolOff: document.getElementById('iconVolOff'),
+                btnChat: document.getElementById('btnChat'),
+                btnClear: document.getElementById('btnClear'),
+                btnSettings: document.getElementById('btnSettings'),
+                orbTrigger: document.getElementById('orbTrigger'),
+                backdrop: document.getElementById('backdrop'),
+                chatDrawer: document.getElementById('chatDrawer'),
+                settingsDrawer: document.getElementById('settingsDrawer'),
+                closeChat: document.getElementById('closeChat'),
+                closeSettings: document.getElementById('closeSettings'),
+                chatLog: document.getElementById('chatLog'),
+                textForm: document.getElementById('textForm'),
+                textInput: document.getElementById('textInput'),
+                engineSelect: document.getElementById('engineSelect'),
+                ollamaModelField: document.getElementById('ollamaModelField'),
+                ollamaModel: document.getElementById('ollamaModel'),
+                voiceSelect: document.getElementById('voiceSelect'),
+                rateRange: document.getElementById('rateRange'),
+                rateVal: document.getElementById('rateVal'),
+                liveToggle: document.getElementById('liveToggle'),
+                hintText: document.getElementById('hintText'),
+                canvas: document.getElementById('orbCanvas')
+            };
+
+            const PERSONA_GREETINGS = {
+                jarvis: 'Hola, soy Jarvis de Lifextreme. Toca el micrófono y conversemos por voz.',
+                astra: 'Hola, soy Astra, tu directora de estrategia. ¿Qué decisión de negocio evaluamos hoy?',
+                fable: 'Hola, soy Fable, directora creativa. Cuéntame qué presentación o contenido creamos.',
+                argon: 'Hola, soy Argon, director de tecnología e IA. ¿Qué sistema o automatización vemos hoy?'
+            };
+
+            // ============================================================
+            // 1. ANIMACIÓN DEL ORBE (Estilo Gemini Live 60 FPS)
+            // ============================================================
+            const ctx = els.canvas.getContext('2d');
+            let t = 0;
+            let smoothLevel = 0;
+
+            function getOrbColors() {
+                if (state.mode === 'listening') return ['#22d3ee', '#10b981', '#38bdf8'];
+                if (state.mode === 'thinking') return ['#a855f7', '#6366f1', '#ec4899'];
+                if (state.mode === 'speaking') return ['#3b82f6', '#22d3ee', '#818cf8'];
+                return ['#4f8cff', '#22d3ee', '#6366f1'];
+            }
+
+            function drawOrb() {
+                t += state.mode === 'thinking' ? 0.055 : state.mode === 'speaking' ? 0.045 : 0.024;
+                const targetLevel =
+                    state.mode === 'listening' ? Math.max(0.18, state.micLevel * 1.8) :
+                    state.mode === 'speaking' ? (0.35 + Math.abs(Math.sin(t * 2.7)) * 0.35 + Math.abs(Math.cos(t * 4.1)) * 0.18) :
+                    state.mode === 'thinking' ? 0.25 : 0.06;
+
+                smoothLevel += (targetLevel - smoothLevel) * 0.14;
+
+                const w = els.canvas.width;
+                const h = els.canvas.height;
+                const cx = w / 2;
+                const cy = h / 2;
+                ctx.clearRect(0, 0, w, h);
+
+                const [c1, c2, c3] = getOrbColors();
+                const baseR = 92 + smoothLevel * 34;
+
+                // Halo exterior
+                const glow = ctx.createRadialGradient(cx, cy, baseR * 0.3, cx, cy, baseR * 1.9);
+                glow.addColorStop(0, c1 + '66');
+                glow.addColorStop(0.5, c2 + '28');
+                glow.addColorStop(1, 'transparent');
+                ctx.fillStyle = glow;
+                ctx.beginPath();
+                ctx.arc(cx, cy, baseR * 1.9, 0, Math.PI * 2);
+                ctx.fill();
+
+                // 3 ondas orgánicas superpuestas
+                const layers = [
+                    { color: c1, alpha: 0.72, amp: 8 + smoothLevel * 22, freq: 3, speed: 1.0, phase: 0 },
+                    { color: c2, alpha: 0.58, amp: 10 + smoothLevel * 26, freq: 4, speed: -1.25, phase: 2.1 },
+                    { color: c3, alpha: 0.45, amp: 7 + smoothLevel * 18, freq: 5, speed: 1.6, phase: 4.2 }
+                ];
+
+                layers.forEach((layer) => {
+                    ctx.save();
+                    ctx.beginPath();
+                    const steps = 96;
+                    for (let i = 0; i <= steps; i++) {
+                        const angle = (i / steps) * Math.PI * 2;
+                        const wave =
+                            Math.sin(angle * layer.freq + t * layer.speed + layer.phase) * layer.amp +
+                            Math.cos(angle * (layer.freq - 1) - t * layer.speed * 0.8) * (layer.amp * 0.45);
+                        const r = baseR + wave;
+                        const x = cx + Math.cos(angle) * r;
+                        const y = cy + Math.sin(angle) * r;
+                        if (i === 0) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    }
+                    ctx.closePath();
+                    const grad = ctx.createLinearGradient(cx - baseR, cy - baseR, cx + baseR, cy + baseR);
+                    grad.addColorStop(0, layer.color);
+                    grad.addColorStop(1, c2);
+                    ctx.globalAlpha = layer.alpha;
+                    ctx.fillStyle = grad;
+                    ctx.fill();
+                    ctx.restore();
+                });
+
+                // Núcleo luminoso interior
+                const core = ctx.createRadialGradient(cx - 18, cy - 22, 8, cx, cy, baseR * 0.82);
+                core.addColorStop(0, 'rgba(255,255,255,0.92)');
+                core.addColorStop(0.35, c2 + 'cc');
+                core.addColorStop(1, c1 + '15');
+                ctx.fillStyle = core;
+                ctx.beginPath();
+                ctx.arc(cx, cy, baseR * 0.82, 0, Math.PI * 2);
+                ctx.fill();
+
+                requestAnimationFrame(drawOrb);
+            }
+            drawOrb();
+
+            // ============================================================
+            // 2. ANALIZADOR DE MICRÓFONO REAL (Reactividad visual)
+            // ============================================================
+            let audioCtx = null;
+            let analyser = null;
+            let micStream = null;
+            let meterRaf = null;
+
+            async function startAudioMeter() {
+                if (micStream) return;
+                try {
+                    micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    const src = audioCtx.createMediaStreamSource(micStream);
+                    analyser = audioCtx.createAnalyser();
+                    analyser.fftSize = 256;
+                    src.connect(analyser);
+                    const data = new Uint8Array(analyser.frequencyBinCount);
+                    const tick = () => {
+                        if (!analyser) return;
+                        analyser.getByteFrequencyData(data);
+                        let sum = 0;
+                        for (let i = 0; i < data.length; i++) sum += data[i];
+                        state.micLevel = Math.min(1, (sum / data.length) / 90);
+                        meterRaf = requestAnimationFrame(tick);
+                    };
+                    tick();
+                } catch (_) {
+                    state.micLevel = 0.25;
+                }
+            }
+
+            function stopAudioMeter() {
+                if (meterRaf) cancelAnimationFrame(meterRaf);
+                meterRaf = null;
+                state.micLevel = 0;
+                if (micStream) {
+                    micStream.getTracks().forEach(tr => tr.stop());
+                    micStream = null;
+                }
+                if (audioCtx) {
+                    audioCtx.close().catch(() => {});
+                    audioCtx = null;
+                }
+                analyser = null;
+            }
+
+            // ============================================================
+            // 3. VOZ DE SALIDA (Web Speech Synthesis en Español)
+            // ============================================================
+            let availableVoices = [];
+
+            function loadVoices() {
+                const all = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+                if (!all.length) return;
+                const esVoices = all.filter(v => (v.lang || '').toLowerCase().startsWith('es'));
+                availableVoices = esVoices.length ? esVoices : all;
+
+                els.voiceSelect.innerHTML = '';
+                availableVoices.forEach(v => {
+                    const opt = document.createElement('option');
+                    opt.value = v.voiceURI;
+                    opt.textContent = `${v.name} (${v.lang})`;
+                    els.voiceSelect.appendChild(opt);
+                });
+
+                if (!state.selectedVoiceURI) {
+                    const preferred = availableVoices.find(v =>
+                        /google|natural|online|dalia|jorge|alonso|sabina|raul|paulina|monica/i.test(v.name)
+                    ) || availableVoices[0];
+                    if (preferred) state.selectedVoiceURI = preferred.voiceURI;
+                }
+                if (state.selectedVoiceURI) {
+                    els.voiceSelect.value = state.selectedVoiceURI;
+                }
+            }
+
+            if (window.speechSynthesis) {
+                loadVoices();
+                window.speechSynthesis.onvoiceschanged = loadVoices;
+            }
+
+            function stopSpeaking() {
+                if (window.speechSynthesis) {
+                    window.speechSynthesis.cancel();
+                }
+            }
+
+            function speakText(text, onFinished) {
+                if (state.muted || !window.speechSynthesis || !text) {
+                    if (onFinished) onFinished();
+                    return;
+                }
+
+                stopSpeaking();
+                setMode('speaking', 'Hablando...');
+
+                // Dividir en frases para evitar cortes largos en Chrome
+                const chunks = text.match(/[^.!?]+[.!?]*/g) || [text];
+                const voice = availableVoices.find(v => v.voiceURI === state.selectedVoiceURI) || availableVoices[0];
+
+                let index = 0;
+                const speakNext = () => {
+                    if (state.mode !== 'speaking') return;
+                    if (index >= chunks.length) {
+                        if (onFinished) onFinished();
+                        return;
+                    }
+                    const part = chunks[index++].trim();
+                    if (!part) return speakNext();
+
+                    const utter = new SpeechSynthesisUtterance(part);
+                    utter.lang = voice ? voice.lang : 'es-PE';
+                    if (voice) utter.voice = voice;
+                    utter.rate = state.rate;
+                    utter.pitch = 1.0;
+                    utter.onend = speakNext;
+                    utter.onerror = () => {
+                        if (onFinished) onFinished();
+                    };
+                    window.speechSynthesis.speak(utter);
+                };
+                speakNext();
+            }
+
+            // ============================================================
+            // 4. RECONOCIMIENTO DE VOZ (SpeechRecognition)
+            // ============================================================
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            let recognition = null;
+            let finalTranscript = '';
+
+            function initRecognition() {
+                if (!SpeechRecognition) return null;
+                const rec = new SpeechRecognition();
+                rec.lang = 'es-PE';
+                rec.interimResults = true;
+                rec.continuous = false;
+                rec.maxAlternatives = 1;
+
+                rec.onstart = () => {
+                    finalTranscript = '';
+                    setMode('listening', 'Escuchando...');
+                };
+
+                rec.onresult = (event) => {
+                    let interim = '';
+                    for (let i = event.resultIndex; i < event.results.length; i++) {
+                        const txt = event.results[i][0].transcript;
+                        if (event.results[i].isFinal) finalTranscript += txt + ' ';
+                        else interim += txt;
+                    }
+                    els.captionUser.textContent = (finalTranscript + interim).trim();
+                };
+
+                rec.onerror = (event) => {
+                    if (event.error === 'not-allowed') {
+                        state.liveSession = false;
+                        updateMicButton();
+                        setMode('idle', 'Permiso de micrófono denegado');
+                        els.captionAi.textContent = 'Activa el permiso de micrófono en el candado del navegador y vuelve a intentar.';
+                        stopAudioMeter();
+                    } else if (event.error === 'no-speech' && state.liveSession) {
+                        setTimeout(() => {
+                            if (state.liveSession && state.mode === 'listening') startListening();
+                        }, 300);
+                    } else if (state.liveSession) {
+                        setMode('idle', 'Toca el micrófono para continuar');
+                    }
+                };
+
+                rec.onend = () => {
+                    const spoken = finalTranscript.trim();
+                    if (spoken) {
+                        sendMessage(spoken);
+                    } else if (state.liveSession && state.mode === 'listening') {
+                        setTimeout(() => {
+                            if (state.liveSession && state.mode === 'listening') startListening();
+                        }, 350);
+                    } else if (!state.liveSession && state.mode === 'listening') {
+                        setMode('idle', 'Toca el micrófono para hablar');
+                    }
+                };
+                return rec;
+            }
+
+            async function startListening() {
+                if (!SpeechRecognition) {
+                    els.captionAi.textContent = 'Tu navegador no soporta dictado por voz. Usa Chrome o Edge, o abre el chat abajo a la izquierda para escribir.';
+                    openDrawer(els.chatDrawer);
+                    return;
+                }
+                stopSpeaking();
+                await startAudioMeter();
+                if (!recognition) recognition = initRecognition();
+                try {
+                    recognition.start();
+                } catch (_) {
+                    // Ya estaba iniciado
+                }
+            }
+
+            function stopAllSession() {
+                state.liveSession = false;
+                stopSpeaking();
+                if (recognition) {
+                    try { recognition.abort(); } catch (_) {}
+                }
+                stopAudioMeter();
+                updateMicButton();
+                setMode('idle', 'Conversación en pausa');
+            }
+
+            // ============================================================
+            // 5. LLAMADA A IA (Nube Lifextreme /api/voice-chat u Ollama local)
+            // ============================================================
+            async function sendMessage(text) {
+                const msg = String(text || '').trim();
+                if (!msg) return;
+
+                els.captionUser.textContent = msg;
+                appendChat('user', msg);
+                setMode('thinking', 'Pensando...');
+
+                try {
+                    let reply = '';
+                    if (state.engine === 'ollama') {
+                        const ollamaMessages = [
+                            {
+                                role: 'system',
+                                content: `Eres ${state.persona}, asistente de voz de Lifextreme. Responde en español natural, sin markdown, en máximo 3 oraciones claras para ser leídas en voz alta.`
+                            },
+                            ...state.history.slice(-8),
+                            { role: 'user', content: msg }
+                        ];
+                        const res = await fetch('http://127.0.0.1:11434/api/chat', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                model: state.ollamaModel || 'phi3:latest',
+                                messages: ollamaMessages,
+                                stream: false
+                            })
+                        });
+                        if (!res.ok) throw new Error('Ollama local no respondió');
+                        const data = await res.json();
+                        reply = (data?.message?.content || '').replace(/[*#`]/g, '').trim();
+                    } else {
+                        const res = await fetch('/api/voice-chat', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                message: msg,
+                                persona: state.persona,
+                                history: state.history.slice(-10)
+                            })
+                        });
+                        const data = await res.json();
+                        if (!res.ok || !data.reply) {
+                            throw new Error(data.error || 'No se pudo conectar con la IA');
+                        }
+                        reply = data.reply;
+                    }
+
+                    state.history.push({ role: 'user', content: msg });
+                    state.history.push({ role: 'assistant', content: reply });
+                    els.captionAi.textContent = reply;
+                    appendChat('assistant', reply);
+
+                    speakText(reply, () => {
+                        if (state.liveSession && state.continuousLive) {
+                            setTimeout(() => {
+                                if (state.liveSession) startListening();
+                            }, 350);
+                        } else {
+                            state.liveSession = false;
+                            updateMicButton();
+                            stopAudioMeter();
+                            setMode('idle', 'Toca el micrófono para hablar');
+                        }
+                    });
+                } catch (err) {
+                    const errMsg = state.engine === 'ollama'
+                        ? 'No pude conectar con Ollama en 127.0.0.1:11434. Asegúrate de tener Ollama abierto o cambia al motor Nube Lifextreme.'
+                        : `Error de conexión: ${err.message}`;
+                    els.captionAi.textContent = errMsg;
+                    appendChat('assistant', errMsg);
+                    state.liveSession = false;
+                    updateMicButton();
+                    stopAudioMeter();
+                    setMode('idle', 'Error de conexión');
+                }
+            }
+
+            // ============================================================
+            // 6. UI HELPERS Y EVENTOS
+            // ============================================================
+            function setMode(mode, label) {
+                state.mode = mode;
+                els.body.setAttribute('data-state', mode);
+                if (label) els.statusText.textContent = label;
+            }
+
+            function updateMicButton() {
+                els.btnMic.classList.toggle('live', state.liveSession);
+                els.iconMic.style.display = state.liveSession ? 'none' : 'block';
+                els.iconStop.style.display = state.liveSession ? 'block' : 'none';
+            }
+
+            function appendChat(role, text) {
+                const div = document.createElement('div');
+                div.className = `msg ${role}`;
+                div.textContent = text;
+                els.chatLog.appendChild(div);
+                els.chatLog.scrollTop = els.chatLog.scrollHeight;
+            }
+
+            function openDrawer(drawer) {
+                closeDrawers();
+                els.backdrop.classList.add('open');
+                drawer.classList.add('open');
+            }
+
+            function closeDrawers() {
+                els.backdrop.classList.remove('open');
+                els.chatDrawer.classList.remove('open');
+                els.settingsDrawer.classList.remove('open');
+            }
+
+            // Botón principal de micrófono (Live on/off)
+            els.btnMic.addEventListener('click', () => {
+                if (state.liveSession) {
+                    stopAllSession();
+                } else {
+                    state.liveSession = true;
+                    updateMicButton();
+                    startListening();
+                }
+            });
+
+            // Tocar el orbe: interrumpe si está hablando, o inicia/pausa
+            els.orbTrigger.addEventListener('click', () => {
+                if (state.mode === 'speaking') {
+                    stopSpeaking();
+                    state.liveSession = true;
+                    updateMicButton();
+                    startListening();
+                } else if (!state.liveSession) {
+                    state.liveSession = true;
+                    updateMicButton();
+                    startListening();
+                } else {
+                    stopAllSession();
+                }
+            });
+
+            // Silenciar voz
+            els.btnMute.addEventListener('click', () => {
+                state.muted = !state.muted;
+                if (state.muted) stopSpeaking();
+                els.iconVolOn.style.display = state.muted ? 'none' : 'block';
+                els.iconVolOff.style.display = state.muted ? 'block' : 'none';
+                els.btnMute.classList.toggle('danger', state.muted);
+            });
+
+            // Personas / Directores
+            document.querySelectorAll('.persona-pill').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.persona-pill').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    state.persona = btn.dataset.persona;
+                    state.history = [];
+                    els.chatLog.innerHTML = '';
+                    els.captionUser.textContent = '';
+                    els.captionAi.textContent = PERSONA_GREETINGS[state.persona] || PERSONA_GREETINGS.jarvis;
+                    stopSpeaking();
+                });
+            });
+
+            // Limpiar conversación
+            els.btnClear.addEventListener('click', () => {
+                stopAllSession();
+                state.history = [];
+                els.chatLog.innerHTML = '';
+                els.captionUser.textContent = '';
+                els.captionAi.textContent = PERSONA_GREETINGS[state.persona] || PERSONA_GREETINGS.jarvis;
+                setMode('idle', 'Conversación reiniciada');
+            });
+
+            // Drawers
+            els.btnChat.addEventListener('click', () => openDrawer(els.chatDrawer));
+            els.btnSettings.addEventListener('click', () => openDrawer(els.settingsDrawer));
+            els.closeChat.addEventListener('click', closeDrawers);
+            els.closeSettings.addEventListener('click', closeDrawers);
+            els.backdrop.addEventListener('click', closeDrawers);
+
+            // Envío por texto
+            els.textForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const val = els.textInput.value.trim();
+                if (!val) return;
+                els.textInput.value = '';
+                closeDrawers();
+                sendMessage(val);
+            });
+
+            // Configuración
+            els.engineSelect.addEventListener('change', () => {
+                state.engine = els.engineSelect.value;
+                els.ollamaModelField.style.display = state.engine === 'ollama' ? 'block' : 'none';
+                els.engineLabel.textContent = state.engine === 'ollama'
+                    ? `Ollama Local · ${state.ollamaModel}`
+                    : 'Nube Lifextreme · Audio en vivo';
+            });
+
+            els.ollamaModel.addEventListener('input', () => {
+                state.ollamaModel = els.ollamaModel.value.trim() || 'phi3:latest';
+                if (state.engine === 'ollama') {
+                    els.engineLabel.textContent = `Ollama Local · ${state.ollamaModel}`;
+                }
+            });
+
+            els.voiceSelect.addEventListener('change', () => {
+                state.selectedVoiceURI = els.voiceSelect.value;
+            });
+
+            els.rateRange.addEventListener('input', () => {
+                state.rate = parseFloat(els.rateRange.value);
+                els.rateVal.textContent = `${state.rate.toFixed(2)}x`;
+            });
+
+            els.liveToggle.addEventListener('change', () => {
+                state.continuousLive = els.liveToggle.checked;
+                els.hintText.textContent = state.continuousLive
+                    ? 'Modo Live continuo activo · Toca el orbe para interrumpir cuando habla'
+                    : 'Modo pulsar para hablar · Toca el micrófono en cada turno';
+            });
+        })();
+    </script>
+</body>
+</html>
