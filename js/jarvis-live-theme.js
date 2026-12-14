@@ -30,7 +30,7 @@
             ].join(';');
             document.body.appendChild(toast);
         }
-        toast.innerHTML = `<span style="width:9px;height:9px;border-radius:999px;background:#22d3ee;box-shadow:0 0 10px #22d3ee;display:inline-block;"></span><span>Jarvis en vivo: ${label}</span>`;
+        toast.innerHTML = `<span style="width:9px;height:9px;border-radius:999px;background:#22d3ee;box-shadow:0 0 10px #22d3ee;display:inline-block;"></span><span>Mandy en vivo: ${label}</span>`;
         toast.style.opacity = '1';
         toast.style.transform = 'translateY(0)';
         clearTimeout(toast._t);

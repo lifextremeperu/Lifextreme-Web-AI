@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <title>Lifextreme Voice — Asistente de Voz en Vivo</title>
-    <meta name="description" content="Conversa en vivo por voz con Jarvis, Astra, Fable y Argon en Lifextreme." />
+    <title>Mandy · Lifextreme Voice — Asistente de Voz en Vivo</title>
+    <meta name="description" content="Conversa en vivo por voz con Mandy, Astra, Fable y Argon en Lifextreme." />
     <meta name="theme-color" content="#050816" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -546,8 +546,8 @@
                 <a class="brand" href="/">
                     <span class="brand-dot"></span>
                     <span>
-                        <span class="brand-title">Lifextreme Voice</span>
-                        <span class="brand-sub" id="engineLabel">Nube Lifextreme · Audio en vivo</span>
+                        <span class="brand-title">Mandy · Lifextreme</span>
+                        <span class="brand-sub" id="engineLabel">Asistente de Voz en Vivo</span>
                     </span>
                 </a>
                 <div class="header-actions">
@@ -564,7 +564,7 @@
             </header>
 
             <nav class="personas" aria-label="Elegir director">
-                <button class="persona-pill active" data-persona="jarvis">Jarvis</button>
+                <button class="persona-pill active" data-persona="mandy">Mandy</button>
                 <button class="persona-pill" data-persona="astra">Astra · Estrategia</button>
                 <button class="persona-pill" data-persona="fable">Fable · Creatividad</button>
                 <button class="persona-pill" data-persona="argon">Argon · Tecnología</button>
@@ -583,7 +583,7 @@
 
             <div class="caption-box">
                 <div class="caption-user" id="captionUser"></div>
-                <div class="caption-ai" id="captionAi">Hola, soy Jarvis de Lifextreme. Toca el micrófono y conversemos por voz.</div>
+                <div class="caption-ai" id="captionAi">Hola, soy Mandy de Lifextreme. Toca el micrófono y conversemos por voz.</div>
             </div>
         </main>
 
@@ -669,7 +669,7 @@
                 liveSession: false,
                 continuousLive: true,
                 muted: false,
-                persona: 'jarvis',
+                persona: 'mandy',
                 engine: 'cloud',
                 ollamaModel: 'phi3:latest',
                 rate: 1.05,
@@ -714,7 +714,7 @@
             };
 
             const PERSONA_GREETINGS = {
-                jarvis: 'Hola, soy Jarvis de Lifextreme. Toca el micrófono y conversemos por voz.',
+                mandy: 'Hola, soy Mandy de Lifextreme. Toca el micrófono y conversemos por voz.',
                 astra: 'Hola, soy Astra, tu directora de estrategia. ¿Qué decisión de negocio evaluamos hoy?',
                 fable: 'Hola, soy Fable, directora creativa. Cuéntame qué presentación o contenido creamos.',
                 argon: 'Hola, soy Argon, director de tecnología e IA. ¿Qué sistema o automatización vemos hoy?'
@@ -876,7 +876,9 @@
 
                 if (!state.selectedVoiceURI) {
                     const preferred = availableVoices.find(v =>
-                        /google|natural|online|dalia|jorge|alonso|sabina|raul|paulina|monica/i.test(v.name)
+                        /dalia|sabina|paulina|monica|helena|laura|elena|sofia|camila|google español/i.test(v.name)
+                    ) || availableVoices.find(v =>
+                        /google|natural|online/i.test(v.name)
                     ) || availableVoices[0];
                     if (preferred) state.selectedVoiceURI = preferred.voiceURI;
                 }
@@ -1343,7 +1345,7 @@
                     state.history = [];
                     els.chatLog.innerHTML = '';
                     els.captionUser.textContent = '';
-                    els.captionAi.textContent = PERSONA_GREETINGS[state.persona] || PERSONA_GREETINGS.jarvis;
+                    els.captionAi.textContent = PERSONA_GREETINGS[state.persona] || PERSONA_GREETINGS.mandy;
                     stopSpeaking();
                 });
             });

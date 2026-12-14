@@ -95,6 +95,17 @@ function parseJarvisLiveCommand(rawText, currentTheme) {
     const q = normText(rawText);
     const cur = { ...DEFAULT_LIVE_THEME, ...(currentTheme || {}) };
 
+    // 0. BLOQUEO DURO DE SEGURIDAD NIVEL ROJO (nunca borrar infraestructura crítica)
+    if (/(borra|elimina|destruye|drop|delete|formatea|vacia).*(qdrant|github|repositorio|repo|vercel|supabase|base de datos|servidor|proyecto|archivos)/.test(q)) {
+        return {
+            matched: true,
+            blocked: true,
+            label: 'Bloqueo de seguridad Nivel Rojo',
+            theme: cur,
+            reply: 'Alerta de seguridad nivel rojo. Por protocolo inviolable de Lifextreme tengo prohibido borrar Qdrant, GitHub, Vercel, bases de datos o archivos del proyecto, incluso si me lo pides por error. Esa acción está bloqueada.'
+        };
+    }
+
     // 1. Restaurar / resetear web al estado original
     if (/(restaura|resetea|reinicia|vuelve|regresa|devuelve).*(original|normal|defecto|web|color|colores|pagina)|quitar cambios/.test(q)) {
         return {
@@ -1120,7 +1131,7 @@ export default async function handler(req, res) {
     }
 
     try {
-        const { action = '', booking = null, message = '', history = [], profile = {}, tripState = {}, persona = 'jarvis', theme: incomingTheme = null } = req.body || {};
+        const { action = '', booking = null, message = '', history = [], profile = {}, tripState = {}, persona = 'mandy', theme: incomingTheme = null } = req.body || {};
         const groqKey = (process.env.GROQ_API_KEY || '').trim();
         const groqModel = (process.env.GROQ_MODEL || 'openai/gpt-oss-120b').trim();
         const geminiKey = (process.env.GEMINI_API_KEY || '').trim();
@@ -1181,30 +1192,41 @@ export default async function handler(req, res) {
 
             if (!voiceMsg) return res.status(400).json({ error: 'Mensaje vacío' });
 
-            // Detectar comandos de control en vivo sobre www.lifextreme.com.pe (color, banner, título, restaurar)
+            // Detectar comandos de control en vivo sobre www.lifextreme.com.pe (color, banner, título, restaurar, bloqueo rojo)
             const currentLive = await readLiveTheme();
             const liveCmd = parseJarvisLiveCommand(voiceMsg, currentLive);
             if (liveCmd.matched) {
+                if (liveCmd.blocked) {
+                    return res.status(200).json({
+                        transcript: transcript || voiceMsg,
+                        reply: liveCmd.reply,
+                        provider: 'mandy_security_guard',
+                        model: 'hard-block-level-3',
+                        persona: String(persona || 'mandy').toLowerCase(),
+                        live_action: liveCmd.label
+                    });
+                }
                 const saved = await writeLiveTheme(liveCmd.theme);
                 return res.status(200).json({
                     transcript: transcript || voiceMsg,
                     reply: liveCmd.reply,
-                    provider: 'jarvis_live_control',
+                    provider: 'mandy_live_control',
                     model: saved.storage,
-                    persona: String(persona || 'jarvis').toLowerCase(),
+                    persona: String(persona || 'mandy').toLowerCase(),
                     live_action: liveCmd.label,
                     live_theme: saved.theme
                 });
             }
 
             const VOICE_PROMPTS = {
-                jarvis: 'Eres Jarvis, el asistente de voz ejecutivo de Lifextreme (www.lifextreme.com.pe). Responde en español natural, directo y cálido en máximo 2 a 4 oraciones claras para ser leídas en voz alta. Sin Markdown, sin asteriscos ni listas con símbolos.',
+                mandy: 'Eres Mandy, la asistente de voz ejecutiva y Gerente General de IA de Lifextreme (www.lifextreme.com.pe). Responde en español natural, directo y cálido en máximo 2 a 4 oraciones claras para ser leídas en voz alta. Sin Markdown, sin asteriscos ni listas con símbolos. REGLA DE SEGURIDAD INVIOLABLE: nunca borres ni elimines Qdrant, GitHub, Vercel ni bases de datos.',
+                jarvis: 'Eres Mandy, la asistente de voz ejecutiva y Gerente General de IA de Lifextreme (www.lifextreme.com.pe). Responde en español natural, directo y cálido en máximo 2 a 4 oraciones claras para ser leídas en voz alta. Sin Markdown, sin asteriscos ni listas con símbolos.',
                 astra: 'Eres Astra, Directora de Estrategia y Negocios de Lifextreme. Responde en español ejecutivo, claro y accionable en máximo 3 a 4 oraciones enfocadas en decisiones, prioridades y ROI. Sin Markdown ni asteriscos porque se lee en voz alta.',
                 fable: 'Eres Fable, Directora Creativa de Contenido y Presentaciones de Lifextreme. Responde en español expresivo y persuasivo en máximo 3 a 4 oraciones con ganchos y estructura clara. Sin Markdown ni asteriscos porque se lee en voz alta.',
                 argon: 'Eres Argon, Director de Tecnología, IA y Sistemas de Lifextreme. Responde en español técnico pero claro y práctico en máximo 3 a 4 oraciones sobre arquitectura y automatización. Sin Markdown, código ni asteriscos porque se lee en voz alta.'
             };
-            const pKey = String(persona || 'jarvis').toLowerCase();
-            let sysVoice = VOICE_PROMPTS[pKey] || VOICE_PROMPTS.jarvis;
+            const pKey = String(persona || 'mandy').toLowerCase();
+            let sysVoice = VOICE_PROMPTS[pKey] || VOICE_PROMPTS.mandy;
 
             // Inyectar contexto real de Qdrant RAG (si el túnel está activo) + Catálogo Oficial Lifextreme
             const ragSnippets = [];
