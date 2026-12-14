@@ -942,8 +942,47 @@ export default async function handler(req, res) {
         const qdrantTunnelUrl = (process.env.QDRANT_TUNNEL_URL || 'https://max.lifextreme.store').replace(/\/$/, '');
 
         // 0. MODO VOZ EN VIVO (/voz — Lifextreme Voice: Jarvis, Astra, Fable, Argon)
-        if (action === 'voice_chat') {
-            const voiceMsg = String(message || '').trim();
+        // Soporta tanto texto ('voice_chat') como audio grabado universal ('voice_audio' vía Groq Whisper)
+        if (action === 'voice_chat' || action === 'voice_audio') {
+            let voiceMsg = String(message || '').trim();
+            let transcript = '';
+
+            if (action === 'voice_audio') {
+                const audioBase64 = String((req.body && req.body.audioBase64) || '').trim();
+                const mimeType = String((req.body && req.body.mimeType) || 'audio/webm').trim();
+                if (!audioBase64) return res.status(400).json({ error: 'No se recibió audio.' });
+                if (!groqKey) return res.status(503).json({ error: 'GROQ_API_KEY no configurada para transcribir audio.' });
+
+                try {
+                    const audioBuf = Buffer.from(audioBase64, 'base64');
+                    const ext = mimeType.includes('mp4') ? 'm4a' : mimeType.includes('ogg') ? 'ogg' : 'webm';
+                    const form = new FormData();
+                    form.append('file', new Blob([audioBuf], { type: mimeType }), `voice.${ext}`);
+                    form.append('model', 'whisper-large-v3-turbo');
+                    form.append('language', 'es');
+                    form.append('response_format', 'json');
+
+                    const sttRes = await fetchWithTimeout('https://api.groq.com/openai/v1/audio/transcriptions', {
+                        method: 'POST',
+                        headers: { 'Authorization': `Bearer ${groqKey}` },
+                        body: form
+                    }, 15000);
+
+                    if (!sttRes.ok) {
+                        const errTxt = await sttRes.text().catch(() => '');
+                        return res.status(502).json({ error: `Error al transcribir audio (${sttRes.status}): ${errTxt.slice(0, 120)}` });
+                    }
+                    const sttData = await sttRes.json();
+                    transcript = String(sttData?.text || '').trim();
+                    voiceMsg = transcript;
+                    if (!voiceMsg) {
+                        return res.status(200).json({ transcript: '', reply: '', empty: true });
+                    }
+                } catch (sttErr) {
+                    return res.status(502).json({ error: `Error de transcripción: ${sttErr.message}` });
+                }
+            }
+
             if (!voiceMsg) return res.status(400).json({ error: 'Mensaje vacío' });
 
             const VOICE_PROMPTS = {
@@ -992,7 +1031,7 @@ export default async function handler(req, res) {
                         if (gRes.ok) {
                             const gData = await gRes.json();
                             const raw = gData?.choices?.[0]?.message?.content;
-                            if (raw) return res.status(200).json({ reply: cleanSpeech(raw), provider: 'groq', model: vModel, persona: pKey });
+                            if (raw) return res.status(200).json({ transcript: transcript || voiceMsg, reply: cleanSpeech(raw), provider: 'groq', model: vModel, persona: pKey });
                         }
                     } catch (_) {}
                 }
@@ -1019,7 +1058,7 @@ export default async function handler(req, res) {
                     if (gemRes.ok) {
                         const gemData = await gemRes.json();
                         const raw = gemData?.candidates?.[0]?.content?.parts?.[0]?.text;
-                        if (raw) return res.status(200).json({ reply: cleanSpeech(raw), provider: 'gemini', model: 'gemini-2.5-flash', persona: pKey });
+                        if (raw) return res.status(200).json({ transcript: transcript || voiceMsg, reply: cleanSpeech(raw), provider: 'gemini', model: 'gemini-2.5-flash', persona: pKey });
                     }
                 } catch (_) {}
             }

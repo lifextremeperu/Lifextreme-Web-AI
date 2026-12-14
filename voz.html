@@ -931,91 +931,237 @@
             }
 
             // ============================================================
-            // 4. RECONOCIMIENTO DE VOZ (SpeechRecognition)
+            // 4. GRABACIÓN UNIVERSAL (MediaRecorder + Detección de Silencio + Groq Whisper)
+            // Funciona en 100% de navegadores (Chrome, Edge, Safari, móvil, Webview)
             // ============================================================
-            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-            let recognition = null;
-            let finalTranscript = '';
+            let mediaRecorder = null;
+            let audioChunks = [];
+            let silenceTimer = null;
+            let speechDetected = false;
+            let recordStartedAt = 0;
+            let vadRaf = null;
+            let discardCurrentRecording = false;
 
-            function initRecognition() {
-                if (!SpeechRecognition) return null;
-                const rec = new SpeechRecognition();
-                rec.lang = 'es-PE';
-                rec.interimResults = true;
-                rec.continuous = false;
-                rec.maxAlternatives = 1;
-
-                rec.onstart = () => {
-                    finalTranscript = '';
-                    setMode('listening', 'Escuchando...');
-                };
-
-                rec.onresult = (event) => {
-                    let interim = '';
-                    for (let i = event.resultIndex; i < event.results.length; i++) {
-                        const txt = event.results[i][0].transcript;
-                        if (event.results[i].isFinal) finalTranscript += txt + ' ';
-                        else interim += txt;
+            function unlockAudioOutput() {
+                try {
+                    if (window.speechSynthesis) {
+                        const u = new SpeechSynthesisUtterance('');
+                        u.volume = 0;
+                        window.speechSynthesis.speak(u);
                     }
-                    els.captionUser.textContent = (finalTranscript + interim).trim();
-                };
+                } catch (_) {}
+            }
 
-                rec.onerror = (event) => {
-                    if (event.error === 'not-allowed') {
-                        state.liveSession = false;
-                        updateMicButton();
-                        setMode('idle', 'Permiso de micrófono denegado');
-                        els.captionAi.textContent = 'Activa el permiso de micrófono en el candado del navegador y vuelve a intentar.';
-                        stopAudioMeter();
-                    } else if (event.error === 'no-speech' && state.liveSession) {
-                        setTimeout(() => {
-                            if (state.liveSession && state.mode === 'listening') startListening();
-                        }, 300);
-                    } else if (state.liveSession) {
-                        setMode('idle', 'Toca el micrófono para continuar');
-                    }
-                };
+            function pickMimeType() {
+                const candidates = [
+                    'audio/webm;codecs=opus',
+                    'audio/webm',
+                    'audio/mp4',
+                    'audio/ogg;codecs=opus'
+                ];
+                if (typeof MediaRecorder === 'undefined') return '';
+                for (const m of candidates) {
+                    if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) return m;
+                }
+                return '';
+            }
 
-                rec.onend = () => {
-                    const spoken = finalTranscript.trim();
-                    if (spoken) {
-                        sendMessage(spoken);
-                    } else if (state.liveSession && state.mode === 'listening') {
-                        setTimeout(() => {
-                            if (state.liveSession && state.mode === 'listening') startListening();
-                        }, 350);
-                    } else if (!state.liveSession && state.mode === 'listening') {
-                        setMode('idle', 'Toca el micrófono para hablar');
-                    }
-                };
-                return rec;
+            function blobToBase64(blob) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onloadend = () => {
+                        const res = String(reader.result || '');
+                        resolve(res.includes(',') ? res.split(',')[1] : res);
+                    };
+                    reader.onerror = reject;
+                    reader.readAsDataURL(blob);
+                });
+            }
+
+            function stopVadLoop() {
+                if (vadRaf) cancelAnimationFrame(vadRaf);
+                vadRaf = null;
+                if (silenceTimer) clearTimeout(silenceTimer);
+                silenceTimer = null;
+            }
+
+            function finishRecordingAndSend() {
+                stopVadLoop();
+                if (mediaRecorder && mediaRecorder.state === 'recording') {
+                    discardCurrentRecording = false;
+                    try { mediaRecorder.stop(); } catch (_) {}
+                }
             }
 
             async function startListening() {
-                if (!SpeechRecognition) {
-                    els.captionAi.textContent = 'Tu navegador no soporta dictado por voz. Usa Chrome o Edge, o abre el chat abajo a la izquierda para escribir.';
-                    openDrawer(els.chatDrawer);
+                stopSpeaking();
+                stopVadLoop();
+
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+                    els.captionAi.textContent = 'Este navegador no permite grabar micrófono. Usa Chrome/Edge o abre el chat abajo a la izquierda para escribir.';
+                    state.liveSession = false;
+                    updateMicButton();
+                    setMode('idle', 'Micrófono no disponible');
                     return;
                 }
-                stopSpeaking();
-                await startAudioMeter();
-                if (!recognition) recognition = initRecognition();
+
                 try {
-                    recognition.start();
-                } catch (_) {
-                    // Ya estaba iniciado
+                    await startAudioMeter();
+                    if (!micStream) throw new Error('Permiso de micrófono denegado');
+
+                    audioChunks = [];
+                    speechDetected = false;
+                    discardCurrentRecording = false;
+                    recordStartedAt = Date.now();
+
+                    const mimeType = pickMimeType();
+                    mediaRecorder = mimeType
+                        ? new MediaRecorder(micStream, { mimeType })
+                        : new MediaRecorder(micStream);
+
+                    mediaRecorder.ondataavailable = (e) => {
+                        if (e.data && e.data.size > 0) audioChunks.push(e.data);
+                    };
+
+                    mediaRecorder.onstop = async () => {
+                        stopVadLoop();
+                        if (discardCurrentRecording) {
+                            audioChunks = [];
+                            return;
+                        }
+                        const blobType = (mediaRecorder && mediaRecorder.mimeType) || mimeType || 'audio/webm';
+                        const blob = new Blob(audioChunks, { type: blobType });
+                        audioChunks = [];
+
+                        if (blob.size < 1200) {
+                            if (state.liveSession) {
+                                setTimeout(() => { if (state.liveSession) startListening(); }, 300);
+                            } else {
+                                setMode('idle', 'Toca el micrófono para hablar');
+                            }
+                            return;
+                        }
+                        await sendAudioBlob(blob, blobType);
+                    };
+
+                    mediaRecorder.start(200);
+                    setMode('listening', 'Escuchando... (habla ahora)');
+                    els.captionUser.textContent = 'Te escucho... haz una pausa o toca el orbe al terminar';
+
+                    // Detección automática de voz y silencio (VAD)
+                    const checkVad = () => {
+                        if (!mediaRecorder || mediaRecorder.state !== 'recording') return;
+                        const now = Date.now();
+                        const elapsed = now - recordStartedAt;
+
+                        if (state.micLevel > 0.12) {
+                            speechDetected = true;
+                            if (silenceTimer) {
+                                clearTimeout(silenceTimer);
+                                silenceTimer = null;
+                            }
+                        } else if (speechDetected && !silenceTimer && elapsed > 900) {
+                            silenceTimer = setTimeout(() => {
+                                finishRecordingAndSend();
+                            }, 1350);
+                        }
+
+                        // Tope de seguridad: 20 segundos por turno
+                        if (elapsed > 20000) {
+                            finishRecordingAndSend();
+                            return;
+                        }
+                        vadRaf = requestAnimationFrame(checkVad);
+                    };
+                    vadRaf = requestAnimationFrame(checkVad);
+                } catch (err) {
+                    state.liveSession = false;
+                    updateMicButton();
+                    stopAudioMeter();
+                    setMode('idle', 'Permiso de micrófono requerido');
+                    els.captionAi.textContent = `No pude acceder al micrófono (${err.message || 'permiso denegado'}). Haz clic en el candado junto a la URL, permite el micrófono y recarga.`;
                 }
             }
 
             function stopAllSession() {
                 state.liveSession = false;
                 stopSpeaking();
-                if (recognition) {
-                    try { recognition.abort(); } catch (_) {}
+                stopVadLoop();
+                if (mediaRecorder && mediaRecorder.state === 'recording') {
+                    discardCurrentRecording = true;
+                    try { mediaRecorder.stop(); } catch (_) {}
                 }
                 stopAudioMeter();
                 updateMicButton();
                 setMode('idle', 'Conversación en pausa');
+            }
+
+            async function sendAudioBlob(blob, mimeType) {
+                setMode('thinking', 'Transcribiendo y pensando...');
+                els.captionUser.textContent = 'Procesando tu voz...';
+                try {
+                    const audioBase64 = await blobToBase64(blob);
+                    const res = await fetch('/api/max-chat', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            action: 'voice_audio',
+                            audioBase64,
+                            mimeType,
+                            persona: state.persona,
+                            history: state.history.slice(-10)
+                        })
+                    });
+                    const data = await res.json();
+                    if (!res.ok) throw new Error(data.error || 'Error procesando audio');
+
+                    if (data.empty || !data.transcript) {
+                        els.captionUser.textContent = '';
+                        if (state.liveSession) {
+                            setTimeout(() => { if (state.liveSession) startListening(); }, 350);
+                        } else {
+                            setMode('idle', 'No escuché voz clara, intenta de nuevo');
+                        }
+                        return;
+                    }
+
+                    const transcript = data.transcript;
+                    let reply = data.reply || '';
+
+                    // Si el usuario eligió Ollama local, usamos la transcripción de Whisper y enviamos a Ollama local
+                    if (state.engine === 'ollama') {
+                        await sendMessage(transcript);
+                        return;
+                    }
+
+                    els.captionUser.textContent = transcript;
+                    appendChat('user', transcript);
+                    state.history.push({ role: 'user', content: transcript });
+                    state.history.push({ role: 'assistant', content: reply });
+                    els.captionAi.textContent = reply;
+                    appendChat('assistant', reply);
+
+                    speakText(reply, () => {
+                        if (state.liveSession && state.continuousLive) {
+                            setTimeout(() => {
+                                if (state.liveSession) startListening();
+                            }, 350);
+                        } else {
+                            state.liveSession = false;
+                            updateMicButton();
+                            stopAudioMeter();
+                            setMode('idle', 'Toca el micrófono para hablar');
+                        }
+                    });
+                } catch (err) {
+                    const errMsg = `No pude procesar tu audio: ${err.message}`;
+                    els.captionAi.textContent = errMsg;
+                    appendChat('assistant', errMsg);
+                    state.liveSession = false;
+                    updateMicButton();
+                    stopAudioMeter();
+                    setMode('idle', 'Error de audio');
+                }
             }
 
             // ============================================================
@@ -1137,7 +1283,15 @@
 
             // Botón principal de micrófono (Live on/off)
             els.btnMic.addEventListener('click', () => {
-                if (state.liveSession) {
+                unlockAudioOutput();
+                if (state.mode === 'listening') {
+                    // Si estaba grabando y toca el botón, enviamos lo dicho o detenemos si no habló
+                    if (speechDetected || (Date.now() - recordStartedAt > 1200)) {
+                        finishRecordingAndSend();
+                    } else {
+                        stopAllSession();
+                    }
+                } else if (state.liveSession) {
                     stopAllSession();
                 } else {
                     state.liveSession = true;
@@ -1146,13 +1300,16 @@
                 }
             });
 
-            // Tocar el orbe: interrumpe si está hablando, o inicia/pausa
+            // Tocar el orbe: interrumpe si está hablando, envía si está grabando, o inicia
             els.orbTrigger.addEventListener('click', () => {
+                unlockAudioOutput();
                 if (state.mode === 'speaking') {
                     stopSpeaking();
                     state.liveSession = true;
                     updateMicButton();
                     startListening();
+                } else if (state.mode === 'listening') {
+                    finishRecordingAndSend();
                 } else if (!state.liveSession) {
                     state.liveSession = true;
                     updateMicButton();
