@@ -1219,7 +1219,7 @@ export default async function handler(req, res) {
     }
 
     try {
-        const { action = '', booking = null, message = '', history = [], profile = {}, tripState = {}, persona = 'mandy', theme: incomingTheme = null } = req.body || {};
+        const { action = '', booking = null, message = '', history = [], profile = {}, tripState = {}, persona = 'mandy', theme: incomingTheme = null, localRagContext = '' } = req.body || {};
         const groqKey = (process.env.GROQ_API_KEY || '').trim();
         const groqModel = (process.env.GROQ_MODEL || 'openai/gpt-oss-120b').trim();
         const geminiKey = (process.env.GEMINI_API_KEY || '').trim();
@@ -1236,13 +1236,13 @@ export default async function handler(req, res) {
             return res.status(200).json(saved);
         }
 
-        // 0. MODO VOZ EN VIVO (/voz — Lifextreme Voice: Jarvis, Astra, Fable, Argon)
-        // Soporta tanto texto ('voice_chat') como audio grabado universal ('voice_audio' vía Groq Whisper)
-        if (action === 'voice_chat' || action === 'voice_audio') {
+        // 0. MODO VOZ EN VIVO (/voz — Lifextreme Voice: Mandy, Jarvis, Astra, Fable, Argon)
+        // Soporta texto ('voice_chat'), audio grabado ('voice_audio') y solo transcripción ('transcribe_only')
+        if (action === 'voice_chat' || action === 'voice_audio' || action === 'transcribe_only') {
             let voiceMsg = String(message || '').trim();
             let transcript = '';
 
-            if (action === 'voice_audio') {
+            if (action === 'voice_audio' || action === 'transcribe_only') {
                 const audioBase64 = String((req.body && req.body.audioBase64) || '').trim();
                 const mimeType = String((req.body && req.body.mimeType) || 'audio/webm').trim();
                 if (!audioBase64) return res.status(400).json({ error: 'No se recibió audio.' });
@@ -1270,6 +1270,9 @@ export default async function handler(req, res) {
                     const sttData = await sttRes.json();
                     transcript = String(sttData?.text || '').trim();
                     voiceMsg = transcript;
+                    if (action === 'transcribe_only') {
+                        return res.status(200).json({ transcript, empty: !transcript });
+                    }
                     if (!voiceMsg) {
                         return res.status(200).json({ transcript: '', reply: '', empty: true });
                     }
@@ -1346,14 +1349,18 @@ REGLAS DE PERSONALIDAD Y VOZ (OBLIGATORIAS):
                 }
             }
 
-            // Inyectar telemetría real del stack (GitHub + Qdrant) + Catálogo Oficial Lifextreme
+            // Inyectar telemetría real del stack (GitHub + Qdrant local/cloud) + Catálogo Oficial Lifextreme
             const ragSnippets = [];
+            const cleanLocalRag = String(localRagContext || '').trim();
+            if (cleanLocalRag) {
+                ragSnippets.push(`FRAGMENTOS VERIFICADOS EN VIVO DE TU CEREBRO QDRANT LOCAL (363,000+ VECTORES):\n${cleanLocalRag.slice(0, 2600)}`);
+            }
             const liveTelemetry = await fetchLiveStackTelemetry(voiceMsg, qdrantTunnelUrl);
             if (liveTelemetry) ragSnippets.push(liveTelemetry);
             const catalogCtx = searchWebCatalogForPrompt(voiceMsg);
             if (catalogCtx) ragSnippets.push(catalogCtx.slice(0, 1800));
             if (ragSnippets.length) {
-                sysVoice += `\n\nDATOS REALES EN VIVO DEL ECOSISTEMA LIFEXTREME:\n${ragSnippets.join('\n\n')}`;
+                sysVoice += `\n\nDATOS REALES EN VIVO DEL ECOSISTEMA LIFEXTREME (ÚSALOS DIRECTAMENTE CON DATOS Y FUENTES REALES, EN VOZ NATURAL SIN MARKDOWN):\n${ragSnippets.join('\n\n')}`;
             }
             const cleanSpeech = (txt) => String(txt || '')
                 .replace(/```[\s\S]*?```/g, ' ')

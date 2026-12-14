@@ -1155,26 +1155,41 @@
                 setMode('idle', 'Conversación en pausa');
             }
 
+            async function queryLocalQdrantRag(queryText) {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 3500);
+                try {
+                    const r = await fetch('http://127.0.0.1:8020/rag', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ query: queryText, persona: state.persona, limit: 4 }),
+                        signal: controller.signal
+                    });
+                    clearTimeout(timer);
+                    if (!r.ok) return '';
+                    const d = await r.json();
+                    return (d && d.ok && d.context) ? d.context : '';
+                } catch (_) {
+                    clearTimeout(timer);
+                    return '';
+                }
+            }
+
             async function sendAudioBlob(blob, mimeType) {
-                setMode('thinking', 'Transcribiendo y pensando...');
+                setMode('thinking', 'Transcribiendo y consultando Qdrant...');
                 els.captionUser.textContent = 'Procesando tu voz...';
                 try {
                     const audioBase64 = await blobToBase64(blob);
-                    const res = await fetch('/api/max-chat', {
+                    // 1. Transcribir con Groq Whisper
+                    const sttRes = await fetch('/api/max-chat', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            action: 'voice_audio',
-                            audioBase64,
-                            mimeType,
-                            persona: state.persona,
-                            history: state.history.slice(-10)
-                        })
+                        body: JSON.stringify({ action: 'transcribe_only', audioBase64, mimeType })
                     });
-                    const data = await res.json();
-                    if (!res.ok) throw new Error(data.error || 'Error procesando audio');
+                    const sttData = await sttRes.json();
+                    if (!sttRes.ok) throw new Error(sttData.error || 'Error transcribiendo audio');
 
-                    if (data.empty || !data.transcript) {
+                    if (sttData.empty || !sttData.transcript) {
                         els.captionUser.textContent = '';
                         if (state.liveSession) {
                             setTimeout(() => { if (state.liveSession) startListening(); }, 350);
@@ -1184,34 +1199,8 @@
                         return;
                     }
 
-                    const transcript = data.transcript;
-                    let reply = data.reply || '';
-
-                    // Si el usuario eligió Ollama local, usamos la transcripción de Whisper y enviamos a Ollama local
-                    if (state.engine === 'ollama') {
-                        await sendMessage(transcript);
-                        return;
-                    }
-
-                    els.captionUser.textContent = transcript;
-                    appendChat('user', transcript);
-                    state.history.push({ role: 'user', content: transcript });
-                    state.history.push({ role: 'assistant', content: reply });
-                    els.captionAi.textContent = data.live_action ? `⚡ ${data.live_action} — ${reply}` : reply;
-                    appendChat('assistant', data.live_action ? `⚡ [${data.live_action}] ${reply}` : reply);
-
-                    speakText(reply, () => {
-                        if (state.liveSession && state.continuousLive) {
-                            setTimeout(() => {
-                                if (state.liveSession) startListening();
-                            }, 350);
-                        } else {
-                            state.liveSession = false;
-                            updateMicButton();
-                            stopAudioMeter();
-                            setMode('idle', 'Toca el micrófono para hablar');
-                        }
-                    });
+                    // 2. Pasar por sendMessage (que consulta Qdrant local 363k vectores + LLM + voz neuronal)
+                    await sendMessage(sttData.transcript);
                 } catch (err) {
                     const errMsg = `No pude procesar tu audio: ${err.message}`;
                     els.captionAi.textContent = errMsg;
@@ -1258,6 +1247,7 @@
                         const data = await res.json();
                         reply = (data?.message?.content || '').replace(/[*#`]/g, '').trim();
                     } else {
+                        const localRagContext = await queryLocalQdrantRag(msg);
                         const res = await fetch('/api/max-chat', {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
@@ -1265,7 +1255,8 @@
                                 action: 'voice_chat',
                                 message: msg,
                                 persona: state.persona,
-                                history: state.history.slice(-10)
+                                history: state.history.slice(-10),
+                                localRagContext
                             })
                         });
                         const data = await res.json();
