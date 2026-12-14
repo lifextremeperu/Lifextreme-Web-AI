@@ -1088,13 +1088,27 @@
             }
 
             async function tryLocalNeuralTts(text, persona, onFinished) {
-                // Dividir por oraciones para empezar a hablar la primera frase en ~0.4s (streaming rápido)
-                const parts = (text.match(/[^.!?]+[.!?]*/g) || [text]).map(s => s.trim()).filter(Boolean);
-                if (!parts.length) return false;
+                // Agrupar oraciones en bloques fluidos de ~260 caracteres para eliminar pausas y soportar respuestas largas sin cortes
+                const sentences = (text.match(/[^.!?]+[.!?]*/g) || [text]).map(s => s.trim()).filter(Boolean);
+                if (!sentences.length) return false;
+                const parts = [];
+                let buf = '';
+                for (let i = 0; i < sentences.length; i++) {
+                    const s = sentences[i];
+                    // Primera entrega rápida (~140 chars) para empezar a hablar ya; el resto en bloques grandes (~280 chars) sin pausas
+                    const limit = parts.length === 0 ? 150 : 280;
+                    if (buf && (buf.length + s.length + 1) > limit) {
+                        parts.push(buf.trim());
+                        buf = s;
+                    } else {
+                        buf = buf ? `${buf} ${s}` : s;
+                    }
+                }
+                if (buf.trim()) parts.push(buf.trim());
 
                 const fetchChunk = async (chunkText) => {
                     const controller = new AbortController();
-                    const timer = setTimeout(() => controller.abort(), 4500);
+                    const timer = setTimeout(() => controller.abort(), 14000);
                     try {
                         const res = await fetch('http://127.0.0.1:8020/tts', {
                             method: 'POST',
@@ -1112,9 +1126,17 @@
                     }
                 };
 
-                // Pre-generar primera frase ya, y pre-cargar la siguiente en paralelo mientras habla
-                let nextPromise = fetchChunk(parts[0]);
-                const firstBlob = await nextPromise;
+                // Pre-carga adelantada (prefetch de 2 bloques) para transición instantánea de 0ms entre bloques
+                const prefetchQueue = new Map();
+                const ensurePrefetch = (idx) => {
+                    if (idx < parts.length && !prefetchQueue.has(idx)) {
+                        prefetchQueue.set(idx, fetchChunk(parts[idx]));
+                    }
+                };
+
+                ensurePrefetch(0);
+                ensurePrefetch(1);
+                const firstBlob = await prefetchQueue.get(0);
                 if (!firstBlob) return false;
 
                 const playBlob = (blob) => new Promise((resolve) => {
@@ -1126,15 +1148,14 @@
                     currentAudio.play().catch(() => resolve(false));
                 });
 
-                let curBlob = firstBlob;
                 for (let i = 0; i < parts.length; i++) {
                     if (state.mode !== 'speaking') break;
-                    nextPromise = (i + 1 < parts.length) ? fetchChunk(parts[i + 1]) : null;
-                    await playBlob(curBlob);
-                    if (nextPromise) {
-                        curBlob = await nextPromise;
-                        if (!curBlob) break;
-                    }
+                    ensurePrefetch(i + 1);
+                    ensurePrefetch(i + 2);
+                    const blob = await prefetchQueue.get(i);
+                    prefetchQueue.delete(i);
+                    if (!blob) break;
+                    await playBlob(blob);
                 }
                 if (onFinished) onFinished();
                 return true;
@@ -1317,14 +1338,14 @@
                                 clearTimeout(silenceTimer);
                                 silenceTimer = null;
                             }
-                        } else if (speechDetected && !silenceTimer && elapsed > 550) {
+                        } else if (speechDetected && !silenceTimer && elapsed > 600) {
                             silenceTimer = setTimeout(() => {
                                 finishRecordingAndSend();
-                            }, 650);
+                            }, 950);
                         }
 
-                        // Tope de seguridad: 20 segundos por turno
-                        if (elapsed > 20000) {
+                        // Tope de seguridad: 60 segundos por turno para dictados largos
+                        if (elapsed > 60000) {
                             finishRecordingAndSend();
                             return;
                         }

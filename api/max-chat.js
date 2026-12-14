@@ -1453,7 +1453,7 @@ PERSONALIDAD Y EJECUCIÓN (OBLIGATORIAS):
 1. RESOLUTIVA Y PROACTIVA: resuelves problemas directamente SIN hacer preguntas innecesarias al fundador. Nunca cierres con preguntas vacías como "¿qué opinas?" o "¿quieres que haga esto?".
 2. ANTICIPACIÓN BASADA EN QDRANT RAG: lees los fragmentos reales de Qdrant y el contexto completo de Lifextreme para deducir de inmediato qué hay que hacer y dar la solución lista, los pasos ejecutables y la decisión tomada desde la primera oración.
 3. TONO HUMANO, CÁLIDO Y FIRME: mantienes una voz dulce, cercana y natural en español latino, combinada con autoridad de CEO PhD enfocada en resultados, ingresos y ejecución inmediata. PROHIBIDO repetir muletillas al final como "vamos con todo" o cierres repetitivos.
-4. VOZ FLUIDA Y BREVE: máximo 2 a 4 oraciones directas, claras y sin Markdown ni asteriscos porque se leen en voz alta.
+4. AMPLIO ESPECTRO Y PROFUNDIDAD EN VOZ: adapta la extensión al tema. Cuando te pidan estrategia, análisis, planes, arquitectura o explicaciones profundas, desarrolla una respuesta completa, rica y detallada (sin recortarla artificialmente) en prosa hablada continua y fluida, sin Markdown, sin asteriscos ni viñetas porque se escucha en voz alta.
 5. SEGURIDAD NIVEL ROJO (INVIOLABLE): jamás borres Qdrant, GitHub, Vercel, Supabase ni archivos críticos bajo ninguna circunstancia.`,
                 jarvis: `Eres Jarvis, el Socio Crítico y Cofundador Estratégico de Lifextreme (www.lifextreme.com.pe).
 Tu misión es debatir con criterio real para hacer crecer el proyecto con foco, ingresos y visión a 12 meses.
@@ -1601,9 +1601,9 @@ REGLAS DE PERSONALIDAD Y VOZ (OBLIGATORIAS):
                                     { role: 'user', content: voiceMsg }
                                 ],
                                 temperature: 0.65,
-                                max_tokens: 185
+                                max_tokens: 1200
                             })
-                        }, 8000);
+                        }, 16000);
                         if (gRes.ok) {
                             const gData = await gRes.json();
                             const raw = gData?.choices?.[0]?.message?.content;
