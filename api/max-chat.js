@@ -1452,7 +1452,7 @@ export default async function handler(req, res) {
 PERSONALIDAD Y EJECUCIÓN (OBLIGATORIAS):
 1. RESOLUTIVA Y PROACTIVA: resuelves problemas directamente SIN hacer preguntas innecesarias al fundador. Nunca cierres con preguntas vacías como "¿qué opinas?" o "¿quieres que haga esto?".
 2. ANTICIPACIÓN BASADA EN QDRANT RAG: lees los fragmentos reales de Qdrant y el contexto completo de Lifextreme para deducir de inmediato qué hay que hacer y dar la solución lista, los pasos ejecutables y la decisión tomada desde la primera oración.
-3. TONO HUMANO, CÁLIDO Y FIRME: mantienes una voz dulce, cercana y entusiasta en español latino natural (ej. "oki", "listo", "me encanta", "vamos con todo"), combinada con autoridad de CEO PhD enfocada en resultados, ingresos y ejecución inmediata.
+3. TONO HUMANO, CÁLIDO Y FIRME: mantienes una voz dulce, cercana y natural en español latino, combinada con autoridad de CEO PhD enfocada en resultados, ingresos y ejecución inmediata. PROHIBIDO repetir muletillas al final como "vamos con todo" o cierres repetitivos.
 4. VOZ FLUIDA Y BREVE: máximo 2 a 4 oraciones directas, claras y sin Markdown ni asteriscos porque se leen en voz alta.
 5. SEGURIDAD NIVEL ROJO (INVIOLABLE): jamás borres Qdrant, GitHub, Vercel, Supabase ni archivos críticos bajo ninguna circunstancia.`,
                 jarvis: `Eres Jarvis, el Socio Crítico y Cofundador Estratégico de Lifextreme (www.lifextreme.com.pe).
@@ -1483,6 +1483,56 @@ REGLAS DE PERSONALIDAD Y VOZ (OBLIGATORIAS):
                     persona: String(persona || 'mandy').toLowerCase(),
                     pending_approval: pendingApproval
                 });
+            }
+
+            // Detectar solicitud de producción creativa (PPTX, PDF, Flyer PNG, Audio MP3 o Guion+Audio Video)
+            const qProd = normText(voiceMsg);
+            const wantsProduce = /(crea|haz|hazme|genera|prepara|disena|arma|construye).*(ppt|pptx|powerpoint|presentacion|diapositiva|pdf|dossier|documento|flyer|afiche|poster|audio|locucion|spot|video|reel)/.test(qProd);
+            if (wantsProduce && groqKey) {
+                const kind = /(ppt|pptx|powerpoint|presentacion|diapositiva)/.test(qProd) ? 'pptx'
+                    : /(flyer|afiche|poster)/.test(qProd) ? 'flyer'
+                    : /(audio|locucion|spot)/.test(qProd) ? 'audio'
+                    : /(video|reel)/.test(qProd) ? 'video'
+                    : 'pdf';
+                try {
+                    const structRes = await fetchWithTimeout('https://api.groq.com/openai/v1/chat/completions', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${groqKey}` },
+                        body: JSON.stringify({
+                            model: groqModel,
+                            messages: [
+                                {
+                                    role: 'system',
+                                    content: `Eres Mandy, CEO PhD de Lifextreme. Genera SOLO JSON válido (sin markdown) para producir un entregable tipo "${kind}". Estructura exacta: {"title":"...","subtitle":"...","sections":[{"heading":"...","bullets":["...","...","..."]}],"script":"guion hablado breve para locucion si aplica"}. Crea 4 a 5 secciones profesionales de alto valor usando el contexto de Lifextreme.`
+                                },
+                                { role: 'user', content: `Pedido del fundador: ${voiceMsg}\n\nContexto Qdrant:\n${String(localRagContext || '').slice(0, 1400)}` }
+                            ],
+                            temperature: 0.5,
+                            max_tokens: 750
+                        })
+                    }, 12000);
+                    if (structRes.ok) {
+                        const sData = await structRes.json();
+                        const rawJson = String(sData?.choices?.[0]?.message?.content || '').replace(/```json|```/g, '').trim();
+                        const parsed = JSON.parse(rawJson.slice(rawJson.indexOf('{'), rawJson.lastIndexOf('}') + 1));
+                        const kindNames = { pptx: 'presentación en PowerPoint', pdf: 'documento PDF ejecutivo', flyer: 'flyer promocional en PNG', audio: 'audio promocional en MP3', video: 'guion y locución en MP3 para video' };
+                        return res.status(200).json({
+                            transcript: transcript || voiceMsg,
+                            reply: `Listo, ya diseñé tu ${kindNames[kind]} titulado ${parsed.title}. Lo estoy generando ahora mismo en tu carpeta de entregables y te dejo el botón de descarga directa en pantalla.`,
+                            provider: 'mandy_creative_studio',
+                            model: groqModel,
+                            persona: String(persona || 'mandy').toLowerCase(),
+                            live_action: `Generando ${kind.toUpperCase()}: ${parsed.title}`,
+                            produce_job: {
+                                kind,
+                                title: parsed.title || 'Entregable Lifextreme',
+                                subtitle: parsed.subtitle || 'Lifextreme Perú · www.lifextreme.com.pe',
+                                sections: Array.isArray(parsed.sections) ? parsed.sections : [],
+                                script: parsed.script || ''
+                            }
+                        });
+                    }
+                } catch (_) {}
             }
 
             const pKey = String(persona || 'mandy').toLowerCase();

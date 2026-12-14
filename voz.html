@@ -700,6 +700,15 @@
                     <button type="button" class="btn-approve" id="btnApproveAction">✓ Autorizar y Ejecutar</button>
                 </div>
             </div>
+            <!-- Tarjeta de Descarga de Entregable Generado por Mandy -->
+            <div class="approval-card" id="deliverableCard" style="border-color:rgba(16,185,129,0.7);">
+                <div class="approval-title" style="color:#a7f3d0;">📦 <span id="deliverableTitle">Entregable listo</span></div>
+                <div class="small-note" id="deliverableMeta">Guardado en D:\MandyVoice\entregables</div>
+                <div class="approval-actions">
+                    <button type="button" class="btn-reject" id="btnCloseDeliverable">Cerrar</button>
+                    <a id="btnDownloadDeliverable" href="#" target="_blank" rel="noopener" class="btn-approve" style="text-decoration:none;display:inline-flex;align-items:center;">⬇ Descargar archivo</a>
+                </div>
+            </div>
         </main>
 
         <footer>
@@ -832,8 +841,37 @@
                 approvalSubject: document.getElementById('approvalSubject'),
                 approvalBody: document.getElementById('approvalBody'),
                 btnApproveAction: document.getElementById('btnApproveAction'),
-                btnRejectAction: document.getElementById('btnRejectAction')
+                btnRejectAction: document.getElementById('btnRejectAction'),
+                deliverableCard: document.getElementById('deliverableCard'),
+                deliverableTitle: document.getElementById('deliverableTitle'),
+                deliverableMeta: document.getElementById('deliverableMeta'),
+                btnDownloadDeliverable: document.getElementById('btnDownloadDeliverable'),
+                btnCloseDeliverable: document.getElementById('btnCloseDeliverable')
             };
+            els.btnCloseDeliverable.addEventListener('click', () => els.deliverableCard.classList.remove('open'));
+
+            async function runLocalProduceJob(job) {
+                try {
+                    els.deliverableTitle.textContent = `Generando ${(job.kind || '').toUpperCase()}...`;
+                    els.deliverableMeta.textContent = job.title || '';
+                    els.btnDownloadDeliverable.style.display = 'none';
+                    els.deliverableCard.classList.add('open');
+                    const r = await fetch('http://127.0.0.1:8020/produce', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(job)
+                    });
+                    const d = await r.json();
+                    if (!r.ok || !d.ok) throw new Error('Inicia D:\\MandyVoice\\Iniciar_Voz_Mandy.bat para generar archivos locales');
+                    els.deliverableTitle.textContent = `Listo: ${d.filename}`;
+                    els.deliverableMeta.textContent = `Guardado en ${d.path}`;
+                    els.btnDownloadDeliverable.href = d.url;
+                    els.btnDownloadDeliverable.style.display = 'inline-flex';
+                } catch (e) {
+                    els.deliverableTitle.textContent = 'Estudio local apagado';
+                    els.deliverableMeta.textContent = e.message;
+                }
+            }
             let currentApproval = null;
 
             function showApprovalCard(approval) {
@@ -1434,6 +1472,9 @@
                         }
                         if (data.pending_approval) {
                             showApprovalCard(data.pending_approval);
+                        }
+                        if (data.produce_job) {
+                            runLocalProduceJob(data.produce_job);
                         }
                     }
 
