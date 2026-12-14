@@ -892,14 +892,58 @@
                 window.speechSynthesis.onvoiceschanged = loadVoices;
             }
 
+            let currentAudio = null;
+
             function stopSpeaking() {
+                if (currentAudio) {
+                    try {
+                        currentAudio.pause();
+                        currentAudio.src = '';
+                    } catch (_) {}
+                    currentAudio = null;
+                }
                 if (window.speechSynthesis) {
                     window.speechSynthesis.cancel();
                 }
             }
 
-            function speakText(text, onFinished) {
-                if (state.muted || !window.speechSynthesis || !text) {
+            async function tryLocalNeuralTts(text, persona, onFinished) {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 6000);
+                try {
+                    const res = await fetch('http://127.0.0.1:8020/tts', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ text, persona, rate: state.rate }),
+                        signal: controller.signal
+                    });
+                    clearTimeout(timer);
+                    if (!res.ok) return false;
+                    const blob = await res.blob();
+                    if (!blob || blob.size < 200) return false;
+                    if (state.mode !== 'speaking') return true;
+                    const url = URL.createObjectURL(blob);
+                    currentAudio = new Audio(url);
+                    currentAudio.onended = () => {
+                        URL.revokeObjectURL(url);
+                        currentAudio = null;
+                        if (onFinished) onFinished();
+                    };
+                    currentAudio.onerror = () => {
+                        URL.revokeObjectURL(url);
+                        currentAudio = null;
+                        if (onFinished) onFinished();
+                    };
+                    await currentAudio.play();
+                    return true;
+                } catch (_) {
+                    clearTimeout(timer);
+                    return false;
+                }
+            }
+
+            async function speakText(text, onFinished) {
+                if (state.muted || !text) {
                     if (onFinished) onFinished();
                     return;
                 }
@@ -907,9 +951,19 @@
                 stopSpeaking();
                 setMode('speaking', 'Hablando...');
 
-                // Dividir en frases para evitar cortes largos en Chrome
+                // 1. Intentar voz neuronal peruana local (D:\MandyVoice en 127.0.0.1:8020)
+                const usedLocal = await tryLocalNeuralTts(text, state.persona, onFinished);
+                if (usedLocal) return;
+
+                // 2. Respaldo instantáneo: voz del navegador afinada (tono femenino joven peruano/latino para Mandy)
+                if (!window.speechSynthesis) {
+                    if (onFinished) onFinished();
+                    return;
+                }
+
                 const chunks = text.match(/[^.!?]+[.!?]*/g) || [text];
                 const voice = availableVoices.find(v => v.voiceURI === state.selectedVoiceURI) || availableVoices[0];
+                const isFemalePersona = state.persona === 'mandy' || state.persona === 'astra' || state.persona === 'fable';
 
                 let index = 0;
                 const speakNext = () => {
@@ -925,7 +979,7 @@
                     utter.lang = voice ? voice.lang : 'es-PE';
                     if (voice) utter.voice = voice;
                     utter.rate = state.rate;
-                    utter.pitch = 1.0;
+                    utter.pitch = isFemalePersona ? 1.14 : 0.96;
                     utter.onend = speakNext;
                     utter.onerror = () => {
                         if (onFinished) onFinished();
@@ -1340,8 +1394,8 @@
                 if (!availableVoices.length) return;
                 const isMale = persona === 'jarvis' || persona === 'argon';
                 const pattern = isMale
-                    ? /jorge|alonso|raul|pablo|alvaro|tomas|diego|carlos|male/i
-                    : /dalia|sabina|paulina|monica|helena|laura|elena|sofia|camila|google español/i;
+                    ? /alex.*peru|jorge|alonso|raul|pablo|alvaro|tomas|diego|carlos|male/i
+                    : /camila.*peru|salome|dalia|paloma|paulina|sabina|monica|helena|laura|elena|sofia|google español/i;
                 const match = availableVoices.find(v => pattern.test(v.name)) || availableVoices[0];
                 if (match) {
                     state.selectedVoiceURI = match.voiceURI;
