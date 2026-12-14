@@ -5,23 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>Mandy · Lifextreme Voice — Asistente de Voz en Vivo</title>
     <meta name="description" content="Conversa en vivo por voz con Mandy, Astra, Fable y Argon en Lifextreme." />
-    <meta name="theme-color" content="#050816" />
+    <meta name="theme-color" content="#140612" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
         :root {
-            --bg-0: #040712;
-            --bg-1: #0a1026;
-            --surface: rgba(255, 255, 255, 0.06);
-            --surface-strong: rgba(255, 255, 255, 0.11);
-            --border: rgba(255, 255, 255, 0.12);
-            --text: #f3f6ff;
-            --muted: #9aa6c8;
-            --accent-1: #4f8cff;
-            --accent-2: #22d3ee;
-            --accent-3: #8b5cf6;
+            --bg-0: #110510;
+            --bg-1: #1e0a1c;
+            --surface: rgba(255, 192, 224, 0.08);
+            --surface-strong: rgba(255, 192, 224, 0.15);
+            --border: rgba(244, 114, 182, 0.24);
+            --text: #fff5fa;
+            --muted: #e2b8cf;
+            --accent-1: #f472b6;
+            --accent-2: #ec4899;
+            --accent-3: #fb7185;
             --danger: #ef4444;
         }
 
@@ -42,39 +42,39 @@
             user-select: none;
         }
 
-        /* Fondo ambiental tipo Gemini Live */
+        /* Fondo ambiental rosado elegante */
         .ambient-bg {
             position: fixed;
             inset: 0;
             pointer-events: none;
             z-index: 0;
             background:
-                radial-gradient(circle at 50% 42%, rgba(79, 140, 255, 0.22), transparent 55%),
-                radial-gradient(circle at 20% 85%, rgba(139, 92, 246, 0.16), transparent 45%),
-                radial-gradient(circle at 80% 15%, rgba(34, 211, 238, 0.14), transparent 45%),
-                linear-gradient(180deg, #040712 0%, #080d20 100%);
+                radial-gradient(circle at 50% 42%, rgba(244, 114, 182, 0.26), transparent 56%),
+                radial-gradient(circle at 20% 85%, rgba(236, 72, 153, 0.20), transparent 46%),
+                radial-gradient(circle at 80% 15%, rgba(251, 113, 133, 0.18), transparent 46%),
+                linear-gradient(180deg, #110510 0%, #1d091c 100%);
             transition: filter 0.6s ease, opacity 0.6s ease;
         }
 
         body[data-state="listening"] .ambient-bg {
             background:
-                radial-gradient(circle at 50% 44%, rgba(34, 211, 238, 0.30), transparent 56%),
-                radial-gradient(circle at 25% 80%, rgba(16, 185, 129, 0.18), transparent 45%),
-                linear-gradient(180deg, #030a14 0%, #071426 100%);
+                radial-gradient(circle at 50% 44%, rgba(244, 114, 182, 0.38), transparent 58%),
+                radial-gradient(circle at 25% 80%, rgba(251, 113, 133, 0.24), transparent 46%),
+                linear-gradient(180deg, #160615 0%, #260a22 100%);
         }
 
         body[data-state="thinking"] .ambient-bg {
             background:
-                radial-gradient(circle at 50% 44%, rgba(139, 92, 246, 0.30), transparent 56%),
-                radial-gradient(circle at 75% 75%, rgba(236, 72, 153, 0.16), transparent 45%),
-                linear-gradient(180deg, #090616 0%, #100b26 100%);
+                radial-gradient(circle at 50% 44%, rgba(217, 70, 239, 0.34), transparent 56%),
+                radial-gradient(circle at 75% 75%, rgba(244, 114, 182, 0.22), transparent 45%),
+                linear-gradient(180deg, #140618 0%, #220929 100%);
         }
 
         body[data-state="speaking"] .ambient-bg {
             background:
-                radial-gradient(circle at 50% 44%, rgba(79, 140, 255, 0.32), transparent 58%),
-                radial-gradient(circle at 50% 85%, rgba(34, 211, 238, 0.22), transparent 50%),
-                linear-gradient(180deg, #04091a 0%, #091533 100%);
+                radial-gradient(circle at 50% 44%, rgba(236, 72, 153, 0.38), transparent 58%),
+                radial-gradient(circle at 50% 85%, rgba(244, 114, 182, 0.26), transparent 50%),
+                linear-gradient(180deg, #150514 0%, #270b24 100%);
         }
 
         .app {
@@ -111,8 +111,8 @@
             width: 10px;
             height: 10px;
             border-radius: 999px;
-            background: linear-gradient(135deg, #22d3ee, #4f8cff);
-            box-shadow: 0 0 14px rgba(34, 211, 238, 0.8);
+            background: linear-gradient(135deg, #f472b6, #ec4899);
+            box-shadow: 0 0 14px rgba(244, 114, 182, 0.85);
         }
 
         .brand-title {
@@ -187,9 +187,9 @@
 
         .persona-pill.active {
             color: #fff;
-            background: linear-gradient(135deg, rgba(79, 140, 255, 0.35), rgba(34, 211, 238, 0.25));
-            border-color: rgba(110, 175, 255, 0.65);
-            box-shadow: 0 0 18px rgba(79, 140, 255, 0.28);
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.45), rgba(244, 114, 182, 0.32));
+            border-color: rgba(249, 168, 212, 0.78);
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.38);
         }
 
         /* Centro: Orbe + Subtítulos */
@@ -206,8 +206,8 @@
 
         .orb-wrap {
             position: relative;
-            width: min(290px, 64vw);
-            height: min(290px, 64vw);
+            width: min(300px, 68vw);
+            height: min(300px, 68vw);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -216,9 +216,45 @@
         }
 
         #orbCanvas {
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
             display: block;
+            pointer-events: none;
+        }
+
+        .mandy-avatar {
+            position: relative;
+            z-index: 2;
+            width: 68%;
+            height: 68%;
+            border-radius: 999px;
+            object-fit: cover;
+            object-position: center 20%;
+            border: 3px solid rgba(249, 168, 212, 0.85);
+            box-shadow:
+                0 0 36px rgba(236, 72, 153, 0.52),
+                0 12px 32px rgba(0, 0, 0, 0.55);
+            transition: transform 0.25s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            background: #1a0818;
+        }
+
+        body[data-state="listening"] .mandy-avatar {
+            transform: scale(1.04);
+            border-color: #fbcfe8;
+            box-shadow: 0 0 48px rgba(244, 114, 182, 0.78), 0 12px 36px rgba(0, 0, 0, 0.55);
+        }
+
+        body[data-state="speaking"] .mandy-avatar {
+            animation: mandyPulse 1.4s ease-in-out infinite;
+            border-color: #f472b6;
+            box-shadow: 0 0 52px rgba(236, 72, 153, 0.82), 0 12px 36px rgba(0, 0, 0, 0.55);
+        }
+
+        @keyframes mandyPulse {
+            0%, 100% { transform: scale(1.0); }
+            50% { transform: scale(1.045); }
         }
 
         .status-badge {
@@ -245,16 +281,16 @@
         }
 
         body[data-state="listening"] .status-dot {
-            background: #22d3ee;
-            box-shadow: 0 0 12px #22d3ee;
+            background: #f472b6;
+            box-shadow: 0 0 12px #f472b6;
         }
         body[data-state="thinking"] .status-dot {
-            background: #a78bfa;
-            box-shadow: 0 0 12px #a78bfa;
+            background: #e879f9;
+            box-shadow: 0 0 12px #e879f9;
         }
         body[data-state="speaking"] .status-dot {
-            background: #4f8cff;
-            box-shadow: 0 0 12px #4f8cff;
+            background: #ec4899;
+            box-shadow: 0 0 12px #ec4899;
         }
 
         .caption-box {
@@ -274,7 +310,7 @@
 
         .caption-user {
             font-size: 15px;
-            color: #93c5fd;
+            color: #fbcfe8;
             font-style: italic;
             line-height: 1.4;
         }
@@ -327,13 +363,13 @@
             height: 76px;
             border-radius: 999px;
             border: none;
-            background: linear-gradient(135deg, #4f8cff, #22d3ee);
-            color: #041024;
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            color: #ffffff;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            box-shadow: 0 10px 34px rgba(56, 189, 248, 0.38);
+            box-shadow: 0 10px 34px rgba(236, 72, 153, 0.48);
             transition: transform 0.18s ease, box-shadow 0.25s ease, background 0.25s ease;
         }
 
@@ -580,6 +616,7 @@
 
             <div class="orb-wrap" id="orbTrigger" title="Toca para hablar o interrumpir">
                 <canvas id="orbCanvas" width="420" height="420"></canvas>
+                <img class="mandy-avatar" id="mandyAvatar" src="/assets/images/mandy-avatar.jpg" alt="Mandy — Asistente de Voz de Lifextreme" />
             </div>
 
             <div class="caption-box">
@@ -730,10 +767,10 @@
             let smoothLevel = 0;
 
             function getOrbColors() {
-                if (state.mode === 'listening') return ['#22d3ee', '#10b981', '#38bdf8'];
-                if (state.mode === 'thinking') return ['#a855f7', '#6366f1', '#ec4899'];
-                if (state.mode === 'speaking') return ['#3b82f6', '#22d3ee', '#818cf8'];
-                return ['#4f8cff', '#22d3ee', '#6366f1'];
+                if (state.mode === 'listening') return ['#f472b6', '#fb7185', '#fbcfe8'];
+                if (state.mode === 'thinking') return ['#e879f9', '#ec4899', '#c084fc'];
+                if (state.mode === 'speaking') return ['#ec4899', '#f472b6', '#fda4af'];
+                return ['#f472b6', '#ec4899', '#fb7185'];
             }
 
             function drawOrb() {
