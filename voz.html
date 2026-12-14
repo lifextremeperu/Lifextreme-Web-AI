@@ -551,6 +551,9 @@
                     </span>
                 </a>
                 <div class="header-actions">
+                    <a class="persona-pill" href="/" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;" title="Abrir www.lifextreme.com.pe para ver cambios en tiempo real">
+                        <span>Ver Web ↗</span>
+                    </a>
                     <button class="icon-btn" id="btnClear" title="Nueva conversación" aria-label="Nueva conversación">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
                     </button>
@@ -1138,8 +1141,8 @@
                     appendChat('user', transcript);
                     state.history.push({ role: 'user', content: transcript });
                     state.history.push({ role: 'assistant', content: reply });
-                    els.captionAi.textContent = reply;
-                    appendChat('assistant', reply);
+                    els.captionAi.textContent = data.live_action ? `⚡ ${data.live_action} — ${reply}` : reply;
+                    appendChat('assistant', data.live_action ? `⚡ [${data.live_action}] ${reply}` : reply);
 
                     speakText(reply, () => {
                         if (state.liveSession && state.continuousLive) {
@@ -1214,6 +1217,9 @@
                             throw new Error(data.error || 'No se pudo conectar con la IA');
                         }
                         reply = data.reply;
+                        if (data.live_action) {
+                            els.statusText.textContent = `⚡ ${data.live_action}`;
+                        }
                     }
 
                     state.history.push({ role: 'user', content: msg });

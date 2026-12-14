@@ -6,6 +6,179 @@
 
 import fs from 'fs';
 import path from 'path';
+import { createClient } from '@supabase/supabase-js';
+
+// ==============================================================================
+// JARVIS LIVE WEB CONTROL — Estado en tiempo real de www.lifextreme.com.pe
+// Persistido en Supabase Storage (sin requerir migraciones SQL ni nuevas funciones)
+// ==============================================================================
+const DEFAULT_LIVE_THEME = {
+    active: false,
+    colorName: '',
+    primary: '',
+    secondary: '',
+    bgTint: '',
+    surfaceMode: '', // '' | 'dark' | 'light'
+    bannerText: '',
+    heroTitle: '',
+    updatedAt: 0
+};
+
+const LIVE_COLOR_MAP = [
+    { keys: ['rojo', 'volcan', 'carmesi', 'red'], name: 'Rojo Volcán', primary: '#dc2626', secondary: '#f97316', bgTint: 'rgba(220, 38, 38, 0.14)' },
+    { keys: ['azul', 'oceano', 'marino', 'blue'], name: 'Azul Eléctrico', primary: '#2563eb', secondary: '#06b6d4', bgTint: 'rgba(37, 99, 235, 0.14)' },
+    { keys: ['verde', 'esmeralda', 'selva', 'green'], name: 'Verde Esmeralda', primary: '#059669', secondary: '#10b981', bgTint: 'rgba(5, 150, 105, 0.14)' },
+    { keys: ['dorado', 'oro', 'amarillo', 'gold', 'inca'], name: 'Dorado Inca', primary: '#d97706', secondary: '#f59e0b', bgTint: 'rgba(217, 119, 6, 0.15)' },
+    { keys: ['morado', 'violeta', 'purpura', 'purple'], name: 'Violeta Cósmico', primary: '#7c3aed', secondary: '#a855f7', bgTint: 'rgba(124, 58, 237, 0.15)' },
+    { keys: ['naranja', 'fuego', 'orange'], name: 'Naranja Aventura', primary: '#ea580c', secondary: '#f59e0b', bgTint: 'rgba(234, 88, 12, 0.15)' },
+    { keys: ['rosa', 'fucsia', 'magenta', 'pink'], name: 'Rosa Neón', primary: '#db2777', secondary: '#ec4899', bgTint: 'rgba(219, 39, 119, 0.15)' },
+    { keys: ['turquesa', 'cian', 'celeste', 'cyan'], name: 'Turquesa Glaciar', primary: '#0891b2', secondary: '#22d3ee', bgTint: 'rgba(8, 145, 178, 0.15)' },
+    { keys: ['negro', 'oscuro', 'dark', 'noche'], name: 'Modo Oscuro Ejecutivo', primary: '#38bdf8', secondary: '#6366f1', bgTint: 'rgba(15, 23, 42, 0.92)', surfaceMode: 'dark' },
+    { keys: ['blanco', 'claro', 'light', 'dia'], name: 'Modo Claro Minimal', primary: '#0f766e', secondary: '#2563eb', bgTint: 'rgba(248, 250, 252, 0.95)', surfaceMode: 'light' }
+];
+
+function getLiveSupabase() {
+    const url = (process.env.SUPABASE_URL || '').trim();
+    const key = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+    if (!url || !key) return null;
+    return createClient(url, key);
+}
+
+async function readLiveTheme() {
+    const supabase = getLiveSupabase();
+    if (supabase) {
+        for (const bucket of ['jarvis-live', 'payment-proofs']) {
+            try {
+                const { data, error } = await supabase.storage.from(bucket).download('live/theme.json');
+                if (!error && data) {
+                    const txt = await data.text();
+                    const parsed = JSON.parse(txt);
+                    globalThis.__JARVIS_LIVE_THEME__ = parsed;
+                    return parsed;
+                }
+            } catch (_) {}
+        }
+    }
+    return globalThis.__JARVIS_LIVE_THEME__ || { ...DEFAULT_LIVE_THEME };
+}
+
+async function writeLiveTheme(theme) {
+    const next = { ...DEFAULT_LIVE_THEME, ...theme, updatedAt: Date.now() };
+    globalThis.__JARVIS_LIVE_THEME__ = next;
+    const supabase = getLiveSupabase();
+    if (!supabase) return { ok: true, storage: 'memory', theme: next };
+
+    const payload = Buffer.from(JSON.stringify(next), 'utf8');
+    // Intentar bucket dedicado jarvis-live primero (creándolo si no existe)
+    try {
+        await supabase.storage.createBucket('jarvis-live', { public: false }).catch(() => {});
+        const { error } = await supabase.storage.from('jarvis-live').upload('live/theme.json', payload, {
+            contentType: 'application/json',
+            upsert: true
+        });
+        if (!error) return { ok: true, storage: 'supabase:jarvis-live', theme: next };
+    } catch (_) {}
+
+    // Respaldo en bucket existente payment-proofs
+    try {
+        const { error } = await supabase.storage.from('payment-proofs').upload('live/theme.json', payload, {
+            contentType: 'application/json',
+            upsert: true
+        });
+        if (!error) return { ok: true, storage: 'supabase:payment-proofs', theme: next };
+    } catch (_) {}
+
+    return { ok: true, storage: 'memory', theme: next };
+}
+
+function parseJarvisLiveCommand(rawText, currentTheme) {
+    const q = normText(rawText);
+    const cur = { ...DEFAULT_LIVE_THEME, ...(currentTheme || {}) };
+
+    // 1. Restaurar / resetear web al estado original
+    if (/(restaura|resetea|reinicia|vuelve|regresa|devuelve).*(original|normal|defecto|web|color|colores|pagina)|quitar cambios/.test(q)) {
+        return {
+            matched: true,
+            label: 'Diseño original restaurado',
+            theme: { ...DEFAULT_LIVE_THEME, active: false },
+            reply: 'Listo, restauré la web de Lifextreme a su diseño y colores originales en tiempo real.'
+        };
+    }
+
+    // 2. Quitar banner / anuncio
+    if (/(quita|borra|elimina|oculta|saca).*(banner|anuncio|barra|aviso|mensaje)/.test(q)) {
+        const next = { ...cur, bannerText: '', active: Boolean(cur.primary || cur.heroTitle || cur.surfaceMode) };
+        return {
+            matched: true,
+            label: 'Banner eliminado',
+            theme: next,
+            reply: 'Listo, quité el banner superior de la web de Lifextreme.'
+        };
+    }
+
+    // 3. Poner banner / anuncio en vivo
+    const bannerMatch = String(rawText || '').match(/(?:pon|coloca|agrega|muestra|cambia|crea)\s+(?:un\s+|el\s+)?(?:banner|anuncio|aviso|barra)(?:\s+arriba|\s+en\s+la\s+web)?\s*(?:que\s+diga|con\s+el\s+texto|diciendo|:)\s*["“]?(.+?)["”]?$/i);
+    if (bannerMatch && bannerMatch[1]) {
+        const bText = bannerMatch[1].trim().slice(0, 140);
+        const next = { ...cur, active: true, bannerText: bText };
+        return {
+            matched: true,
+            label: `Banner: ${bText}`,
+            theme: next,
+            reply: `Listo, publiqué en vivo en la web de Lifextreme el banner que dice: ${bText}.`
+        };
+    }
+
+    // 4. Cambiar título principal (Hero) en vivo
+    const titleMatch = String(rawText || '').match(/(?:cambia|pon|actualiza|modifica)\s+(?:el\s+)?(?:titulo|titular|encabezado)(?:\s+principal|\s+de\s+la\s+web)?\s*(?:a|por|que\s+diga|:)\s*["“]?(.+?)["”]?$/i);
+    if (titleMatch && titleMatch[1]) {
+        const hText = titleMatch[1].trim().slice(0, 110);
+        const next = { ...cur, active: true, heroTitle: hText };
+        return {
+            matched: true,
+            label: `Título: ${hText}`,
+            theme: next,
+            reply: `Listo, cambié el título principal de la web de Lifextreme en tiempo real a: ${hText}.`
+        };
+    }
+
+    // 5. Cambiar color / tema de la web
+    const asksWebColor = /(cambia|pon|modifica|pinta|actualiza|cambiemos|ponle|haz|vuelve|quiero).*(color|tema|fondo|web|pagina|sitio|modo)/.test(q)
+        || /(color|tema|fondo)\s+(de\s+la\s+web|de\s+lifextreme|del\s+sitio)/.test(q);
+    if (asksWebColor) {
+        const hexMatch = String(rawText || '').match(/#([0-9a-fA-F]{6})\b/);
+        if (hexMatch) {
+            const hex = `#${hexMatch[1]}`;
+            const next = { ...cur, active: true, colorName: hex, primary: hex, secondary: hex, bgTint: `${hex}22` };
+            return {
+                matched: true,
+                label: `Color ${hex}`,
+                theme: next,
+                reply: `Listo, cambié el color de la web de Lifextreme a ${hex} en tiempo real.`
+            };
+        }
+        const foundColor = LIVE_COLOR_MAP.find(c => c.keys.some(k => q.includes(k)));
+        if (foundColor) {
+            const next = {
+                ...cur,
+                active: true,
+                colorName: foundColor.name,
+                primary: foundColor.primary,
+                secondary: foundColor.secondary,
+                bgTint: foundColor.bgTint,
+                surfaceMode: foundColor.surfaceMode || ''
+            };
+            return {
+                matched: true,
+                label: `Color: ${foundColor.name}`,
+                theme: next,
+                reply: `Listo, cambié el color de la web de Lifextreme a ${foundColor.name} en tiempo real. Mira tu página ahora mismo.`
+            };
+        }
+    }
+
+    return { matched: false };
+}
 
 // Cargar catálogo oficial sincronizado desde js/data.js
 let WEB_CATALOG = { tours: [], events: [], parks: [], guides: [], equips: [] };
@@ -924,22 +1097,45 @@ function buildGenerativeUiPayload(message, history, replyText, tripState = {}) {
 
 export default async function handler(req, res) {
     res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
     if (req.method === 'OPTIONS') {
         return res.status(200).end();
     }
+
+    // GET /api/max-chat?action=get_live_theme (usado por index.html cada 2.5s)
+    if (req.method === 'GET') {
+        const qAction = String((req.query && req.query.action) || '');
+        if (qAction === 'get_live_theme') {
+            res.setHeader('Cache-Control', 'no-store, max-age=0');
+            const theme = await readLiveTheme();
+            return res.status(200).json({ ok: true, theme });
+        }
+        return res.status(405).json({ error: 'Method Not Allowed' });
+    }
+
     if (req.method !== 'POST') {
         return res.status(405).json({ error: 'Method Not Allowed' });
     }
 
     try {
-        const { action = '', booking = null, message = '', history = [], profile = {}, tripState = {}, persona = 'jarvis' } = req.body || {};
+        const { action = '', booking = null, message = '', history = [], profile = {}, tripState = {}, persona = 'jarvis', theme: incomingTheme = null } = req.body || {};
         const groqKey = (process.env.GROQ_API_KEY || '').trim();
         const groqModel = (process.env.GROQ_MODEL || 'openai/gpt-oss-120b').trim();
         const geminiKey = (process.env.GEMINI_API_KEY || '').trim();
         const qdrantTunnelUrl = (process.env.QDRANT_TUNNEL_URL || 'https://max.lifextreme.store').replace(/\/$/, '');
+
+        // 00. LECTURA / ESCRITURA DIRECTA DEL TEMA EN VIVO
+        if (action === 'get_live_theme') {
+            res.setHeader('Cache-Control', 'no-store, max-age=0');
+            const theme = await readLiveTheme();
+            return res.status(200).json({ ok: true, theme });
+        }
+        if (action === 'set_live_theme' && incomingTheme) {
+            const saved = await writeLiveTheme(incomingTheme);
+            return res.status(200).json(saved);
+        }
 
         // 0. MODO VOZ EN VIVO (/voz — Lifextreme Voice: Jarvis, Astra, Fable, Argon)
         // Soporta tanto texto ('voice_chat') como audio grabado universal ('voice_audio' vía Groq Whisper)
@@ -985,6 +1181,22 @@ export default async function handler(req, res) {
 
             if (!voiceMsg) return res.status(400).json({ error: 'Mensaje vacío' });
 
+            // Detectar comandos de control en vivo sobre www.lifextreme.com.pe (color, banner, título, restaurar)
+            const currentLive = await readLiveTheme();
+            const liveCmd = parseJarvisLiveCommand(voiceMsg, currentLive);
+            if (liveCmd.matched) {
+                const saved = await writeLiveTheme(liveCmd.theme);
+                return res.status(200).json({
+                    transcript: transcript || voiceMsg,
+                    reply: liveCmd.reply,
+                    provider: 'jarvis_live_control',
+                    model: saved.storage,
+                    persona: String(persona || 'jarvis').toLowerCase(),
+                    live_action: liveCmd.label,
+                    live_theme: saved.theme
+                });
+            }
+
             const VOICE_PROMPTS = {
                 jarvis: 'Eres Jarvis, el asistente de voz ejecutivo de Lifextreme (www.lifextreme.com.pe). Responde en español natural, directo y cálido en máximo 2 a 4 oraciones claras para ser leídas en voz alta. Sin Markdown, sin asteriscos ni listas con símbolos.',
                 astra: 'Eres Astra, Directora de Estrategia y Negocios de Lifextreme. Responde en español ejecutivo, claro y accionable en máximo 3 a 4 oraciones enfocadas en decisiones, prioridades y ROI. Sin Markdown ni asteriscos porque se lee en voz alta.',
@@ -992,7 +1204,33 @@ export default async function handler(req, res) {
                 argon: 'Eres Argon, Director de Tecnología, IA y Sistemas de Lifextreme. Responde en español técnico pero claro y práctico en máximo 3 a 4 oraciones sobre arquitectura y automatización. Sin Markdown, código ni asteriscos porque se lee en voz alta.'
             };
             const pKey = String(persona || 'jarvis').toLowerCase();
-            const sysVoice = VOICE_PROMPTS[pKey] || VOICE_PROMPTS.jarvis;
+            let sysVoice = VOICE_PROMPTS[pKey] || VOICE_PROMPTS.jarvis;
+
+            // Inyectar contexto real de Qdrant RAG (si el túnel está activo) + Catálogo Oficial Lifextreme
+            const ragSnippets = [];
+            if (qdrantTunnelUrl) {
+                try {
+                    const qRes = await fetchWithTimeout(`${qdrantTunnelUrl}/webhook/lifextreme`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ message: voiceMsg, history: Array.isArray(history) ? history.slice(-6) : [], profile })
+                    }, 3500);
+                    if (qRes.ok) {
+                        const qData = await qRes.json();
+                        const qTxt = String(qData?.mensaje || qData?.reply || '').trim();
+                        if (qTxt && !qTxt.includes('Disculpa, estoy teniendo un problema')) {
+                            ragSnippets.push(`INFORMACIÓN VERIFICADA DEL CEREBRO VECTORIAL QDRANT:\n${qTxt.slice(0, 1400)}`);
+                        }
+                    }
+                } catch (_) {}
+            }
+            const catalogCtx = searchWebCatalogForPrompt(voiceMsg);
+            if (catalogCtx) {
+                ragSnippets.push(catalogCtx.slice(0, 1800));
+            }
+            if (ragSnippets.length) {
+                sysVoice += `\n\nUSA ESTA BASE DE CONOCIMIENTO REAL DE LIFEXTREME (QDRANT + CATÁLOGO) PARA RESPONDER CON DATOS EXACTOS, RESUMIDOS EN VOZ NATURAL SIN MARKDOWN:\n${ragSnippets.join('\n\n')}`;
+            }
             const cleanSpeech = (txt) => String(txt || '')
                 .replace(/```[\s\S]*?```/g, ' ')
                 .replace(/`([^`]+)`/g, '$1')
