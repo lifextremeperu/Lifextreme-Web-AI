@@ -227,15 +227,16 @@
         .mandy-avatar {
             position: relative;
             z-index: 2;
-            width: 68%;
-            height: 68%;
+            width: 86%;
+            height: 86%;
             border-radius: 999px;
             object-fit: cover;
-            object-position: center 20%;
-            border: 3px solid rgba(249, 168, 212, 0.85);
+            object-position: center 18%;
+            border: 4px solid #f472b6;
             box-shadow:
-                0 0 36px rgba(236, 72, 153, 0.52),
-                0 12px 32px rgba(0, 0, 0, 0.55);
+                0 0 0 8px rgba(244, 114, 182, 0.16),
+                0 0 42px rgba(236, 72, 153, 0.55),
+                0 14px 36px rgba(0, 0, 0, 0.6);
             transition: transform 0.25s ease, border-color 0.3s ease, box-shadow 0.3s ease;
             background: #1a0818;
         }
@@ -616,7 +617,7 @@
 
             <div class="orb-wrap" id="orbTrigger" title="Toca para hablar o interrumpir">
                 <canvas id="orbCanvas" width="420" height="420"></canvas>
-                <img class="mandy-avatar" id="mandyAvatar" src="/assets/images/mandy-avatar.jpg" alt="Mandy — Asistente de Voz de Lifextreme" />
+                <img class="mandy-avatar" id="mandyAvatar" src="/assets/images/mandy-avatar.jpg?v=3" alt="Mandy — Asistente de Voz de Lifextreme" />
             </div>
 
             <div class="caption-box">
@@ -789,59 +790,19 @@
                 ctx.clearRect(0, 0, w, h);
 
                 const [c1, c2, c3] = getOrbColors();
-                const baseR = 92 + smoothLevel * 34;
-
-                // Halo exterior
-                const glow = ctx.createRadialGradient(cx, cy, baseR * 0.3, cx, cy, baseR * 1.9);
-                glow.addColorStop(0, c1 + '66');
-                glow.addColorStop(0.5, c2 + '28');
-                glow.addColorStop(1, 'transparent');
-                ctx.fillStyle = glow;
-                ctx.beginPath();
-                ctx.arc(cx, cy, baseR * 1.9, 0, Math.PI * 2);
-                ctx.fill();
-
-                // 3 ondas orgánicas superpuestas
-                const layers = [
-                    { color: c1, alpha: 0.72, amp: 8 + smoothLevel * 22, freq: 3, speed: 1.0, phase: 0 },
-                    { color: c2, alpha: 0.58, amp: 10 + smoothLevel * 26, freq: 4, speed: -1.25, phase: 2.1 },
-                    { color: c3, alpha: 0.45, amp: 7 + smoothLevel * 18, freq: 5, speed: 1.6, phase: 4.2 }
-                ];
-
-                layers.forEach((layer) => {
+                // Anillos finos de ondas de voz rosadas alrededor del avatar (sin plasma)
+                const ringBase = 176 + smoothLevel * 18;
+                [0, 1].forEach((idx) => {
                     ctx.save();
                     ctx.beginPath();
-                    const steps = 96;
-                    for (let i = 0; i <= steps; i++) {
-                        const angle = (i / steps) * Math.PI * 2;
-                        const wave =
-                            Math.sin(angle * layer.freq + t * layer.speed + layer.phase) * layer.amp +
-                            Math.cos(angle * (layer.freq - 1) - t * layer.speed * 0.8) * (layer.amp * 0.45);
-                        const r = baseR + wave;
-                        const x = cx + Math.cos(angle) * r;
-                        const y = cy + Math.sin(angle) * r;
-                        if (i === 0) ctx.moveTo(x, y);
-                        else ctx.lineTo(x, y);
-                    }
-                    ctx.closePath();
-                    const grad = ctx.createLinearGradient(cx - baseR, cy - baseR, cx + baseR, cy + baseR);
-                    grad.addColorStop(0, layer.color);
-                    grad.addColorStop(1, c2);
-                    ctx.globalAlpha = layer.alpha;
-                    ctx.fillStyle = grad;
-                    ctx.fill();
+                    const r = ringBase + idx * 14 + Math.sin(t * 2 + idx * 1.7) * (4 + smoothLevel * 8);
+                    ctx.arc(cx, cy, Math.min(206, r), 0, Math.PI * 2);
+                    ctx.strokeStyle = idx === 0 ? c1 : c2;
+                    ctx.lineWidth = idx === 0 ? 3 : 1.5;
+                    ctx.globalAlpha = idx === 0 ? (0.45 + smoothLevel * 0.45) : (0.25 + smoothLevel * 0.3);
+                    ctx.stroke();
                     ctx.restore();
                 });
-
-                // Núcleo luminoso interior
-                const core = ctx.createRadialGradient(cx - 18, cy - 22, 8, cx, cy, baseR * 0.82);
-                core.addColorStop(0, 'rgba(255,255,255,0.92)');
-                core.addColorStop(0.35, c2 + 'cc');
-                core.addColorStop(1, c1 + '15');
-                ctx.fillStyle = core;
-                ctx.beginPath();
-                ctx.arc(cx, cy, baseR * 0.82, 0, Math.PI * 2);
-                ctx.fill();
 
                 requestAnimationFrame(drawOrb);
             }
