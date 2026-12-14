@@ -91,6 +91,94 @@ async function writeLiveTheme(theme) {
     return { ok: true, storage: 'memory', theme: next };
 }
 
+const LIFEXTREME_STACK_BRIEF = `ARQUITECTURA Y ECOSISTEMA REAL DE LIFEXTREME (CONOCIMIENTO OBLIGATORIO):
+- Web Producción: https://www.lifextreme.com.pe (desplegada en Vercel Hobby, límite estricto de 12 serverless functions en api/; sitio estático HTML + Tailwind v4 + APIs Node).
+- Repositorio GitHub: lifextremeperu/Lifextreme-Web-AI (rama main).
+- Interfaz de Voz: /voz (Mandy CEO PhD + Jarvis Socio Crítico + Astra Estrategia + Fable Creatividad + Argon Tecnología) con Groq Whisper STT, Groq LLM y servidor local de voz neuronal peruana (D:\\MandyVoice, es-PE-CamilaNeural).
+- Control en Vivo: js/jarvis-live-theme.js permite cambiar colores, banners y título de www.lifextreme.com.pe en tiempo real por voz.
+- Cerebro RAG Qdrant: colecciones Lifextreme_Knowledge y lifextreme (19 regiones del Perú, expedientes de aventura, guías GERCETUR, normativas, investigaciones, tours y equipamiento). Actualmente Qdrant local (puerto 6333) y túnel max.lifextreme.store se encienden bajo demanda en la laptop del fundador.
+- Mensajería y Operaciones activas en Vercel: Telegram Bot conectado (TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID), Correo Zoho/Resend, Groq LPU (openai/gpt-oss-120b + whisper-large-v3-turbo).
+- Automatización e IA Local: OpenJarvis instalado en D:\\OpenJarvis con Ollama (phi3:latest y nomic-embed-text en RTX 3050 4GB VRAM) y n8n listo para flujos operativos.
+- Líneas de negocio actuales: 1) Turismo de aventura de alta montaña/selva/costa en Perú + alquiler de equipamiento; 2) Nueva línea estratégica B2B: cursos, talleres, diplomados (ej. Colegios Profesionales) e implementación llave en mano de IA operativa para empresas y PYMES.
+- REGLA DE SEGURIDAD NIVEL ROJO: Prohibido borrar Qdrant, GitHub, Vercel, Supabase o archivos críticos bajo cualquier circunstancia.`;
+
+async function fetchLiveStackTelemetry(voiceMsg, qdrantTunnelUrl) {
+    const q = normText(voiceMsg);
+    const blocks = [];
+
+    // 1. GitHub commits en vivo cuando se habla de código, repo, github, deploy, vercel o cambios
+    if (/(github|repo|repositorio|commit|cambios|codigo|vercel|deploy|produccion|stack|sistema|arquitectura)/.test(q)) {
+        try {
+            const ghHeaders = { 'Accept': 'application/vnd.github+json', 'User-Agent': 'Lifextreme-Mandy-Voice' };
+            const ghToken = (process.env.GITHUB_TOKEN || '').trim();
+            if (ghToken) ghHeaders['Authorization'] = `Bearer ${ghToken}`;
+            const ghRes = await fetchWithTimeout('https://api.github.com/repos/lifextremeperu/Lifextreme-Web-AI/commits?per_page=5', { headers: ghHeaders }, 4000);
+            if (ghRes.ok) {
+                const commits = await ghRes.json();
+                if (Array.isArray(commits) && commits.length) {
+                    const summary = commits.map(c => `- ${String(c.sha || '').slice(0, 7)}: ${String(c.commit?.message || '').split('\n')[0]}`).join('\n');
+                    blocks.push(`ÚLTIMOS COMMITS REALES EN GITHUB (lifextremeperu/Lifextreme-Web-AI):\n${summary}`);
+                }
+            } else {
+                blocks.push(`ESTADO GITHUB: Repositorio privado o sin GITHUB_TOKEN en Vercel (status ${ghRes.status}).`);
+            }
+        } catch (_) {}
+    }
+
+    // 2. Qdrant Cloud directo si QDRANT_URL está configurado en Vercel
+    const qdrantCloudUrl = (process.env.QDRANT_URL || '').trim().replace(/\/$/, '');
+    const qdrantApiKey = (process.env.QDRANT_API_KEY || '').trim();
+    if (qdrantCloudUrl) {
+        try {
+            const qh = { 'Content-Type': 'application/json' };
+            if (qdrantApiKey) qh['api-key'] = qdrantApiKey;
+            const colRes = await fetchWithTimeout(`${qdrantCloudUrl}/collections`, { headers: qh }, 3000);
+            if (colRes.ok) {
+                const colData = await colRes.json();
+                const cols = (colData?.result?.collections || []).map(c => c.name).join(', ');
+                if (cols) blocks.push(`QDRANT CLOUD CONECTADO (colecciones activas): ${cols}`);
+            }
+        } catch (_) {}
+    } else if (qdrantTunnelUrl && /(qdrant|rag|cerebro|vector|base de conocimiento|expediente|turismo|tour|precio|cusco|huaraz)/.test(q)) {
+        try {
+            const qRes = await fetchWithTimeout(`${qdrantTunnelUrl}/webhook/lifextreme`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: voiceMsg, history: [] })
+            }, 3500);
+            if (qRes.ok) {
+                const qData = await qRes.json();
+                const qTxt = String(qData?.mensaje || qData?.reply || '').trim();
+                if (qTxt && !qTxt.includes('Disculpa, estoy teniendo un problema')) {
+                    blocks.push(`RESPUESTA EN VIVO DEL CEREBRO QDRANT:\n${qTxt.slice(0, 1400)}`);
+                }
+            } else {
+                blocks.push('ESTADO QDRANT: El túnel local max.lifextreme.store está apagado en este momento; responde usando el catálogo oficial sincronizado y sugiere encender Qdrant o configurar QDRANT_URL en Vercel.');
+            }
+        } catch (_) {
+            blocks.push('ESTADO QDRANT: El túnel local max.lifextreme.store está apagado ahora mismo (puerto 6333 local apagado). Menciona con transparencia si falta un documento específico de Qdrant.');
+        }
+    }
+
+    return blocks.join('\n\n');
+}
+
+async function sendTelegramExecutiveNote(text) {
+    const token = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
+    const chatId = (process.env.TELEGRAM_CHAT_ID || '').trim();
+    if (!token || !chatId) return false;
+    try {
+        const res = await fetchWithTimeout(`https://api.telegram.org/bot${token}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: chatId, text: `🎙️ Lifextreme Voice:\n${text}` })
+        }, 5000);
+        return res.ok;
+    } catch (_) {
+        return false;
+    }
+}
+
 function parseJarvisLiveCommand(rawText, currentTheme) {
     const q = normText(rawText);
     const cur = { ...DEFAULT_LIVE_THEME, ...(currentTheme || {}) };
@@ -1239,32 +1327,33 @@ REGLAS DE PERSONALIDAD Y VOZ (OBLIGATORIAS):
                 argon: 'Eres Argon, Director de Tecnología, IA y Sistemas de Lifextreme. Responde en español técnico pero claro y práctico en máximo 3 a 4 oraciones sobre arquitectura y automatización. Sin Markdown, código ni asteriscos porque se lee en voz alta.'
             };
             const pKey = String(persona || 'mandy').toLowerCase();
-            let sysVoice = VOICE_PROMPTS[pKey] || VOICE_PROMPTS.mandy;
+            let sysVoice = (VOICE_PROMPTS[pKey] || VOICE_PROMPTS.mandy) + '\n\n' + LIFEXTREME_STACK_BRIEF;
 
-            // Inyectar contexto real de Qdrant RAG (si el túnel está activo) + Catálogo Oficial Lifextreme
+            // Comando directo para enviar nota/estrategia a Telegram (ya configurado en Vercel!)
+            if (/(envia|manda|pasame|guarda).*(telegram)/.test(normText(voiceMsg))) {
+                const lastAssistant = Array.isArray(history) ? [...history].reverse().find(h => h.role === 'assistant') : null;
+                const noteToSend = lastAssistant ? `${voiceMsg}\n\nResumen:\n${lastAssistant.content}` : voiceMsg;
+                const sent = await sendTelegramExecutiveNote(noteToSend);
+                if (sent) {
+                    return res.status(200).json({
+                        transcript: transcript || voiceMsg,
+                        reply: 'Listo, acabo de enviar el resumen ejecutivo directamente a tu Telegram.',
+                        provider: 'telegram_live',
+                        model: 'telegram-bot',
+                        persona: pKey,
+                        live_action: 'Enviado a Telegram'
+                    });
+                }
+            }
+
+            // Inyectar telemetría real del stack (GitHub + Qdrant) + Catálogo Oficial Lifextreme
             const ragSnippets = [];
-            if (qdrantTunnelUrl) {
-                try {
-                    const qRes = await fetchWithTimeout(`${qdrantTunnelUrl}/webhook/lifextreme`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ message: voiceMsg, history: Array.isArray(history) ? history.slice(-6) : [], profile })
-                    }, 3500);
-                    if (qRes.ok) {
-                        const qData = await qRes.json();
-                        const qTxt = String(qData?.mensaje || qData?.reply || '').trim();
-                        if (qTxt && !qTxt.includes('Disculpa, estoy teniendo un problema')) {
-                            ragSnippets.push(`INFORMACIÓN VERIFICADA DEL CEREBRO VECTORIAL QDRANT:\n${qTxt.slice(0, 1400)}`);
-                        }
-                    }
-                } catch (_) {}
-            }
+            const liveTelemetry = await fetchLiveStackTelemetry(voiceMsg, qdrantTunnelUrl);
+            if (liveTelemetry) ragSnippets.push(liveTelemetry);
             const catalogCtx = searchWebCatalogForPrompt(voiceMsg);
-            if (catalogCtx) {
-                ragSnippets.push(catalogCtx.slice(0, 1800));
-            }
+            if (catalogCtx) ragSnippets.push(catalogCtx.slice(0, 1800));
             if (ragSnippets.length) {
-                sysVoice += `\n\nUSA ESTA BASE DE CONOCIMIENTO REAL DE LIFEXTREME (QDRANT + CATÁLOGO) PARA RESPONDER CON DATOS EXACTOS, RESUMIDOS EN VOZ NATURAL SIN MARKDOWN:\n${ragSnippets.join('\n\n')}`;
+                sysVoice += `\n\nDATOS REALES EN VIVO DEL ECOSISTEMA LIFEXTREME:\n${ragSnippets.join('\n\n')}`;
             }
             const cleanSpeech = (txt) => String(txt || '')
                 .replace(/```[\s\S]*?```/g, ' ')
