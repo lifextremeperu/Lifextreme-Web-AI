@@ -1570,19 +1570,36 @@
                                 localRagContext
                             })
                         });
-                        const data = await res.json();
+                        const data = await res.json().catch(() => ({}));
                         if (!res.ok || !data.reply) {
-                            throw new Error(data.error || 'No se pudo conectar con la IA');
-                        }
-                        reply = data.reply;
-                        if (data.live_action) {
-                            els.statusText.textContent = `⚡ ${data.live_action}`;
-                        }
-                        if (data.pending_approval) {
-                            showApprovalCard(data.pending_approval);
-                        }
-                        if (data.produce_job) {
-                            runLocalProduceJob(data.produce_job);
+                            // Respaldo automático instantáneo: Cerebro local Ollama + Qdrant 14 colecciones (sin límites de cuota)
+                            const locRes = await fetch('http://127.0.0.1:8020/chat', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                    message: msg,
+                                    persona: state.persona,
+                                    history: state.history.slice(-6),
+                                    rag_context: localRagContext
+                                })
+                            });
+                            const locData = await locRes.json().catch(() => ({}));
+                            if (!locRes.ok || !locData.reply) {
+                                throw new Error(data.error || locData.error || 'No se pudo conectar con la IA');
+                            }
+                            reply = locData.reply;
+                            els.statusText.textContent = '🧠 Cerebro Local Qdrant+Ollama activo';
+                        } else {
+                            reply = data.reply;
+                            if (data.live_action) {
+                                els.statusText.textContent = `⚡ ${data.live_action}`;
+                            }
+                            if (data.pending_approval) {
+                                showApprovalCard(data.pending_approval);
+                            }
+                            if (data.produce_job) {
+                                runLocalProduceJob(data.produce_job);
+                            }
                         }
                     }
 
