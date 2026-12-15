@@ -1396,24 +1396,41 @@ export default async function handler(req, res) {
                 try {
                     const audioBuf = Buffer.from(audioBase64, 'base64');
                     const ext = mimeType.includes('mp4') ? 'm4a' : mimeType.includes('ogg') ? 'ogg' : 'webm';
-                    const form = new FormData();
-                    form.append('file', new Blob([audioBuf], { type: mimeType }), `voice.${ext}`);
-                    form.append('model', 'whisper-large-v3-turbo');
-                    form.append('language', 'es');
-                    form.append('response_format', 'json');
+                    const sttModels = ['whisper-large-v3', 'whisper-large-v3-turbo'];
+                    let lastErrStatus = 502;
+                    let lastErrTxt = '';
+                    let sttOk = false;
 
-                    const sttRes = await fetchWithTimeout('https://api.groq.com/openai/v1/audio/transcriptions', {
-                        method: 'POST',
-                        headers: { 'Authorization': `Bearer ${groqKey}` },
-                        body: form
-                    }, 15000);
+                    for (const sttModel of sttModels) {
+                        const form = new FormData();
+                        form.append('file', new Blob([audioBuf], { type: mimeType }), `voice.${ext}`);
+                        form.append('model', sttModel);
+                        form.append('language', 'es');
+                        form.append('response_format', 'json');
 
-                    if (!sttRes.ok) {
-                        const errTxt = await sttRes.text().catch(() => '');
-                        return res.status(502).json({ error: `Error al transcribir audio (${sttRes.status}): ${errTxt.slice(0, 120)}` });
+                        const sttRes = await fetchWithTimeout('https://api.groq.com/openai/v1/audio/transcriptions', {
+                            method: 'POST',
+                            headers: { 'Authorization': `Bearer ${groqKey}` },
+                            body: form
+                        }, 15000);
+
+                        if (sttRes.ok) {
+                            const sttData = await sttRes.json();
+                            transcript = String(sttData?.text || '').trim();
+                            sttOk = true;
+                            break;
+                        }
+                        lastErrStatus = sttRes.status;
+                        lastErrTxt = await sttRes.text().catch(() => '');
+                        if (sttRes.status !== 429 && sttRes.status !== 503) break;
                     }
-                    const sttData = await sttRes.json();
-                    transcript = String(sttData?.text || '').trim();
+
+                    if (!sttOk) {
+                        return res.status(lastErrStatus === 429 ? 429 : 502).json({
+                            rate_limited: lastErrStatus === 429,
+                            error: `Error al transcribir audio (${lastErrStatus}): ${lastErrTxt.slice(0, 120)}`
+                        });
+                    }
                     voiceMsg = transcript;
                     if (action === 'transcribe_only') {
                         return res.status(200).json({ transcript, empty: !transcript });

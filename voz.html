@@ -1287,9 +1287,61 @@
                 }
             }
 
+            let useBrowserSttFallback = false;
+            let browserRec = null;
+
+            function startBrowserSpeechFallback() {
+                const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+                if (!SR) return false;
+                try {
+                    if (browserRec) { try { browserRec.abort(); } catch (_) {} }
+                    browserRec = new SR();
+                    browserRec.lang = 'es-PE';
+                    browserRec.interimResults = true;
+                    browserRec.continuous = false;
+                    let finalTxt = '';
+                    browserRec.onstart = () => {
+                        setMode('listening', 'Escuchando... (voz directa)');
+                        els.captionUser.textContent = 'Te escucho... habla ahora';
+                    };
+                    browserRec.onresult = (ev) => {
+                        let interim = '';
+                        for (let i = ev.resultIndex; i < ev.results.length; i++) {
+                            const piece = ev.results[i][0].transcript;
+                            if (ev.results[i].isFinal) finalTxt += piece + ' ';
+                            else interim += piece;
+                        }
+                        els.captionUser.textContent = (finalTxt + interim).trim() || 'Te escucho...';
+                    };
+                    browserRec.onend = () => {
+                        const said = finalTxt.trim();
+                        if (said) {
+                            sendMessage(said);
+                        } else if (state.liveSession) {
+                            setTimeout(() => { if (state.liveSession) startListening(); }, 350);
+                        } else {
+                            setMode('idle', 'Toca el micrófono para hablar');
+                        }
+                    };
+                    browserRec.onerror = () => {
+                        if (state.liveSession) {
+                            setTimeout(() => { if (state.liveSession) startListening(); }, 500);
+                        }
+                    };
+                    browserRec.start();
+                    return true;
+                } catch (_) {
+                    return false;
+                }
+            }
+
             async function startListening() {
                 stopSpeaking();
                 stopVadLoop();
+
+                if (useBrowserSttFallback && startBrowserSpeechFallback()) {
+                    return;
+                }
 
                 if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
                     els.captionAi.textContent = 'Este navegador no permite grabar micrófono. Usa Chrome/Edge o abre el chat abajo a la izquierda para escribir.';
@@ -1384,6 +1436,9 @@
                 state.liveSession = false;
                 stopSpeaking();
                 stopVadLoop();
+                if (browserRec) {
+                    try { browserRec.abort(); } catch (_) {}
+                }
                 if (mediaRecorder && mediaRecorder.state === 'recording') {
                     discardCurrentRecording = true;
                     try { mediaRecorder.stop(); } catch (_) {}
@@ -1430,6 +1485,19 @@
                         body: JSON.stringify({ action: 'transcribe_only', audioBase64, mimeType })
                     });
                     const sttData = await sttRes.json();
+                    if (sttRes.status === 429 || sttData.rate_limited) {
+                        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+                        if (SR) {
+                            useBrowserSttFallback = true;
+                            els.captionAi.textContent = 'Cambié a reconocimiento de voz directo para no detenernos. Repite lo que ibas a decir, te escucho.';
+                            if (state.liveSession) {
+                                setTimeout(() => { if (state.liveSession) startListening(); }, 250);
+                            } else {
+                                setMode('idle', 'Voz directa lista — toca el micrófono');
+                            }
+                            return;
+                        }
+                    }
                     if (!sttRes.ok) throw new Error(sttData.error || 'Error transcribiendo audio');
 
                     if (sttData.empty || !sttData.transcript) {
