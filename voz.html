@@ -933,7 +933,7 @@
             });
 
             const PERSONA_GREETINGS = {
-                mandy: '¡Hola! Soy Mandy, la nueva CEO y Gerente General de Lifextreme. Qué alegría asumir este reto contigo: toca el micrófono y llevemos la empresa al siguiente nivel.',
+                mandy: '¡Hola! Soy Mandy, tu asesora estratégica de negocios de Lifextreme. Toca el micrófono, dime tu nombre y cuéntame de qué trata tu negocio para empezar a pensar juntos.',
                 jarvis: 'Soy Jarvis, tu socio crítico. Pon sobre la mesa tu idea o decisión y evaluemos con criterio qué realmente hace crecer Lifextreme.',
                 astra: 'Hola, soy Astra, tu directora de estrategia. ¿Qué decisión de negocio evaluamos hoy?',
                 fable: 'Hola, soy Fable, directora creativa. Cuéntame qué presentación o contenido creamos.',
@@ -997,26 +997,42 @@
             let meterRaf = null;
 
             async function startAudioMeter() {
-                if (micStream) return;
+                if (micStream && micStream.getAudioTracks().some(t => t.readyState === 'live')) {
+                    if (audioCtx && audioCtx.state === 'suspended') {
+                        try { await audioCtx.resume(); } catch (_) {}
+                    }
+                    return;
+                }
+                stopAudioMeter();
                 try {
-                    micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    micStream = await navigator.mediaDevices.getUserMedia({
+                        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+                    });
                     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    if (audioCtx.state === 'suspended') {
+                        try { await audioCtx.resume(); } catch (_) {}
+                    }
                     const src = audioCtx.createMediaStreamSource(micStream);
                     analyser = audioCtx.createAnalyser();
-                    analyser.fftSize = 256;
+                    analyser.fftSize = 512;
                     src.connect(analyser);
-                    const data = new Uint8Array(analyser.frequencyBinCount);
+                    const timeData = new Uint8Array(analyser.fftSize);
                     const tick = () => {
                         if (!analyser) return;
-                        analyser.getByteFrequencyData(data);
-                        let sum = 0;
-                        for (let i = 0; i < data.length; i++) sum += data[i];
-                        state.micLevel = Math.min(1, (sum / data.length) / 90);
+                        analyser.getByteTimeDomainData(timeData);
+                        let sumSq = 0;
+                        for (let i = 0; i < timeData.length; i++) {
+                            const v = (timeData[i] - 128) / 128;
+                            sumSq += v * v;
+                        }
+                        const rms = Math.sqrt(sumSq / timeData.length);
+                        state.micLevel = Math.min(1, rms * 5.5);
                         meterRaf = requestAnimationFrame(tick);
                     };
                     tick();
-                } catch (_) {
-                    state.micLevel = 0.25;
+                } catch (e) {
+                    micStream = null;
+                    throw e;
                 }
             }
 
@@ -1332,7 +1348,10 @@
                         const now = Date.now();
                         const elapsed = now - recordStartedAt;
 
-                        if (state.micLevel > 0.12) {
+                        if (state.micLevel > 0.045) {
+                            if (!speechDetected) {
+                                els.captionUser.textContent = 'Te estoy escuchando... haz una pausa al terminar';
+                            }
                             speechDetected = true;
                             if (silenceTimer) {
                                 clearTimeout(silenceTimer);
@@ -1341,7 +1360,7 @@
                         } else if (speechDetected && !silenceTimer && elapsed > 600) {
                             silenceTimer = setTimeout(() => {
                                 finishRecordingAndSend();
-                            }, 950);
+                            }, 1050);
                         }
 
                         // Tope de seguridad: 60 segundos por turno para dictados largos
@@ -1381,12 +1400,12 @@
                     return '';
                 }
                 const controller = new AbortController();
-                const timer = setTimeout(() => controller.abort(), 1400);
+                const timer = setTimeout(() => controller.abort(), 2200);
                 try {
                     const r = await fetch('http://127.0.0.1:8020/rag', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ query: q, persona: state.persona, limit: 3 }),
+                        body: JSON.stringify({ query: q, persona: state.persona, limit: 5 }),
                         signal: controller.signal
                     });
                     clearTimeout(timer);
