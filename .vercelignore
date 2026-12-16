@@ -33,6 +33,8 @@ searxng
 *.sh
 *.zip
 *.pdf
+!dossier-academico-ia-2026.pdf
+!reportes_b2b/assets/taller_claude_cusco/Programa_Taller_Claude_Desde_Cero_Cusco.pdf
 *.pptx
 *.csv
 *.jsonl
@@ -81,3 +83,6 @@ Lifextreme_B2B_Prospects*.csv
 B2B_Prospectos*.csv
 agencias_emails_reporte.md
 SUPABASE_CREDENTIALS.md
+reportes_b2b/prospectos_*.json
+reportes_b2b/envios_*.json
+reportes_b2b/reporte_20_agencias_taller_claude_cusco.html
