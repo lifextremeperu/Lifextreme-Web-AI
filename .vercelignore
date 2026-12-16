@@ -35,6 +35,7 @@ searxng
 *.pdf
 !dossier-academico-ia-2026.pdf
 !reportes_b2b/assets/taller_claude_cusco/Programa_Taller_Claude_Desde_Cero_Cusco.pdf
+!reportes_b2b/assets/certificados/*.pdf
 *.pptx
 *.csv
 *.jsonl
@@ -86,3 +87,6 @@ SUPABASE_CREDENTIALS.md
 reportes_b2b/prospectos_*.json
 reportes_b2b/envios_*.json
 reportes_b2b/reporte_20_agencias_taller_claude_cusco.html
+reportes_b2b/locales_coworkings_alianza_cusco.json
+reportes_b2b/mapa_coworkings_locales_alianza_cusco.html
+reportes_b2b/envios_alianza_coworkings_log.json
